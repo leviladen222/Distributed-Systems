@@ -1,0 +1,40 @@
+== TEST: [basic_kvs_put_get_2] ==
+
+creating network kvs_hw2_net_base
+created network kvs_hw2_net_base with subnet 172.16.2.0/24
+spawning cluster of 2 nodes
+  starting container kvs_hw2_node_0 (ext_port=9000)
+    attaching container kvs_hw2_node_0 to base network
+    inspecting container kvs_hw2_node_0
+    container kvs_hw2_node_0 spawned, base_net_ip=172.16.2.2
+  starting container kvs_hw2_node_1 (ext_port=9001)
+    attaching container kvs_hw2_node_1 to base network
+    inspecting container kvs_hw2_node_1
+    container kvs_hw2_node_1 spawned, base_net_ip=172.16.2.3
+waiting for nodes to come online...
+node kvs_hw2_node_0 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  node kvs_hw2_node_0 online
+  node kvs_hw2_node_1 online
+all nodes online
+client tester: broadcast view
+client tester [0] -> kvs_hw2_node_0: view ['kvs_hw2_node_0 (addr=172.16.2.2:8081, id=0)', 'kvs_hw2_node_1 (addr=172.16.2.3:8081, id=1)']
+client tester [1] -> kvs_hw2_node_1: view ['kvs_hw2_node_0 (addr=172.16.2.2:8081, id=0)', 'kvs_hw2_node_1 (addr=172.16.2.3:8081, id=1)']
+
+> TEST KVS PUT/GET
+client tester [2] -> kvs_hw2_node_0: put 'test1' := 'hello'
+client tester [3] -> kvs_hw2_node_1: get 'test1'
+client tester [3] -> kvs_hw2_node_1: get 'test1' |> 'hello'
+client tester [4] -> kvs_hw2_node_1: put 'test1' := 'bye'
+client tester [5] -> kvs_hw2_node_0: get 'test1'
+client tester [5] -> kvs_hw2_node_0: get 'test1' |> 'bye'
+dumped logs to /Users/leviladen/cse138/cse138_assignment2/test_results/2025-04-24_09-43-37/basic_kvs_put_get_2/nodes/kvs_hw2_node_0
+dumped logs to /Users/leviladen/cse138/cse138_assignment2/test_results/2025-04-24_09-43-37/basic_kvs_put_get_2/nodes/kvs_hw2_node_1
+cleaning up group hw2
+  cleaning up group containers
+removing container kvs_hw2_node_1
+removing container kvs_hw2_node_0
+  cleaning up group networks
+removing network kvs_hw2_net_base
+
+
+✓ PASSED basic_kvs_put_get_2

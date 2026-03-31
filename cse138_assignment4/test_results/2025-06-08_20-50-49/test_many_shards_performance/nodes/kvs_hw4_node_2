@@ -1,0 +1,33 @@
+ * Serving Flask app 'app'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8081
+ * Running on http://172.17.0.4:8081
+[33mPress CTRL+C to quit[0m
+192.168.65.1 - - [09/Jun/2025 03:52:56] "GET /ping HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 03:52:56] "PUT /view HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 03:52:58] "PUT /data/perf_2 HTTP/1.1" 200 -
+172.16.25.5 - - [09/Jun/2025 03:52:58] "PUT /proxy/data/perf_3 HTTP/1.1" 200 -
+172.16.25.2 - - [09/Jun/2025 03:52:58] "PUT /proxy/data/perf_8 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 03:52:58] "PUT /data/perf_10 HTTP/1.1" 200 -
+172.16.25.9 - - [09/Jun/2025 03:52:59] "PUT /proxy/data/perf_15 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 03:52:59] "PUT /data/perf_18 HTTP/1.1" 200 -
+172.16.25.8 - - [09/Jun/2025 03:52:59] "PUT /proxy/data/perf_22 HTTP/1.1" 200 -
+172.16.25.9 - - [09/Jun/2025 03:52:59] "PUT /proxy/data/perf_23 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 03:52:59] "PUT /data/perf_26 HTTP/1.1" 200 -
+172.16.25.7 - - [09/Jun/2025 03:52:59] "PUT /proxy/data/perf_29 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 03:52:59] "PUT /data/perf_34 HTTP/1.1" 200 -
+172.16.25.9 - - [09/Jun/2025 03:52:59] "PUT /proxy/data/perf_39 HTTP/1.1" 200 -
+172.16.25.9 - - [09/Jun/2025 03:53:01] "GET /proxy/data/perf_3 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 03:53:01] "GET /data/perf_6 HTTP/1.1" 200 -
+172.16.25.6 - - [09/Jun/2025 03:53:02] "GET /proxy/data/perf_8 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 03:53:02] "GET /data/perf_14 HTTP/1.1" 200 -
+172.16.25.5 - - [09/Jun/2025 03:53:02] "GET /proxy/data/perf_15 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 03:53:02] "GET /data/perf_22 HTTP/1.1" 200 -
+172.16.25.5 - - [09/Jun/2025 03:53:02] "GET /proxy/data/perf_23 HTTP/1.1" 200 -
+172.16.25.3 - - [09/Jun/2025 03:53:02] "GET /proxy/data/perf_29 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 03:53:02] "GET /data/perf_30 HTTP/1.1" 200 -
+172.16.25.8 - - [09/Jun/2025 03:53:02] "GET /proxy/data/perf_34 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 03:53:02] "GET /data/perf_38 HTTP/1.1" 200 -
+172.16.25.5 - - [09/Jun/2025 03:53:02] "GET /proxy/data/perf_39 HTTP/1.1" 200 -

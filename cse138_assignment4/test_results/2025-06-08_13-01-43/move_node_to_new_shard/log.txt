@@ -1,0 +1,75 @@
+== TEST: [move_node_to_new_shard] ==
+
+creating network kvs_hw4_net_base
+created network kvs_hw4_net_base with subnet 172.16.210.0/24
+spawning cluster of 3 nodes
+  starting container kvs_hw4_node_0 (ext_port=9000)
+    attaching container kvs_hw4_node_0 to base network
+    inspecting container kvs_hw4_node_0
+    container kvs_hw4_node_0 spawned, base_net_ip=172.16.210.2
+  starting container kvs_hw4_node_1 (ext_port=9001)
+    attaching container kvs_hw4_node_1 to base network
+    inspecting container kvs_hw4_node_1
+    container kvs_hw4_node_1 spawned, base_net_ip=172.16.210.3
+  starting container kvs_hw4_node_2 (ext_port=9002)
+    attaching container kvs_hw4_node_2 to base network
+    inspecting container kvs_hw4_node_2
+    container kvs_hw4_node_2 spawned, base_net_ip=172.16.210.4
+waiting for nodes to come online...
+  node kvs_hw4_node_0 online
+node kvs_hw4_node_1 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  node kvs_hw4_node_1 online
+node kvs_hw4_node_2 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+node kvs_hw4_node_2 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  node kvs_hw4_node_2 online
+all nodes online
+client client1: broadcast view
+client client1 [0] -> kvs_hw4_node_0: view {'A': [{'address': '172.16.210.2:8081', 'id': 0}, {'address': '172.16.210.3:8081', 'id': 1}], 'B': [{'address': '172.16.210.4:8081', 'id': 2}]}
+client client1 [1] -> kvs_hw4_node_1: view {'A': [{'address': '172.16.210.2:8081', 'id': 0}, {'address': '172.16.210.3:8081', 'id': 1}], 'B': [{'address': '172.16.210.4:8081', 'id': 2}]}
+client client1 [2] -> kvs_hw4_node_2: view {'A': [{'address': '172.16.210.2:8081', 'id': 0}, {'address': '172.16.210.3:8081', 'id': 1}], 'B': [{'address': '172.16.210.4:8081', 'id': 2}]}
+
+> TEST: Move Node to New Shard
+client client1 [3] -> kvs_hw4_node_0: list
+client client1 [3] -> kvs_hw4_node_0: list |> [0 items]
+client client1 [4] -> kvs_hw4_node_0: put 'key0' := '0'
+client client1 [5] -> kvs_hw4_node_0: list
+client client1 [5] -> kvs_hw4_node_0: list |> [0 items]
+client client1 [6] -> kvs_hw4_node_0: put 'key1' := '1'
+client client1 [7] -> kvs_hw4_node_0: list
+client client1 [7] -> kvs_hw4_node_0: list |> [0 items]
+client client1 [8] -> kvs_hw4_node_0: put 'key2' := '2'
+client client1 [9] -> kvs_hw4_node_0: list
+client client1 [9] -> kvs_hw4_node_0: list |> [0 items]
+client client1 [10] -> kvs_hw4_node_0: put 'key3' := '3'
+client client1 [11] -> kvs_hw4_node_0: list
+client client1 [11] -> kvs_hw4_node_0: list |> [0 items]
+client client1 [12] -> kvs_hw4_node_0: put 'key4' := '4'
+client client1 [13] -> kvs_hw4_node_0: list
+client client1 [13] -> kvs_hw4_node_0: list |> [1 items]
+client client1 [14] -> kvs_hw4_node_2: list
+client client1 [14] -> kvs_hw4_node_2: list |> [4 items]
+client client1 [15] -> kvs_hw4_node_0: list
+client client1 [15] -> kvs_hw4_node_0: list |> [1 items]
+client client1 [16] -> kvs_hw4_node_1: list
+client client1 [16] -> kvs_hw4_node_1: list |> [1 items]
+client client1: broadcast view
+client client1 [17] -> kvs_hw4_node_0: view {'A': [{'address': '172.16.210.2:8081', 'id': 0}], 'B': [{'address': '172.16.210.4:8081', 'id': 2}, {'address': '172.16.210.3:8081', 'id': 1}]}
+client client1 [18] -> kvs_hw4_node_2: view {'A': [{'address': '172.16.210.2:8081', 'id': 0}], 'B': [{'address': '172.16.210.4:8081', 'id': 2}, {'address': '172.16.210.3:8081', 'id': 1}]}
+client client1 [19] -> kvs_hw4_node_1: view {'A': [{'address': '172.16.210.2:8081', 'id': 0}], 'B': [{'address': '172.16.210.4:8081', 'id': 2}, {'address': '172.16.210.3:8081', 'id': 1}]}
+client client1 [20] -> kvs_hw4_node_2: list
+client client1 [20] -> kvs_hw4_node_2: list |> [4 items]
+client client1 [21] -> kvs_hw4_node_1: list
+client client1 [21] -> kvs_hw4_node_1: list |> [4 items]
+dumped logs to ../test_results/2025-06-08_13-01-43/move_node_to_new_shard/nodes/kvs_hw4_node_0
+dumped logs to ../test_results/2025-06-08_13-01-43/move_node_to_new_shard/nodes/kvs_hw4_node_1
+dumped logs to ../test_results/2025-06-08_13-01-43/move_node_to_new_shard/nodes/kvs_hw4_node_2
+cleaning up group hw4
+  cleaning up group containers
+removing container kvs_hw4_node_2
+removing container kvs_hw4_node_1
+removing container kvs_hw4_node_0
+  cleaning up group networks
+removing network kvs_hw4_net_base
+
+
+✓ PASSED move_node_to_new_shard

@@ -1,0 +1,12 @@
+ * Serving Flask app 'app'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8081
+ * Running on http://172.17.0.4:8081
+[33mPress CTRL+C to quit[0m
+192.168.65.1 - - [28/Apr/2025 20:38:43] "GET /ping HTTP/1.1" 200 -
+192.168.65.1 - - [28/Apr/2025 20:38:43] "PUT /view HTTP/1.1" 200 -
+172.16.234.2 - - [28/Apr/2025 20:38:43] "[35m[1mPUT /internal/data/test1 HTTP/1.1[0m" 201 -
+192.168.65.1 - - [28/Apr/2025 20:38:44] "PUT /view HTTP/1.1" 200 -
+192.168.65.1 - - [28/Apr/2025 20:38:44] "GET /data/test1 HTTP/1.1" 200 -

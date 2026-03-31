@@ -1,0 +1,59 @@
+== TEST: [kvs_multiple_clients] ==
+
+creating network kvs_hw2_net_base
+created network kvs_hw2_net_base with subnet 172.16.16.0/24
+spawning cluster of 4 nodes
+  starting container kvs_hw2_node_0 (ext_port=9000)
+    attaching container kvs_hw2_node_0 to base network
+    inspecting container kvs_hw2_node_0
+    container kvs_hw2_node_0 spawned, base_net_ip=172.16.16.2
+  starting container kvs_hw2_node_1 (ext_port=9001)
+    attaching container kvs_hw2_node_1 to base network
+    inspecting container kvs_hw2_node_1
+    container kvs_hw2_node_1 spawned, base_net_ip=172.16.16.3
+  starting container kvs_hw2_node_2 (ext_port=9002)
+    attaching container kvs_hw2_node_2 to base network
+    inspecting container kvs_hw2_node_2
+    container kvs_hw2_node_2 spawned, base_net_ip=172.16.16.4
+  starting container kvs_hw2_node_3 (ext_port=9003)
+    attaching container kvs_hw2_node_3 to base network
+    inspecting container kvs_hw2_node_3
+    container kvs_hw2_node_3 spawned, base_net_ip=172.16.16.5
+waiting for nodes to come online...
+  node kvs_hw2_node_0 online
+  node kvs_hw2_node_1 online
+node kvs_hw2_node_2 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  node kvs_hw2_node_2 online
+  node kvs_hw2_node_3 online
+all nodes online
+client tester1: broadcast view
+client tester1 [0] -> kvs_hw2_node_0: view ['kvs_hw2_node_0 (addr=172.16.16.2:8081, id=0)', 'kvs_hw2_node_1 (addr=172.16.16.3:8081, id=1)', 'kvs_hw2_node_2 (addr=172.16.16.4:8081, id=2)', 'kvs_hw2_node_3 (addr=172.16.16.5:8081, id=3)']
+client tester1 [1] -> kvs_hw2_node_1: view ['kvs_hw2_node_0 (addr=172.16.16.2:8081, id=0)', 'kvs_hw2_node_1 (addr=172.16.16.3:8081, id=1)', 'kvs_hw2_node_2 (addr=172.16.16.4:8081, id=2)', 'kvs_hw2_node_3 (addr=172.16.16.5:8081, id=3)']
+client tester1 [2] -> kvs_hw2_node_2: view ['kvs_hw2_node_0 (addr=172.16.16.2:8081, id=0)', 'kvs_hw2_node_1 (addr=172.16.16.3:8081, id=1)', 'kvs_hw2_node_2 (addr=172.16.16.4:8081, id=2)', 'kvs_hw2_node_3 (addr=172.16.16.5:8081, id=3)']
+client tester1 [3] -> kvs_hw2_node_3: view ['kvs_hw2_node_0 (addr=172.16.16.2:8081, id=0)', 'kvs_hw2_node_1 (addr=172.16.16.3:8081, id=1)', 'kvs_hw2_node_2 (addr=172.16.16.4:8081, id=2)', 'kvs_hw2_node_3 (addr=172.16.16.5:8081, id=3)']
+client tester2: broadcast view
+client tester2 [0] -> kvs_hw2_node_0: view ['kvs_hw2_node_0 (addr=172.16.16.2:8081, id=0)', 'kvs_hw2_node_1 (addr=172.16.16.3:8081, id=1)', 'kvs_hw2_node_2 (addr=172.16.16.4:8081, id=2)', 'kvs_hw2_node_3 (addr=172.16.16.5:8081, id=3)']
+client tester2 [1] -> kvs_hw2_node_1: view ['kvs_hw2_node_0 (addr=172.16.16.2:8081, id=0)', 'kvs_hw2_node_1 (addr=172.16.16.3:8081, id=1)', 'kvs_hw2_node_2 (addr=172.16.16.4:8081, id=2)', 'kvs_hw2_node_3 (addr=172.16.16.5:8081, id=3)']
+client tester2 [2] -> kvs_hw2_node_2: view ['kvs_hw2_node_0 (addr=172.16.16.2:8081, id=0)', 'kvs_hw2_node_1 (addr=172.16.16.3:8081, id=1)', 'kvs_hw2_node_2 (addr=172.16.16.4:8081, id=2)', 'kvs_hw2_node_3 (addr=172.16.16.5:8081, id=3)']
+client tester2 [3] -> kvs_hw2_node_3: view ['kvs_hw2_node_0 (addr=172.16.16.2:8081, id=0)', 'kvs_hw2_node_1 (addr=172.16.16.3:8081, id=1)', 'kvs_hw2_node_2 (addr=172.16.16.4:8081, id=2)', 'kvs_hw2_node_3 (addr=172.16.16.5:8081, id=3)']
+> add new keys to verify connection
+client tester1 [4] -> kvs_hw2_node_0: put 'test-key-0' := 'test-value-0'
+client tester1 [5] -> kvs_hw2_node_1: put 'test-key-1' := 'test-value-1'
+client tester1 [6] -> kvs_hw2_node_2: put 'test-key-2' := 'test-value-2'
+client tester1 [7] -> kvs_hw2_node_3: put 'test-key-3' := 'test-value-3'
+> concurrent puts from different clients
+dumped logs to /Users/leviladen/cse138/cse138_assignment2/test_results/2025-04-28_00-27-21/kvs_multiple_clients/nodes/kvs_hw2_node_0
+dumped logs to /Users/leviladen/cse138/cse138_assignment2/test_results/2025-04-28_00-27-21/kvs_multiple_clients/nodes/kvs_hw2_node_1
+dumped logs to /Users/leviladen/cse138/cse138_assignment2/test_results/2025-04-28_00-27-21/kvs_multiple_clients/nodes/kvs_hw2_node_2
+dumped logs to /Users/leviladen/cse138/cse138_assignment2/test_results/2025-04-28_00-27-21/kvs_multiple_clients/nodes/kvs_hw2_node_3
+cleaning up group hw2
+  cleaning up group containers
+removing container kvs_hw2_node_3
+removing container kvs_hw2_node_2
+removing container kvs_hw2_node_1
+removing container kvs_hw2_node_0
+  cleaning up group networks
+removing network kvs_hw2_net_base
+
+
+✓ PASSED kvs_multiple_clients

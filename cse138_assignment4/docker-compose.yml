@@ -1,0 +1,34 @@
+# Run docker-compose build and docker-compose up to start the cluster
+version: '3.8'
+
+services:
+  node1:
+    build: .
+    ports:
+      - "8081:8081"
+    environment:
+      - NODE_IDENTIFIER=node1
+    networks:
+      - kvnet
+
+  node2:
+    build: .
+    ports:
+      - "8082:8081"
+    environment:
+      - NODE_IDENTIFIER=node2
+    networks:
+      - kvnet
+
+  node3:
+    build: .
+    ports:
+      - "8083:8081"
+    environment:
+      - NODE_IDENTIFIER=node3
+    networks:
+      - kvnet
+
+networks:
+  kvnet:
+    driver: bridge

@@ -1,0 +1,34 @@
+status: FAIL: request should have timed out
+spawning cluster of 3 nodes
+  starting container kvs_cluster-hw3-lladen_node_0 (ext_port=9004)
+    attaching container kvs_cluster-hw3-lladen_node_0 to base network
+    inspecting container kvs_cluster-hw3-lladen_node_0
+    container kvs_cluster-hw3-lladen_node_0 spawned, base_net_ip=172.16.66.2
+  starting container kvs_cluster-hw3-lladen_node_1 (ext_port=9005)
+    attaching container kvs_cluster-hw3-lladen_node_1 to base network
+    inspecting container kvs_cluster-hw3-lladen_node_1
+    container kvs_cluster-hw3-lladen_node_1 spawned, base_net_ip=172.16.66.3
+  starting container kvs_cluster-hw3-lladen_node_2 (ext_port=9006)
+    attaching container kvs_cluster-hw3-lladen_node_2 to base network
+    inspecting container kvs_cluster-hw3-lladen_node_2
+    container kvs_cluster-hw3-lladen_node_2 spawned, base_net_ip=172.16.66.4
+waiting for nodes to come online...
+  node kvs_cluster-hw3-lladen_node_0 online
+  node kvs_cluster-hw3-lladen_node_1 online
+node kvs_cluster-hw3-lladen_node_2 is not online (i'll wait): ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  node kvs_cluster-hw3-lladen_node_2 online
+all nodes online
+client view_broadcast: broadcast view
+client view_broadcast [0] -> kvs_cluster-hw3-lladen_node_0: view ['kvs_cluster-hw3-lladen_node_0 (addr=172.16.66.2:8081, id=0)', 'kvs_cluster-hw3-lladen_node_1 (addr=172.16.66.3:8081, id=1)', 'kvs_cluster-hw3-lladen_node_2 (addr=172.16.66.4:8081, id=2)']
+client view_broadcast [1] -> kvs_cluster-hw3-lladen_node_1: view ['kvs_cluster-hw3-lladen_node_0 (addr=172.16.66.2:8081, id=0)', 'kvs_cluster-hw3-lladen_node_1 (addr=172.16.66.3:8081, id=1)', 'kvs_cluster-hw3-lladen_node_2 (addr=172.16.66.4:8081, id=2)']
+client view_broadcast [2] -> kvs_cluster-hw3-lladen_node_2: view ['kvs_cluster-hw3-lladen_node_0 (addr=172.16.66.2:8081, id=0)', 'kvs_cluster-hw3-lladen_node_1 (addr=172.16.66.3:8081, id=1)', 'kvs_cluster-hw3-lladen_node_2 (addr=172.16.66.4:8081, id=2)']
+simulating kill of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+client put guy [0] -> kvs_cluster-hw3-lladen_node_0: put 'a' := '1'
+client put guy [1] -> kvs_cluster-hw3-lladen_node_1: put 'b' := '2'
+client put guy [2] -> kvs_cluster-hw3-lladen_node_2: put 'c' := '3'
+client read guy [0] -> kvs_cluster-hw3-lladen_node_2: get 'c'
+client read guy [0] -> kvs_cluster-hw3-lladen_node_2: get 'c' |> '3'
+client read guy [1] -> kvs_cluster-hw3-lladen_node_2: get 'a'
+client read guy [1] -> kvs_cluster-hw3-lladen_node_2: get 'a' |> [http 404]

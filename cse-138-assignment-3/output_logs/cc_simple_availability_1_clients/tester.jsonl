@@ -1,0 +1,50 @@
+{
+  "id": 0,
+  "url": "http://localhost:9004/data/a",
+  "method": "put",
+  "payload": {
+    "value": "1"
+  },
+  "timed_out": false,
+  "status_code": 200,
+  "response_text": {}
+}
+
+{
+  "id": 1,
+  "url": "http://localhost:9004/data/a",
+  "method": "get",
+  "payload": {},
+  "timed_out": false,
+  "status_code": 200,
+  "response_text": {
+    "value": {
+      "value": "1"
+    }
+  }
+}
+
+{
+  "id": 2,
+  "url": "http://localhost:9004/data/b",
+  "method": "put",
+  "payload": {
+    "value": "2"
+  },
+  "timed_out": false,
+  "status_code": 200,
+  "response_text": {}
+}
+
+{
+  "id": 3,
+  "url": "http://localhost:9006/data/c",
+  "method": "put",
+  "payload": {
+    "value": "3"
+  },
+  "timed_out": false,
+  "status_code": 200,
+  "response_text": {}
+}
+

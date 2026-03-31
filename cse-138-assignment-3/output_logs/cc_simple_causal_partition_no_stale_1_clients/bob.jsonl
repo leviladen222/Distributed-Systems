@@ -1,0 +1,24 @@
+{
+  "id": 0,
+  "url": "http://localhost:9005/data/y",
+  "method": "get",
+  "payload": {},
+  "timed_out": false,
+  "status_code": 200,
+  "response_text": {
+    "value": {
+      "value": "2"
+    }
+  }
+}
+
+{
+  "id": 1,
+  "url": "http://localhost:9005/data/x",
+  "method": "get",
+  "payload": {},
+  "timed_out": false,
+  "status_code": 404,
+  "response_text": {}
+}
+

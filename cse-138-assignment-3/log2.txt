@@ -1,0 +1,27 @@
+status: FAIL: at least one of these should have worked
+spawning cluster of 2 nodes
+  starting container kvs_cluster-hw3-lladen_node_0 (ext_port=9004)
+    attaching container kvs_cluster-hw3-lladen_node_0 to base network
+    inspecting container kvs_cluster-hw3-lladen_node_0
+    container kvs_cluster-hw3-lladen_node_0 spawned, base_net_ip=172.16.66.2
+  starting container kvs_cluster-hw3-lladen_node_1 (ext_port=9005)
+    attaching container kvs_cluster-hw3-lladen_node_1 to base network
+    inspecting container kvs_cluster-hw3-lladen_node_1
+    container kvs_cluster-hw3-lladen_node_1 spawned, base_net_ip=172.16.66.3
+waiting for nodes to come online...
+  node kvs_cluster-hw3-lladen_node_0 online
+node kvs_cluster-hw3-lladen_node_1 is not online (i'll wait): ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+node kvs_cluster-hw3-lladen_node_1 is not online (i'll wait): ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  node kvs_cluster-hw3-lladen_node_1 online
+all nodes online
+client view_broadbast: broadcast view
+client view_broadbast [0] -> kvs_cluster-hw3-lladen_node_0: view ['kvs_cluster-hw3-lladen_node_0 (addr=172.16.66.2:8081, id=0)', 'kvs_cluster-hw3-lladen_node_1 (addr=172.16.66.3:8081, id=1)']
+client view_broadbast [1] -> kvs_cluster-hw3-lladen_node_1: view ['kvs_cluster-hw3-lladen_node_0 (addr=172.16.66.2:8081, id=0)', 'kvs_cluster-hw3-lladen_node_1 (addr=172.16.66.3:8081, id=1)']
+simulating kill of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+client alice [0] -> kvs_cluster-hw3-lladen_node_0: put 'x' := '1'
+client bob [0] -> kvs_cluster-hw3-lladen_node_1: put 'x' := '2'
+client alice [1] -> kvs_cluster-hw3-lladen_node_1: get 'x'
+client alice [1] -> kvs_cluster-hw3-lladen_node_1: get 'x' |> [http 408]
+client bob [1] -> kvs_cluster-hw3-lladen_node_0: get 'x'
+client bob [1] -> kvs_cluster-hw3-lladen_node_0: get 'x' |> [http 408]

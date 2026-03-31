@@ -1,0 +1,65 @@
+== TEST: [set_view] ==
+
+creating network kvs_hw4_net_base
+created network kvs_hw4_net_base with subnet 172.16.210.0/24
+spawning cluster of 6 nodes
+  starting container kvs_hw4_node_0 (ext_port=9000)
+    attaching container kvs_hw4_node_0 to base network
+    inspecting container kvs_hw4_node_0
+    container kvs_hw4_node_0 spawned, base_net_ip=172.16.210.2
+  starting container kvs_hw4_node_1 (ext_port=9001)
+    attaching container kvs_hw4_node_1 to base network
+    inspecting container kvs_hw4_node_1
+    container kvs_hw4_node_1 spawned, base_net_ip=172.16.210.3
+  starting container kvs_hw4_node_2 (ext_port=9002)
+    attaching container kvs_hw4_node_2 to base network
+    inspecting container kvs_hw4_node_2
+    container kvs_hw4_node_2 spawned, base_net_ip=172.16.210.4
+  starting container kvs_hw4_node_3 (ext_port=9003)
+    attaching container kvs_hw4_node_3 to base network
+    inspecting container kvs_hw4_node_3
+    container kvs_hw4_node_3 spawned, base_net_ip=172.16.210.5
+  starting container kvs_hw4_node_4 (ext_port=9004)
+    attaching container kvs_hw4_node_4 to base network
+    inspecting container kvs_hw4_node_4
+    container kvs_hw4_node_4 spawned, base_net_ip=172.16.210.6
+  starting container kvs_hw4_node_5 (ext_port=9005)
+    attaching container kvs_hw4_node_5 to base network
+    inspecting container kvs_hw4_node_5
+    container kvs_hw4_node_5 spawned, base_net_ip=172.16.210.7
+waiting for nodes to come online...
+  node kvs_hw4_node_0 online
+  node kvs_hw4_node_1 online
+  node kvs_hw4_node_2 online
+  node kvs_hw4_node_3 online
+  node kvs_hw4_node_4 online
+node kvs_hw4_node_5 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+node kvs_hw4_node_5 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  node kvs_hw4_node_5 online
+all nodes online
+client client1: broadcast view
+client client1 [0] -> kvs_hw4_node_0: view {'A': [{'address': '172.16.210.2:8081', 'id': 0}, {'address': '172.16.210.3:8081', 'id': 1}], 'B': [{'address': '172.16.210.4:8081', 'id': 2}, {'address': '172.16.210.5:8081', 'id': 3}], 'C': [{'address': '172.16.210.6:8081', 'id': 4}, {'address': '172.16.210.7:8081', 'id': 5}]}
+client client1 [1] -> kvs_hw4_node_1: view {'A': [{'address': '172.16.210.2:8081', 'id': 0}, {'address': '172.16.210.3:8081', 'id': 1}], 'B': [{'address': '172.16.210.4:8081', 'id': 2}, {'address': '172.16.210.5:8081', 'id': 3}], 'C': [{'address': '172.16.210.6:8081', 'id': 4}, {'address': '172.16.210.7:8081', 'id': 5}]}
+client client1 [2] -> kvs_hw4_node_2: view {'A': [{'address': '172.16.210.2:8081', 'id': 0}, {'address': '172.16.210.3:8081', 'id': 1}], 'B': [{'address': '172.16.210.4:8081', 'id': 2}, {'address': '172.16.210.5:8081', 'id': 3}], 'C': [{'address': '172.16.210.6:8081', 'id': 4}, {'address': '172.16.210.7:8081', 'id': 5}]}
+client client1 [3] -> kvs_hw4_node_3: view {'A': [{'address': '172.16.210.2:8081', 'id': 0}, {'address': '172.16.210.3:8081', 'id': 1}], 'B': [{'address': '172.16.210.4:8081', 'id': 2}, {'address': '172.16.210.5:8081', 'id': 3}], 'C': [{'address': '172.16.210.6:8081', 'id': 4}, {'address': '172.16.210.7:8081', 'id': 5}]}
+client client1 [4] -> kvs_hw4_node_4: view {'A': [{'address': '172.16.210.2:8081', 'id': 0}, {'address': '172.16.210.3:8081', 'id': 1}], 'B': [{'address': '172.16.210.4:8081', 'id': 2}, {'address': '172.16.210.5:8081', 'id': 3}], 'C': [{'address': '172.16.210.6:8081', 'id': 4}, {'address': '172.16.210.7:8081', 'id': 5}]}
+client client1 [5] -> kvs_hw4_node_5: view {'A': [{'address': '172.16.210.2:8081', 'id': 0}, {'address': '172.16.210.3:8081', 'id': 1}], 'B': [{'address': '172.16.210.4:8081', 'id': 2}, {'address': '172.16.210.5:8081', 'id': 3}], 'C': [{'address': '172.16.210.6:8081', 'id': 4}, {'address': '172.16.210.7:8081', 'id': 5}]}
+dumped logs to ../test_results/2025-06-08_13-01-43/set_view/nodes/kvs_hw4_node_0
+dumped logs to ../test_results/2025-06-08_13-01-43/set_view/nodes/kvs_hw4_node_1
+dumped logs to ../test_results/2025-06-08_13-01-43/set_view/nodes/kvs_hw4_node_2
+dumped logs to ../test_results/2025-06-08_13-01-43/set_view/nodes/kvs_hw4_node_3
+dumped logs to ../test_results/2025-06-08_13-01-43/set_view/nodes/kvs_hw4_node_4
+dumped logs to ../test_results/2025-06-08_13-01-43/set_view/nodes/kvs_hw4_node_5
+cleaning up group hw4
+  cleaning up group containers
+removing container kvs_hw4_node_5
+removing container kvs_hw4_node_4
+removing container kvs_hw4_node_3
+removing container kvs_hw4_node_2
+removing container kvs_hw4_node_1
+removing container kvs_hw4_node_0
+  cleaning up group networks
+removing network kvs_hw4_net_base
+
+
+✓ PASSED set_view

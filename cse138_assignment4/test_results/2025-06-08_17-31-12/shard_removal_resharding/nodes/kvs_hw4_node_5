@@ -1,0 +1,28 @@
+ * Serving Flask app 'app'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8081
+ * Running on http://172.17.0.7:8081
+[33mPress CTRL+C to quit[0m
+192.168.65.1 - - [09/Jun/2025 00:31:42] "GET /ping HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:31:42] "PUT /view HTTP/1.1" 200 -
+172.16.218.6 - - [09/Jun/2025 00:31:45] "PUT /internal/data/removal_key_01 HTTP/1.1" 200 -
+172.16.218.6 - - [09/Jun/2025 00:31:45] "PUT /internal/data/removal_key_04 HTTP/1.1" 200 -
+172.16.218.6 - - [09/Jun/2025 00:31:45] "PUT /internal/data/removal_key_06 HTTP/1.1" 200 -
+172.16.218.6 - - [09/Jun/2025 00:31:45] "PUT /internal/data/removal_key_12 HTTP/1.1" 200 -
+172.16.218.6 - - [09/Jun/2025 00:31:45] "PUT /internal/data/removal_key_13 HTTP/1.1" 200 -
+172.16.218.6 - - [09/Jun/2025 00:31:47] "GET /internal/sync HTTP/1.1" 200 -
+172.16.218.5 - - [09/Jun/2025 00:31:47] "PUT /move/data/removal_key_09 HTTP/1.1" 200 -
+172.16.218.5 - - [09/Jun/2025 00:31:47] "PUT /move/data/removal_key_11 HTTP/1.1" 200 -
+172.16.218.4 - - [09/Jun/2025 00:31:47] "PUT /move/data/removal_key_09 HTTP/1.1" 200 -
+172.16.218.4 - - [09/Jun/2025 00:31:47] "PUT /move/data/removal_key_11 HTTP/1.1" 200 -
+172.16.218.6 - - [09/Jun/2025 00:31:47] "PUT /move/data/removal_key_01 HTTP/1.1" 200 -
+172.16.218.6 - - [09/Jun/2025 00:31:47] "PUT /move/data/removal_key_04 HTTP/1.1" 200 -
+172.16.218.6 - - [09/Jun/2025 00:31:47] "PUT /move/data/removal_key_06 HTTP/1.1" 200 -
+172.16.218.6 - - [09/Jun/2025 00:31:47] "PUT /move/data/removal_key_12 HTTP/1.1" 200 -
+172.16.218.6 - - [09/Jun/2025 00:31:47] "PUT /move/data/removal_key_13 HTTP/1.1" 200 -
+172.16.218.6 - - [09/Jun/2025 00:31:47] "PUT /move/data/removal_key_09 HTTP/1.1" 200 -
+172.16.218.6 - - [09/Jun/2025 00:31:47] "PUT /move/data/removal_key_11 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:31:47] "PUT /view HTTP/1.1" 200 -
+172.16.218.6 - - [09/Jun/2025 00:31:52] "GET /internal/sync HTTP/1.1" 200 -

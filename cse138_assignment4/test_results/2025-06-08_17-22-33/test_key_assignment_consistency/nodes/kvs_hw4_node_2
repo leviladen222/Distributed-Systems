@@ -1,0 +1,70 @@
+ * Serving Flask app 'app'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8081
+ * Running on http://172.17.0.4:8081
+[33mPress CTRL+C to quit[0m
+192.168.65.1 - - [09/Jun/2025 00:22:39] "GET /ping HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:39] "PUT /view HTTP/1.1" 200 -
+172.16.247.2 - - [09/Jun/2025 00:22:41] "PUT /proxy/data/consistency_key_002 HTTP/1.1" 200 -
+172.16.247.2 - - [09/Jun/2025 00:22:41] "PUT /proxy/data/consistency_key_003 HTTP/1.1" 200 -
+172.16.247.2 - - [09/Jun/2025 00:22:41] "PUT /proxy/data/consistency_key_004 HTTP/1.1" 200 -
+172.16.247.2 - - [09/Jun/2025 00:22:42] "PUT /proxy/data/consistency_key_005 HTTP/1.1" 200 -
+172.16.247.2 - - [09/Jun/2025 00:22:42] "PUT /proxy/data/consistency_key_009 HTTP/1.1" 200 -
+172.16.247.2 - - [09/Jun/2025 00:22:42] "PUT /proxy/data/consistency_key_010 HTTP/1.1" 200 -
+172.16.247.2 - - [09/Jun/2025 00:22:42] "PUT /proxy/data/consistency_key_014 HTTP/1.1" 200 -
+172.16.247.2 - - [09/Jun/2025 00:22:42] "PUT /proxy/data/consistency_key_015 HTTP/1.1" 200 -
+172.16.247.2 - - [09/Jun/2025 00:22:42] "PUT /proxy/data/consistency_key_017 HTTP/1.1" 200 -
+172.16.247.2 - - [09/Jun/2025 00:22:42] "PUT /proxy/data/consistency_key_020 HTTP/1.1" 200 -
+172.16.247.2 - - [09/Jun/2025 00:22:42] "PUT /proxy/data/consistency_key_022 HTTP/1.1" 200 -
+172.16.247.2 - - [09/Jun/2025 00:22:42] "PUT /proxy/data/consistency_key_026 HTTP/1.1" 200 -
+172.16.247.2 - - [09/Jun/2025 00:22:42] "PUT /proxy/data/consistency_key_029 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:44] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:44] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:44] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:44] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:44] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:44] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:44] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:44] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:44] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:44] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:44] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:44] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:44] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:44] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:44] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:44] "GET /data HTTP/1.1" 200 -
+172.16.247.5 - - [09/Jun/2025 00:22:44] "GET /internal/sync HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:44] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:44] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:44] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:44] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:44] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:44] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:44] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:44] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:44] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:44] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:45] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:45] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:45] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:45] "GET /data HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:45] "GET /data/consistency_key_000 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:45] "GET /data/consistency_key_001 HTTP/1.1" 200 -
+172.16.247.2 - - [09/Jun/2025 00:22:45] "GET /proxy/data/consistency_key_002 HTTP/1.1" 200 -
+172.16.247.3 - - [09/Jun/2025 00:22:45] "GET /proxy/data/consistency_key_002 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:45] "GET /data/consistency_key_002 HTTP/1.1" 200 -
+172.16.247.6 - - [09/Jun/2025 00:22:45] "GET /proxy/data/consistency_key_002 HTTP/1.1" 200 -
+172.16.247.7 - - [09/Jun/2025 00:22:45] "GET /proxy/data/consistency_key_002 HTTP/1.1" 200 -
+172.16.247.2 - - [09/Jun/2025 00:22:45] "GET /proxy/data/consistency_key_003 HTTP/1.1" 200 -
+172.16.247.3 - - [09/Jun/2025 00:22:45] "GET /proxy/data/consistency_key_003 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:45] "GET /data/consistency_key_003 HTTP/1.1" 200 -
+172.16.247.6 - - [09/Jun/2025 00:22:45] "GET /proxy/data/consistency_key_003 HTTP/1.1" 200 -
+172.16.247.7 - - [09/Jun/2025 00:22:45] "GET /proxy/data/consistency_key_003 HTTP/1.1" 200 -
+172.16.247.2 - - [09/Jun/2025 00:22:45] "GET /proxy/data/consistency_key_004 HTTP/1.1" 200 -
+172.16.247.3 - - [09/Jun/2025 00:22:45] "GET /proxy/data/consistency_key_004 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:22:45] "GET /data/consistency_key_004 HTTP/1.1" 200 -
+172.16.247.6 - - [09/Jun/2025 00:22:45] "GET /proxy/data/consistency_key_004 HTTP/1.1" 200 -
+172.16.247.7 - - [09/Jun/2025 00:22:45] "GET /proxy/data/consistency_key_004 HTTP/1.1" 200 -

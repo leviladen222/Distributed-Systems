@@ -1,0 +1,260 @@
+== TEST: [high_volume_puts] ==
+
+creating network kvs_hw4_net_base
+created network kvs_hw4_net_base with subnet 172.16.210.0/24
+spawning cluster of 4 nodes
+  starting container kvs_hw4_node_0 (ext_port=9000)
+    attaching container kvs_hw4_node_0 to base network
+    inspecting container kvs_hw4_node_0
+    container kvs_hw4_node_0 spawned, base_net_ip=172.16.210.2
+  starting container kvs_hw4_node_1 (ext_port=9001)
+    attaching container kvs_hw4_node_1 to base network
+    inspecting container kvs_hw4_node_1
+    container kvs_hw4_node_1 spawned, base_net_ip=172.16.210.3
+  starting container kvs_hw4_node_2 (ext_port=9002)
+    attaching container kvs_hw4_node_2 to base network
+    inspecting container kvs_hw4_node_2
+    container kvs_hw4_node_2 spawned, base_net_ip=172.16.210.4
+  starting container kvs_hw4_node_3 (ext_port=9003)
+    attaching container kvs_hw4_node_3 to base network
+    inspecting container kvs_hw4_node_3
+    container kvs_hw4_node_3 spawned, base_net_ip=172.16.210.5
+waiting for nodes to come online...
+  node kvs_hw4_node_0 online
+  node kvs_hw4_node_1 online
+node kvs_hw4_node_2 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  node kvs_hw4_node_2 online
+node kvs_hw4_node_3 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+node kvs_hw4_node_3 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  node kvs_hw4_node_3 online
+all nodes online
+
+> TEST: High Volume PUTs
+client client1: broadcast view
+client client1 [0] -> kvs_hw4_node_0: view {'A': [{'address': '172.16.210.2:8081', 'id': 0}, {'address': '172.16.210.3:8081', 'id': 1}], 'B': [{'address': '172.16.210.4:8081', 'id': 2}, {'address': '172.16.210.5:8081', 'id': 3}]}
+client client1 [1] -> kvs_hw4_node_1: view {'A': [{'address': '172.16.210.2:8081', 'id': 0}, {'address': '172.16.210.3:8081', 'id': 1}], 'B': [{'address': '172.16.210.4:8081', 'id': 2}, {'address': '172.16.210.5:8081', 'id': 3}]}
+client client1 [2] -> kvs_hw4_node_2: view {'A': [{'address': '172.16.210.2:8081', 'id': 0}, {'address': '172.16.210.3:8081', 'id': 1}], 'B': [{'address': '172.16.210.4:8081', 'id': 2}, {'address': '172.16.210.5:8081', 'id': 3}]}
+client client1 [3] -> kvs_hw4_node_3: view {'A': [{'address': '172.16.210.2:8081', 'id': 0}, {'address': '172.16.210.3:8081', 'id': 1}], 'B': [{'address': '172.16.210.4:8081', 'id': 2}, {'address': '172.16.210.5:8081', 'id': 3}]}
+client client1 [4] -> kvs_hw4_node_0: put 'key0' := 'value0'
+client client1 [5] -> kvs_hw4_node_0: put 'key1' := 'value1'
+client client1 [6] -> kvs_hw4_node_0: put 'key2' := 'value2'
+client client1 [7] -> kvs_hw4_node_0: put 'key3' := 'value3'
+client client1 [8] -> kvs_hw4_node_0: put 'key4' := 'value4'
+client client1 [9] -> kvs_hw4_node_0: put 'key5' := 'value5'
+client client1 [10] -> kvs_hw4_node_0: put 'key6' := 'value6'
+client client1 [11] -> kvs_hw4_node_0: put 'key7' := 'value7'
+client client1 [12] -> kvs_hw4_node_0: put 'key8' := 'value8'
+client client1 [13] -> kvs_hw4_node_0: put 'key9' := 'value9'
+client client1 [14] -> kvs_hw4_node_0: put 'key10' := 'value10'
+client client1 [15] -> kvs_hw4_node_0: put 'key11' := 'value11'
+client client1 [16] -> kvs_hw4_node_0: put 'key12' := 'value12'
+client client1 [17] -> kvs_hw4_node_0: put 'key13' := 'value13'
+client client1 [18] -> kvs_hw4_node_0: put 'key14' := 'value14'
+client client1 [19] -> kvs_hw4_node_0: put 'key15' := 'value15'
+client client1 [20] -> kvs_hw4_node_0: put 'key16' := 'value16'
+client client1 [21] -> kvs_hw4_node_0: put 'key17' := 'value17'
+client client1 [22] -> kvs_hw4_node_0: put 'key18' := 'value18'
+client client1 [23] -> kvs_hw4_node_0: put 'key19' := 'value19'
+client client1 [24] -> kvs_hw4_node_0: put 'key20' := 'value20'
+client client1 [25] -> kvs_hw4_node_0: put 'key21' := 'value21'
+client client1 [26] -> kvs_hw4_node_0: put 'key22' := 'value22'
+client client1 [27] -> kvs_hw4_node_0: put 'key23' := 'value23'
+client client1 [28] -> kvs_hw4_node_0: put 'key24' := 'value24'
+client client1 [29] -> kvs_hw4_node_0: put 'key25' := 'value25'
+client client1 [30] -> kvs_hw4_node_0: put 'key26' := 'value26'
+client client1 [31] -> kvs_hw4_node_0: put 'key27' := 'value27'
+client client1 [32] -> kvs_hw4_node_0: put 'key28' := 'value28'
+client client1 [33] -> kvs_hw4_node_0: put 'key29' := 'value29'
+client client1 [34] -> kvs_hw4_node_0: put 'key30' := 'value30'
+client client1 [35] -> kvs_hw4_node_0: put 'key31' := 'value31'
+client client1 [36] -> kvs_hw4_node_0: put 'key32' := 'value32'
+client client1 [37] -> kvs_hw4_node_0: put 'key33' := 'value33'
+client client1 [38] -> kvs_hw4_node_0: put 'key34' := 'value34'
+client client1 [39] -> kvs_hw4_node_0: put 'key35' := 'value35'
+client client1 [40] -> kvs_hw4_node_0: put 'key36' := 'value36'
+client client1 [41] -> kvs_hw4_node_0: put 'key37' := 'value37'
+client client1 [42] -> kvs_hw4_node_0: put 'key38' := 'value38'
+client client1 [43] -> kvs_hw4_node_0: put 'key39' := 'value39'
+client client1 [44] -> kvs_hw4_node_0: put 'key40' := 'value40'
+client client1 [45] -> kvs_hw4_node_0: put 'key41' := 'value41'
+client client1 [46] -> kvs_hw4_node_0: put 'key42' := 'value42'
+client client1 [47] -> kvs_hw4_node_0: put 'key43' := 'value43'
+client client1 [48] -> kvs_hw4_node_0: put 'key44' := 'value44'
+client client1 [49] -> kvs_hw4_node_0: put 'key45' := 'value45'
+client client1 [50] -> kvs_hw4_node_0: put 'key46' := 'value46'
+client client1 [51] -> kvs_hw4_node_0: put 'key47' := 'value47'
+client client1 [52] -> kvs_hw4_node_0: put 'key48' := 'value48'
+client client1 [53] -> kvs_hw4_node_0: put 'key49' := 'value49'
+client client1 [54] -> kvs_hw4_node_0: put 'key50' := 'value50'
+client client1 [55] -> kvs_hw4_node_0: put 'key51' := 'value51'
+client client1 [56] -> kvs_hw4_node_0: put 'key52' := 'value52'
+client client1 [57] -> kvs_hw4_node_0: put 'key53' := 'value53'
+client client1 [58] -> kvs_hw4_node_0: put 'key54' := 'value54'
+client client1 [59] -> kvs_hw4_node_0: put 'key55' := 'value55'
+client client1 [60] -> kvs_hw4_node_0: put 'key56' := 'value56'
+client client1 [61] -> kvs_hw4_node_0: put 'key57' := 'value57'
+client client1 [62] -> kvs_hw4_node_0: put 'key58' := 'value58'
+client client1 [63] -> kvs_hw4_node_0: put 'key59' := 'value59'
+client client1 [64] -> kvs_hw4_node_0: put 'key60' := 'value60'
+client client1 [65] -> kvs_hw4_node_0: put 'key61' := 'value61'
+client client1 [66] -> kvs_hw4_node_0: put 'key62' := 'value62'
+client client1 [67] -> kvs_hw4_node_0: put 'key63' := 'value63'
+client client1 [68] -> kvs_hw4_node_0: put 'key64' := 'value64'
+client client1 [69] -> kvs_hw4_node_0: put 'key65' := 'value65'
+client client1 [70] -> kvs_hw4_node_0: put 'key66' := 'value66'
+client client1 [71] -> kvs_hw4_node_0: put 'key67' := 'value67'
+client client1 [72] -> kvs_hw4_node_0: put 'key68' := 'value68'
+client client1 [73] -> kvs_hw4_node_0: put 'key69' := 'value69'
+client client1 [74] -> kvs_hw4_node_0: put 'key70' := 'value70'
+client client1 [75] -> kvs_hw4_node_0: put 'key71' := 'value71'
+client client1 [76] -> kvs_hw4_node_0: put 'key72' := 'value72'
+client client1 [77] -> kvs_hw4_node_0: put 'key73' := 'value73'
+client client1 [78] -> kvs_hw4_node_0: put 'key74' := 'value74'
+client client1 [79] -> kvs_hw4_node_0: put 'key75' := 'value75'
+client client1 [80] -> kvs_hw4_node_0: put 'key76' := 'value76'
+client client1 [81] -> kvs_hw4_node_0: put 'key77' := 'value77'
+client client1 [82] -> kvs_hw4_node_0: put 'key78' := 'value78'
+client client1 [83] -> kvs_hw4_node_0: put 'key79' := 'value79'
+client client1 [84] -> kvs_hw4_node_0: put 'key80' := 'value80'
+client client1 [85] -> kvs_hw4_node_0: put 'key81' := 'value81'
+client client1 [86] -> kvs_hw4_node_0: put 'key82' := 'value82'
+client client1 [87] -> kvs_hw4_node_0: put 'key83' := 'value83'
+client client1 [88] -> kvs_hw4_node_0: put 'key84' := 'value84'
+client client1 [89] -> kvs_hw4_node_0: put 'key85' := 'value85'
+client client1 [90] -> kvs_hw4_node_0: put 'key86' := 'value86'
+client client1 [91] -> kvs_hw4_node_0: put 'key87' := 'value87'
+client client1 [92] -> kvs_hw4_node_0: put 'key88' := 'value88'
+client client1 [93] -> kvs_hw4_node_0: put 'key89' := 'value89'
+client client1 [94] -> kvs_hw4_node_0: put 'key90' := 'value90'
+client client1 [95] -> kvs_hw4_node_0: put 'key91' := 'value91'
+client client1 [96] -> kvs_hw4_node_0: put 'key92' := 'value92'
+client client1 [97] -> kvs_hw4_node_0: put 'key93' := 'value93'
+client client1 [98] -> kvs_hw4_node_0: put 'key94' := 'value94'
+client client1 [99] -> kvs_hw4_node_0: put 'key95' := 'value95'
+client client1 [100] -> kvs_hw4_node_0: put 'key96' := 'value96'
+client client1 [101] -> kvs_hw4_node_0: put 'key97' := 'value97'
+client client1 [102] -> kvs_hw4_node_0: put 'key98' := 'value98'
+client client1 [103] -> kvs_hw4_node_0: put 'key99' := 'value99'
+client client1 [104] -> kvs_hw4_node_0: put 'key100' := 'value100'
+client client1 [105] -> kvs_hw4_node_0: put 'key101' := 'value101'
+client client1 [106] -> kvs_hw4_node_0: put 'key102' := 'value102'
+client client1 [107] -> kvs_hw4_node_0: put 'key103' := 'value103'
+client client1 [108] -> kvs_hw4_node_0: put 'key104' := 'value104'
+client client1 [109] -> kvs_hw4_node_0: put 'key105' := 'value105'
+client client1 [110] -> kvs_hw4_node_0: put 'key106' := 'value106'
+client client1 [111] -> kvs_hw4_node_0: put 'key107' := 'value107'
+client client1 [112] -> kvs_hw4_node_0: put 'key108' := 'value108'
+client client1 [113] -> kvs_hw4_node_0: put 'key109' := 'value109'
+client client1 [114] -> kvs_hw4_node_0: put 'key110' := 'value110'
+client client1 [115] -> kvs_hw4_node_0: put 'key111' := 'value111'
+client client1 [116] -> kvs_hw4_node_0: put 'key112' := 'value112'
+client client1 [117] -> kvs_hw4_node_0: put 'key113' := 'value113'
+client client1 [118] -> kvs_hw4_node_0: put 'key114' := 'value114'
+client client1 [119] -> kvs_hw4_node_0: put 'key115' := 'value115'
+client client1 [120] -> kvs_hw4_node_0: put 'key116' := 'value116'
+client client1 [121] -> kvs_hw4_node_0: put 'key117' := 'value117'
+client client1 [122] -> kvs_hw4_node_0: put 'key118' := 'value118'
+client client1 [123] -> kvs_hw4_node_0: put 'key119' := 'value119'
+client client1 [124] -> kvs_hw4_node_0: put 'key120' := 'value120'
+client client1 [125] -> kvs_hw4_node_0: put 'key121' := 'value121'
+client client1 [126] -> kvs_hw4_node_0: put 'key122' := 'value122'
+client client1 [127] -> kvs_hw4_node_0: put 'key123' := 'value123'
+client client1 [128] -> kvs_hw4_node_0: put 'key124' := 'value124'
+client client1 [129] -> kvs_hw4_node_0: put 'key125' := 'value125'
+client client1 [130] -> kvs_hw4_node_0: put 'key126' := 'value126'
+client client1 [131] -> kvs_hw4_node_0: put 'key127' := 'value127'
+client client1 [132] -> kvs_hw4_node_0: put 'key128' := 'value128'
+client client1 [133] -> kvs_hw4_node_0: put 'key129' := 'value129'
+client client1 [134] -> kvs_hw4_node_0: put 'key130' := 'value130'
+client client1 [135] -> kvs_hw4_node_0: put 'key131' := 'value131'
+client client1 [136] -> kvs_hw4_node_0: put 'key132' := 'value132'
+client client1 [137] -> kvs_hw4_node_0: put 'key133' := 'value133'
+client client1 [138] -> kvs_hw4_node_0: put 'key134' := 'value134'
+client client1 [139] -> kvs_hw4_node_0: put 'key135' := 'value135'
+client client1 [140] -> kvs_hw4_node_0: put 'key136' := 'value136'
+client client1 [141] -> kvs_hw4_node_0: put 'key137' := 'value137'
+client client1 [142] -> kvs_hw4_node_0: put 'key138' := 'value138'
+client client1 [143] -> kvs_hw4_node_0: put 'key139' := 'value139'
+client client1 [144] -> kvs_hw4_node_0: put 'key140' := 'value140'
+client client1 [145] -> kvs_hw4_node_0: put 'key141' := 'value141'
+client client1 [146] -> kvs_hw4_node_0: put 'key142' := 'value142'
+client client1 [147] -> kvs_hw4_node_0: put 'key143' := 'value143'
+client client1 [148] -> kvs_hw4_node_0: put 'key144' := 'value144'
+client client1 [149] -> kvs_hw4_node_0: put 'key145' := 'value145'
+client client1 [150] -> kvs_hw4_node_0: put 'key146' := 'value146'
+client client1 [151] -> kvs_hw4_node_0: put 'key147' := 'value147'
+client client1 [152] -> kvs_hw4_node_0: put 'key148' := 'value148'
+client client1 [153] -> kvs_hw4_node_0: put 'key149' := 'value149'
+client client1 [154] -> kvs_hw4_node_0: put 'key150' := 'value150'
+client client1 [155] -> kvs_hw4_node_0: put 'key151' := 'value151'
+client client1 [156] -> kvs_hw4_node_0: put 'key152' := 'value152'
+client client1 [157] -> kvs_hw4_node_0: put 'key153' := 'value153'
+client client1 [158] -> kvs_hw4_node_0: put 'key154' := 'value154'
+client client1 [159] -> kvs_hw4_node_0: put 'key155' := 'value155'
+client client1 [160] -> kvs_hw4_node_0: put 'key156' := 'value156'
+client client1 [161] -> kvs_hw4_node_0: put 'key157' := 'value157'
+client client1 [162] -> kvs_hw4_node_0: put 'key158' := 'value158'
+client client1 [163] -> kvs_hw4_node_0: put 'key159' := 'value159'
+client client1 [164] -> kvs_hw4_node_0: put 'key160' := 'value160'
+client client1 [165] -> kvs_hw4_node_0: put 'key161' := 'value161'
+client client1 [166] -> kvs_hw4_node_0: put 'key162' := 'value162'
+client client1 [167] -> kvs_hw4_node_0: put 'key163' := 'value163'
+client client1 [168] -> kvs_hw4_node_0: put 'key164' := 'value164'
+client client1 [169] -> kvs_hw4_node_0: put 'key165' := 'value165'
+client client1 [170] -> kvs_hw4_node_0: put 'key166' := 'value166'
+client client1 [171] -> kvs_hw4_node_0: put 'key167' := 'value167'
+client client1 [172] -> kvs_hw4_node_0: put 'key168' := 'value168'
+client client1 [173] -> kvs_hw4_node_0: put 'key169' := 'value169'
+client client1 [174] -> kvs_hw4_node_0: put 'key170' := 'value170'
+client client1 [175] -> kvs_hw4_node_0: put 'key171' := 'value171'
+client client1 [176] -> kvs_hw4_node_0: put 'key172' := 'value172'
+client client1 [177] -> kvs_hw4_node_0: put 'key173' := 'value173'
+client client1 [178] -> kvs_hw4_node_0: put 'key174' := 'value174'
+client client1 [179] -> kvs_hw4_node_0: put 'key175' := 'value175'
+client client1 [180] -> kvs_hw4_node_0: put 'key176' := 'value176'
+client client1 [181] -> kvs_hw4_node_0: put 'key177' := 'value177'
+client client1 [182] -> kvs_hw4_node_0: put 'key178' := 'value178'
+client client1 [183] -> kvs_hw4_node_0: put 'key179' := 'value179'
+client client1 [184] -> kvs_hw4_node_0: put 'key180' := 'value180'
+client client1 [185] -> kvs_hw4_node_0: put 'key181' := 'value181'
+client client1 [186] -> kvs_hw4_node_0: put 'key182' := 'value182'
+client client1 [187] -> kvs_hw4_node_0: put 'key183' := 'value183'
+client client1 [188] -> kvs_hw4_node_0: put 'key184' := 'value184'
+client client1 [189] -> kvs_hw4_node_0: put 'key185' := 'value185'
+client client1 [190] -> kvs_hw4_node_0: put 'key186' := 'value186'
+client client1 [191] -> kvs_hw4_node_0: put 'key187' := 'value187'
+client client1 [192] -> kvs_hw4_node_0: put 'key188' := 'value188'
+client client1 [193] -> kvs_hw4_node_0: put 'key189' := 'value189'
+client client1 [194] -> kvs_hw4_node_0: put 'key190' := 'value190'
+client client1 [195] -> kvs_hw4_node_0: put 'key191' := 'value191'
+client client1 [196] -> kvs_hw4_node_0: put 'key192' := 'value192'
+client client1 [197] -> kvs_hw4_node_0: put 'key193' := 'value193'
+client client1 [198] -> kvs_hw4_node_0: put 'key194' := 'value194'
+client client1 [199] -> kvs_hw4_node_0: put 'key195' := 'value195'
+client client1 [200] -> kvs_hw4_node_0: put 'key196' := 'value196'
+client client1 [201] -> kvs_hw4_node_0: put 'key197' := 'value197'
+client client1 [202] -> kvs_hw4_node_0: put 'key198' := 'value198'
+client client1 [203] -> kvs_hw4_node_0: put 'key199' := 'value199'
+client client1 [204] -> kvs_hw4_node_0: list
+client client1 [204] -> kvs_hw4_node_0: list |> [86 items]
+client client1 [205] -> kvs_hw4_node_1: list
+client client1 [205] -> kvs_hw4_node_1: list |> [86 items]
+client client1 [206] -> kvs_hw4_node_2: list
+client client1 [206] -> kvs_hw4_node_2: list |> [114 items]
+client client1 [207] -> kvs_hw4_node_3: list
+client client1 [207] -> kvs_hw4_node_3: list |> [114 items]
+dumped logs to ../test_results/2025-06-08_13-01-43/high_volume_puts/nodes/kvs_hw4_node_0
+dumped logs to ../test_results/2025-06-08_13-01-43/high_volume_puts/nodes/kvs_hw4_node_1
+dumped logs to ../test_results/2025-06-08_13-01-43/high_volume_puts/nodes/kvs_hw4_node_2
+dumped logs to ../test_results/2025-06-08_13-01-43/high_volume_puts/nodes/kvs_hw4_node_3
+cleaning up group hw4
+  cleaning up group containers
+removing container kvs_hw4_node_3
+removing container kvs_hw4_node_2
+removing container kvs_hw4_node_1
+removing container kvs_hw4_node_0
+  cleaning up group networks
+removing network kvs_hw4_net_base
+
+
+✓ PASSED high_volume_puts

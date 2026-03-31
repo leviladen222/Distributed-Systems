@@ -1,0 +1,205 @@
+== TEST: [test_many_shards_performance] ==
+
+creating network kvs_hw4_net_base
+created network kvs_hw4_net_base with subnet 172.16.247.0/24
+spawning cluster of 8 nodes
+  starting container kvs_hw4_node_0 (ext_port=9000)
+    attaching container kvs_hw4_node_0 to base network
+    inspecting container kvs_hw4_node_0
+    container kvs_hw4_node_0 spawned, base_net_ip=172.16.247.2
+  starting container kvs_hw4_node_1 (ext_port=9001)
+    attaching container kvs_hw4_node_1 to base network
+    inspecting container kvs_hw4_node_1
+    container kvs_hw4_node_1 spawned, base_net_ip=172.16.247.3
+  starting container kvs_hw4_node_2 (ext_port=9002)
+    attaching container kvs_hw4_node_2 to base network
+    inspecting container kvs_hw4_node_2
+    container kvs_hw4_node_2 spawned, base_net_ip=172.16.247.4
+  starting container kvs_hw4_node_3 (ext_port=9003)
+    attaching container kvs_hw4_node_3 to base network
+    inspecting container kvs_hw4_node_3
+    container kvs_hw4_node_3 spawned, base_net_ip=172.16.247.5
+  starting container kvs_hw4_node_4 (ext_port=9004)
+    attaching container kvs_hw4_node_4 to base network
+    inspecting container kvs_hw4_node_4
+    container kvs_hw4_node_4 spawned, base_net_ip=172.16.247.6
+  starting container kvs_hw4_node_5 (ext_port=9005)
+    attaching container kvs_hw4_node_5 to base network
+    inspecting container kvs_hw4_node_5
+    container kvs_hw4_node_5 spawned, base_net_ip=172.16.247.7
+  starting container kvs_hw4_node_6 (ext_port=9006)
+    attaching container kvs_hw4_node_6 to base network
+    inspecting container kvs_hw4_node_6
+    container kvs_hw4_node_6 spawned, base_net_ip=172.16.247.8
+  starting container kvs_hw4_node_7 (ext_port=9007)
+    attaching container kvs_hw4_node_7 to base network
+    inspecting container kvs_hw4_node_7
+    container kvs_hw4_node_7 spawned, base_net_ip=172.16.247.9
+waiting for nodes to come online...
+  node kvs_hw4_node_0 online
+  node kvs_hw4_node_1 online
+  node kvs_hw4_node_2 online
+  node kvs_hw4_node_3 online
+  node kvs_hw4_node_4 online
+  node kvs_hw4_node_5 online
+  node kvs_hw4_node_6 online
+node kvs_hw4_node_7 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  node kvs_hw4_node_7 online
+all nodes online
+
+> TEST: Many Shards Performance
+client client1: broadcast view
+client client1 [0] -> kvs_hw4_node_0: view {'Perf0': [{'address': '172.16.247.2:8081', 'id': 0}], 'Perf1': [{'address': '172.16.247.3:8081', 'id': 1}], 'Perf2': [{'address': '172.16.247.4:8081', 'id': 2}], 'Perf3': [{'address': '172.16.247.5:8081', 'id': 3}], 'Perf4': [{'address': '172.16.247.6:8081', 'id': 4}], 'Perf5': [{'address': '172.16.247.7:8081', 'id': 5}], 'Perf6': [{'address': '172.16.247.8:8081', 'id': 6}], 'Perf7': [{'address': '172.16.247.9:8081', 'id': 7}]}
+client client1 [1] -> kvs_hw4_node_1: view {'Perf0': [{'address': '172.16.247.2:8081', 'id': 0}], 'Perf1': [{'address': '172.16.247.3:8081', 'id': 1}], 'Perf2': [{'address': '172.16.247.4:8081', 'id': 2}], 'Perf3': [{'address': '172.16.247.5:8081', 'id': 3}], 'Perf4': [{'address': '172.16.247.6:8081', 'id': 4}], 'Perf5': [{'address': '172.16.247.7:8081', 'id': 5}], 'Perf6': [{'address': '172.16.247.8:8081', 'id': 6}], 'Perf7': [{'address': '172.16.247.9:8081', 'id': 7}]}
+client client1 [2] -> kvs_hw4_node_2: view {'Perf0': [{'address': '172.16.247.2:8081', 'id': 0}], 'Perf1': [{'address': '172.16.247.3:8081', 'id': 1}], 'Perf2': [{'address': '172.16.247.4:8081', 'id': 2}], 'Perf3': [{'address': '172.16.247.5:8081', 'id': 3}], 'Perf4': [{'address': '172.16.247.6:8081', 'id': 4}], 'Perf5': [{'address': '172.16.247.7:8081', 'id': 5}], 'Perf6': [{'address': '172.16.247.8:8081', 'id': 6}], 'Perf7': [{'address': '172.16.247.9:8081', 'id': 7}]}
+client client1 [3] -> kvs_hw4_node_3: view {'Perf0': [{'address': '172.16.247.2:8081', 'id': 0}], 'Perf1': [{'address': '172.16.247.3:8081', 'id': 1}], 'Perf2': [{'address': '172.16.247.4:8081', 'id': 2}], 'Perf3': [{'address': '172.16.247.5:8081', 'id': 3}], 'Perf4': [{'address': '172.16.247.6:8081', 'id': 4}], 'Perf5': [{'address': '172.16.247.7:8081', 'id': 5}], 'Perf6': [{'address': '172.16.247.8:8081', 'id': 6}], 'Perf7': [{'address': '172.16.247.9:8081', 'id': 7}]}
+client client1 [4] -> kvs_hw4_node_4: view {'Perf0': [{'address': '172.16.247.2:8081', 'id': 0}], 'Perf1': [{'address': '172.16.247.3:8081', 'id': 1}], 'Perf2': [{'address': '172.16.247.4:8081', 'id': 2}], 'Perf3': [{'address': '172.16.247.5:8081', 'id': 3}], 'Perf4': [{'address': '172.16.247.6:8081', 'id': 4}], 'Perf5': [{'address': '172.16.247.7:8081', 'id': 5}], 'Perf6': [{'address': '172.16.247.8:8081', 'id': 6}], 'Perf7': [{'address': '172.16.247.9:8081', 'id': 7}]}
+client client1 [5] -> kvs_hw4_node_5: view {'Perf0': [{'address': '172.16.247.2:8081', 'id': 0}], 'Perf1': [{'address': '172.16.247.3:8081', 'id': 1}], 'Perf2': [{'address': '172.16.247.4:8081', 'id': 2}], 'Perf3': [{'address': '172.16.247.5:8081', 'id': 3}], 'Perf4': [{'address': '172.16.247.6:8081', 'id': 4}], 'Perf5': [{'address': '172.16.247.7:8081', 'id': 5}], 'Perf6': [{'address': '172.16.247.8:8081', 'id': 6}], 'Perf7': [{'address': '172.16.247.9:8081', 'id': 7}]}
+client client1 [6] -> kvs_hw4_node_6: view {'Perf0': [{'address': '172.16.247.2:8081', 'id': 0}], 'Perf1': [{'address': '172.16.247.3:8081', 'id': 1}], 'Perf2': [{'address': '172.16.247.4:8081', 'id': 2}], 'Perf3': [{'address': '172.16.247.5:8081', 'id': 3}], 'Perf4': [{'address': '172.16.247.6:8081', 'id': 4}], 'Perf5': [{'address': '172.16.247.7:8081', 'id': 5}], 'Perf6': [{'address': '172.16.247.8:8081', 'id': 6}], 'Perf7': [{'address': '172.16.247.9:8081', 'id': 7}]}
+client client1 [7] -> kvs_hw4_node_7: view {'Perf0': [{'address': '172.16.247.2:8081', 'id': 0}], 'Perf1': [{'address': '172.16.247.3:8081', 'id': 1}], 'Perf2': [{'address': '172.16.247.4:8081', 'id': 2}], 'Perf3': [{'address': '172.16.247.5:8081', 'id': 3}], 'Perf4': [{'address': '172.16.247.6:8081', 'id': 4}], 'Perf5': [{'address': '172.16.247.7:8081', 'id': 5}], 'Perf6': [{'address': '172.16.247.8:8081', 'id': 6}], 'Perf7': [{'address': '172.16.247.9:8081', 'id': 7}]}
+View setup: 0.08s
+client client1 [8] -> kvs_hw4_node_0: put 'perf_0' := 'v0'
+client client1 [9] -> kvs_hw4_node_1: put 'perf_1' := 'v1'
+client client1 [10] -> kvs_hw4_node_2: put 'perf_2' := 'v2'
+client client1 [11] -> kvs_hw4_node_3: put 'perf_3' := 'v3'
+client client1 [12] -> kvs_hw4_node_4: put 'perf_4' := 'v4'
+client client1 [13] -> kvs_hw4_node_5: put 'perf_5' := 'v5'
+client client1 [14] -> kvs_hw4_node_6: put 'perf_6' := 'v6'
+client client1 [15] -> kvs_hw4_node_7: put 'perf_7' := 'v7'
+client client1 [16] -> kvs_hw4_node_0: put 'perf_8' := 'v8'
+client client1 [17] -> kvs_hw4_node_1: put 'perf_9' := 'v9'
+client client1 [18] -> kvs_hw4_node_2: put 'perf_10' := 'v10'
+client client1 [19] -> kvs_hw4_node_3: put 'perf_11' := 'v11'
+client client1 [20] -> kvs_hw4_node_4: put 'perf_12' := 'v12'
+client client1 [21] -> kvs_hw4_node_5: put 'perf_13' := 'v13'
+client client1 [22] -> kvs_hw4_node_6: put 'perf_14' := 'v14'
+client client1 [23] -> kvs_hw4_node_7: put 'perf_15' := 'v15'
+client client1 [24] -> kvs_hw4_node_0: put 'perf_16' := 'v16'
+client client1 [25] -> kvs_hw4_node_1: put 'perf_17' := 'v17'
+client client1 [26] -> kvs_hw4_node_2: put 'perf_18' := 'v18'
+client client1 [27] -> kvs_hw4_node_3: put 'perf_19' := 'v19'
+client client1 [28] -> kvs_hw4_node_4: put 'perf_20' := 'v20'
+client client1 [29] -> kvs_hw4_node_5: put 'perf_21' := 'v21'
+client client1 [30] -> kvs_hw4_node_6: put 'perf_22' := 'v22'
+client client1 [31] -> kvs_hw4_node_7: put 'perf_23' := 'v23'
+client client1 [32] -> kvs_hw4_node_0: put 'perf_24' := 'v24'
+client client1 [33] -> kvs_hw4_node_1: put 'perf_25' := 'v25'
+client client1 [34] -> kvs_hw4_node_2: put 'perf_26' := 'v26'
+client client1 [35] -> kvs_hw4_node_3: put 'perf_27' := 'v27'
+client client1 [36] -> kvs_hw4_node_4: put 'perf_28' := 'v28'
+client client1 [37] -> kvs_hw4_node_5: put 'perf_29' := 'v29'
+client client1 [38] -> kvs_hw4_node_6: put 'perf_30' := 'v30'
+client client1 [39] -> kvs_hw4_node_7: put 'perf_31' := 'v31'
+client client1 [40] -> kvs_hw4_node_0: put 'perf_32' := 'v32'
+client client1 [41] -> kvs_hw4_node_1: put 'perf_33' := 'v33'
+client client1 [42] -> kvs_hw4_node_2: put 'perf_34' := 'v34'
+client client1 [43] -> kvs_hw4_node_3: put 'perf_35' := 'v35'
+client client1 [44] -> kvs_hw4_node_4: put 'perf_36' := 'v36'
+client client1 [45] -> kvs_hw4_node_5: put 'perf_37' := 'v37'
+client client1 [46] -> kvs_hw4_node_6: put 'perf_38' := 'v38'
+client client1 [47] -> kvs_hw4_node_7: put 'perf_39' := 'v39'
+W/sec: 103.8
+client client1 [48] -> kvs_hw4_node_4: get 'perf_0'
+client client1 [48] -> kvs_hw4_node_4: get 'perf_0' |> 'v0'
+client client1 [49] -> kvs_hw4_node_5: get 'perf_1'
+client client1 [49] -> kvs_hw4_node_5: get 'perf_1' |> 'v1'
+client client1 [50] -> kvs_hw4_node_6: get 'perf_2'
+client client1 [50] -> kvs_hw4_node_6: get 'perf_2' |> 'v2'
+client client1 [51] -> kvs_hw4_node_7: get 'perf_3'
+client client1 [51] -> kvs_hw4_node_7: get 'perf_3' |> 'v3'
+client client1 [52] -> kvs_hw4_node_0: get 'perf_4'
+client client1 [52] -> kvs_hw4_node_0: get 'perf_4' |> 'v4'
+client client1 [53] -> kvs_hw4_node_1: get 'perf_5'
+client client1 [53] -> kvs_hw4_node_1: get 'perf_5' |> 'v5'
+client client1 [54] -> kvs_hw4_node_2: get 'perf_6'
+client client1 [54] -> kvs_hw4_node_2: get 'perf_6' |> 'v6'
+client client1 [55] -> kvs_hw4_node_3: get 'perf_7'
+client client1 [55] -> kvs_hw4_node_3: get 'perf_7' |> 'v7'
+client client1 [56] -> kvs_hw4_node_4: get 'perf_8'
+client client1 [56] -> kvs_hw4_node_4: get 'perf_8' |> 'v8'
+client client1 [57] -> kvs_hw4_node_5: get 'perf_9'
+client client1 [57] -> kvs_hw4_node_5: get 'perf_9' |> 'v9'
+client client1 [58] -> kvs_hw4_node_6: get 'perf_10'
+client client1 [58] -> kvs_hw4_node_6: get 'perf_10' |> 'v10'
+client client1 [59] -> kvs_hw4_node_7: get 'perf_11'
+client client1 [59] -> kvs_hw4_node_7: get 'perf_11' |> 'v11'
+client client1 [60] -> kvs_hw4_node_0: get 'perf_12'
+client client1 [60] -> kvs_hw4_node_0: get 'perf_12' |> 'v12'
+client client1 [61] -> kvs_hw4_node_1: get 'perf_13'
+client client1 [61] -> kvs_hw4_node_1: get 'perf_13' |> 'v13'
+client client1 [62] -> kvs_hw4_node_2: get 'perf_14'
+client client1 [62] -> kvs_hw4_node_2: get 'perf_14' |> 'v14'
+client client1 [63] -> kvs_hw4_node_3: get 'perf_15'
+client client1 [63] -> kvs_hw4_node_3: get 'perf_15' |> 'v15'
+client client1 [64] -> kvs_hw4_node_4: get 'perf_16'
+client client1 [64] -> kvs_hw4_node_4: get 'perf_16' |> 'v16'
+client client1 [65] -> kvs_hw4_node_5: get 'perf_17'
+client client1 [65] -> kvs_hw4_node_5: get 'perf_17' |> 'v17'
+client client1 [66] -> kvs_hw4_node_6: get 'perf_18'
+client client1 [66] -> kvs_hw4_node_6: get 'perf_18' |> 'v18'
+client client1 [67] -> kvs_hw4_node_7: get 'perf_19'
+client client1 [67] -> kvs_hw4_node_7: get 'perf_19' |> 'v19'
+client client1 [68] -> kvs_hw4_node_0: get 'perf_20'
+client client1 [68] -> kvs_hw4_node_0: get 'perf_20' |> 'v20'
+client client1 [69] -> kvs_hw4_node_1: get 'perf_21'
+client client1 [69] -> kvs_hw4_node_1: get 'perf_21' |> 'v21'
+client client1 [70] -> kvs_hw4_node_2: get 'perf_22'
+client client1 [70] -> kvs_hw4_node_2: get 'perf_22' |> 'v22'
+client client1 [71] -> kvs_hw4_node_3: get 'perf_23'
+client client1 [71] -> kvs_hw4_node_3: get 'perf_23' |> 'v23'
+client client1 [72] -> kvs_hw4_node_4: get 'perf_24'
+client client1 [72] -> kvs_hw4_node_4: get 'perf_24' |> 'v24'
+client client1 [73] -> kvs_hw4_node_5: get 'perf_25'
+client client1 [73] -> kvs_hw4_node_5: get 'perf_25' |> 'v25'
+client client1 [74] -> kvs_hw4_node_6: get 'perf_26'
+client client1 [74] -> kvs_hw4_node_6: get 'perf_26' |> 'v26'
+client client1 [75] -> kvs_hw4_node_7: get 'perf_27'
+client client1 [75] -> kvs_hw4_node_7: get 'perf_27' |> 'v27'
+client client1 [76] -> kvs_hw4_node_0: get 'perf_28'
+client client1 [76] -> kvs_hw4_node_0: get 'perf_28' |> 'v28'
+client client1 [77] -> kvs_hw4_node_1: get 'perf_29'
+client client1 [77] -> kvs_hw4_node_1: get 'perf_29' |> 'v29'
+client client1 [78] -> kvs_hw4_node_2: get 'perf_30'
+client client1 [78] -> kvs_hw4_node_2: get 'perf_30' |> 'v30'
+client client1 [79] -> kvs_hw4_node_3: get 'perf_31'
+client client1 [79] -> kvs_hw4_node_3: get 'perf_31' |> 'v31'
+client client1 [80] -> kvs_hw4_node_4: get 'perf_32'
+client client1 [80] -> kvs_hw4_node_4: get 'perf_32' |> 'v32'
+client client1 [81] -> kvs_hw4_node_5: get 'perf_33'
+client client1 [81] -> kvs_hw4_node_5: get 'perf_33' |> 'v33'
+client client1 [82] -> kvs_hw4_node_6: get 'perf_34'
+client client1 [82] -> kvs_hw4_node_6: get 'perf_34' |> 'v34'
+client client1 [83] -> kvs_hw4_node_7: get 'perf_35'
+client client1 [83] -> kvs_hw4_node_7: get 'perf_35' |> 'v35'
+client client1 [84] -> kvs_hw4_node_0: get 'perf_36'
+client client1 [84] -> kvs_hw4_node_0: get 'perf_36' |> 'v36'
+client client1 [85] -> kvs_hw4_node_1: get 'perf_37'
+client client1 [85] -> kvs_hw4_node_1: get 'perf_37' |> 'v37'
+client client1 [86] -> kvs_hw4_node_2: get 'perf_38'
+client client1 [86] -> kvs_hw4_node_2: get 'perf_38' |> 'v38'
+client client1 [87] -> kvs_hw4_node_3: get 'perf_39'
+client client1 [87] -> kvs_hw4_node_3: get 'perf_39' |> 'v39'
+R/sec: 98.1
+dumped logs to ../test_results/2025-06-08_17-22-33/test_many_shards_performance/nodes/kvs_hw4_node_0
+dumped logs to ../test_results/2025-06-08_17-22-33/test_many_shards_performance/nodes/kvs_hw4_node_1
+dumped logs to ../test_results/2025-06-08_17-22-33/test_many_shards_performance/nodes/kvs_hw4_node_2
+dumped logs to ../test_results/2025-06-08_17-22-33/test_many_shards_performance/nodes/kvs_hw4_node_3
+dumped logs to ../test_results/2025-06-08_17-22-33/test_many_shards_performance/nodes/kvs_hw4_node_4
+dumped logs to ../test_results/2025-06-08_17-22-33/test_many_shards_performance/nodes/kvs_hw4_node_5
+dumped logs to ../test_results/2025-06-08_17-22-33/test_many_shards_performance/nodes/kvs_hw4_node_6
+dumped logs to ../test_results/2025-06-08_17-22-33/test_many_shards_performance/nodes/kvs_hw4_node_7
+cleaning up group hw4
+  cleaning up group containers
+removing container kvs_hw4_node_7
+removing container kvs_hw4_node_6
+removing container kvs_hw4_node_5
+removing container kvs_hw4_node_4
+removing container kvs_hw4_node_3
+removing container kvs_hw4_node_2
+removing container kvs_hw4_node_1
+removing container kvs_hw4_node_0
+  cleaning up group networks
+removing network kvs_hw4_net_base
+
+
+✓ PASSED test_many_shards_performance

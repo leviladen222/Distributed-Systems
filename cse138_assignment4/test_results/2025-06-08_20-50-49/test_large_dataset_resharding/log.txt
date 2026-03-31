@@ -1,0 +1,234 @@
+== TEST: [test_large_dataset_resharding] ==
+
+creating network kvs_hw4_net_base
+created network kvs_hw4_net_base with subnet 172.16.25.0/24
+spawning cluster of 6 nodes
+  starting container kvs_hw4_node_0 (ext_port=9000)
+    attaching container kvs_hw4_node_0 to base network
+    inspecting container kvs_hw4_node_0
+    container kvs_hw4_node_0 spawned, base_net_ip=172.16.25.2
+  starting container kvs_hw4_node_1 (ext_port=9001)
+    attaching container kvs_hw4_node_1 to base network
+    inspecting container kvs_hw4_node_1
+    container kvs_hw4_node_1 spawned, base_net_ip=172.16.25.3
+  starting container kvs_hw4_node_2 (ext_port=9002)
+    attaching container kvs_hw4_node_2 to base network
+    inspecting container kvs_hw4_node_2
+    container kvs_hw4_node_2 spawned, base_net_ip=172.16.25.4
+  starting container kvs_hw4_node_3 (ext_port=9003)
+    attaching container kvs_hw4_node_3 to base network
+    inspecting container kvs_hw4_node_3
+    container kvs_hw4_node_3 spawned, base_net_ip=172.16.25.5
+  starting container kvs_hw4_node_4 (ext_port=9004)
+    attaching container kvs_hw4_node_4 to base network
+    inspecting container kvs_hw4_node_4
+    container kvs_hw4_node_4 spawned, base_net_ip=172.16.25.6
+  starting container kvs_hw4_node_5 (ext_port=9005)
+    attaching container kvs_hw4_node_5 to base network
+    inspecting container kvs_hw4_node_5
+    container kvs_hw4_node_5 spawned, base_net_ip=172.16.25.7
+waiting for nodes to come online...
+  node kvs_hw4_node_0 online
+  node kvs_hw4_node_1 online
+  node kvs_hw4_node_2 online
+  node kvs_hw4_node_3 online
+  node kvs_hw4_node_4 online
+node kvs_hw4_node_5 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+node kvs_hw4_node_5 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  node kvs_hw4_node_5 online
+all nodes online
+
+> TEST: Large Dataset Resharding
+client client1: broadcast view
+client client1 [0] -> kvs_hw4_node_0: view {'LargeA': [{'address': '172.16.25.2:8081', 'id': 0}, {'address': '172.16.25.3:8081', 'id': 1}], 'LargeB': [{'address': '172.16.25.4:8081', 'id': 2}, {'address': '172.16.25.5:8081', 'id': 3}]}
+client client1 [1] -> kvs_hw4_node_1: view {'LargeA': [{'address': '172.16.25.2:8081', 'id': 0}, {'address': '172.16.25.3:8081', 'id': 1}], 'LargeB': [{'address': '172.16.25.4:8081', 'id': 2}, {'address': '172.16.25.5:8081', 'id': 3}]}
+client client1 [2] -> kvs_hw4_node_2: view {'LargeA': [{'address': '172.16.25.2:8081', 'id': 0}, {'address': '172.16.25.3:8081', 'id': 1}], 'LargeB': [{'address': '172.16.25.4:8081', 'id': 2}, {'address': '172.16.25.5:8081', 'id': 3}]}
+client client1 [3] -> kvs_hw4_node_3: view {'LargeA': [{'address': '172.16.25.2:8081', 'id': 0}, {'address': '172.16.25.3:8081', 'id': 1}], 'LargeB': [{'address': '172.16.25.4:8081', 'id': 2}, {'address': '172.16.25.5:8081', 'id': 3}]}
+client client1: broadcast view
+client client1 [84] -> kvs_hw4_node_0: view {'LargeA': [{'address': '172.16.25.2:8081', 'id': 0}, {'address': '172.16.25.3:8081', 'id': 1}], 'LargeB': [{'address': '172.16.25.4:8081', 'id': 2}, {'address': '172.16.25.5:8081', 'id': 3}], 'LargeC': [{'address': '172.16.25.6:8081', 'id': 4}, {'address': '172.16.25.7:8081', 'id': 5}]}
+client client1 [85] -> kvs_hw4_node_1: view {'LargeA': [{'address': '172.16.25.2:8081', 'id': 0}, {'address': '172.16.25.3:8081', 'id': 1}], 'LargeB': [{'address': '172.16.25.4:8081', 'id': 2}, {'address': '172.16.25.5:8081', 'id': 3}], 'LargeC': [{'address': '172.16.25.6:8081', 'id': 4}, {'address': '172.16.25.7:8081', 'id': 5}]}
+client client1 [86] -> kvs_hw4_node_2: view {'LargeA': [{'address': '172.16.25.2:8081', 'id': 0}, {'address': '172.16.25.3:8081', 'id': 1}], 'LargeB': [{'address': '172.16.25.4:8081', 'id': 2}, {'address': '172.16.25.5:8081', 'id': 3}], 'LargeC': [{'address': '172.16.25.6:8081', 'id': 4}, {'address': '172.16.25.7:8081', 'id': 5}]}
+client client1 [87] -> kvs_hw4_node_3: view {'LargeA': [{'address': '172.16.25.2:8081', 'id': 0}, {'address': '172.16.25.3:8081', 'id': 1}], 'LargeB': [{'address': '172.16.25.4:8081', 'id': 2}, {'address': '172.16.25.5:8081', 'id': 3}], 'LargeC': [{'address': '172.16.25.6:8081', 'id': 4}, {'address': '172.16.25.7:8081', 'id': 5}]}
+client client1 [88] -> kvs_hw4_node_4: view {'LargeA': [{'address': '172.16.25.2:8081', 'id': 0}, {'address': '172.16.25.3:8081', 'id': 1}], 'LargeB': [{'address': '172.16.25.4:8081', 'id': 2}, {'address': '172.16.25.5:8081', 'id': 3}], 'LargeC': [{'address': '172.16.25.6:8081', 'id': 4}, {'address': '172.16.25.7:8081', 'id': 5}]}
+client client1 [89] -> kvs_hw4_node_5: view {'LargeA': [{'address': '172.16.25.2:8081', 'id': 0}, {'address': '172.16.25.3:8081', 'id': 1}], 'LargeB': [{'address': '172.16.25.4:8081', 'id': 2}, {'address': '172.16.25.5:8081', 'id': 3}], 'LargeC': [{'address': '172.16.25.6:8081', 'id': 4}, {'address': '172.16.25.7:8081', 'id': 5}]}
+Reshard time: 5.36s
+client client1 [90] -> kvs_hw4_node_0: get 'lk_0'
+client client1 [90] -> kvs_hw4_node_0: get 'lk_0' |> 'lv_0'
+client client1 [91] -> kvs_hw4_node_0: get 'lk_1'
+client client1 [91] -> kvs_hw4_node_0: get 'lk_1' |> 'lv_1'
+client client1 [92] -> kvs_hw4_node_0: get 'lk_2'
+client client1 [92] -> kvs_hw4_node_0: get 'lk_2' |> 'lv_2'
+client client1 [93] -> kvs_hw4_node_0: get 'lk_3'
+client client1 [93] -> kvs_hw4_node_0: get 'lk_3' |> 'lv_3'
+client client1 [94] -> kvs_hw4_node_0: get 'lk_4'
+client client1 [94] -> kvs_hw4_node_0: get 'lk_4' |> 'lv_4'
+client client1 [95] -> kvs_hw4_node_0: get 'lk_5'
+client client1 [95] -> kvs_hw4_node_0: get 'lk_5' |> 'lv_5'
+client client1 [96] -> kvs_hw4_node_0: get 'lk_6'
+client client1 [96] -> kvs_hw4_node_0: get 'lk_6' |> 'lv_6'
+client client1 [97] -> kvs_hw4_node_0: get 'lk_7'
+client client1 [97] -> kvs_hw4_node_0: get 'lk_7' |> 'lv_7'
+client client1 [98] -> kvs_hw4_node_0: get 'lk_8'
+client client1 [98] -> kvs_hw4_node_0: get 'lk_8' |> 'lv_8'
+client client1 [99] -> kvs_hw4_node_0: get 'lk_9'
+client client1 [99] -> kvs_hw4_node_0: get 'lk_9' |> 'lv_9'
+client client1 [100] -> kvs_hw4_node_0: get 'lk_10'
+client client1 [100] -> kvs_hw4_node_0: get 'lk_10' |> 'lv_10'
+client client1 [101] -> kvs_hw4_node_0: get 'lk_11'
+client client1 [101] -> kvs_hw4_node_0: get 'lk_11' |> 'lv_11'
+client client1 [102] -> kvs_hw4_node_0: get 'lk_12'
+client client1 [102] -> kvs_hw4_node_0: get 'lk_12' |> 'lv_12'
+client client1 [103] -> kvs_hw4_node_0: get 'lk_13'
+client client1 [103] -> kvs_hw4_node_0: get 'lk_13' |> 'lv_13'
+client client1 [104] -> kvs_hw4_node_0: get 'lk_14'
+client client1 [104] -> kvs_hw4_node_0: get 'lk_14' |> 'lv_14'
+client client1 [105] -> kvs_hw4_node_0: get 'lk_15'
+client client1 [105] -> kvs_hw4_node_0: get 'lk_15' |> 'lv_15'
+client client1 [106] -> kvs_hw4_node_0: get 'lk_16'
+client client1 [106] -> kvs_hw4_node_0: get 'lk_16' |> 'lv_16'
+client client1 [107] -> kvs_hw4_node_0: get 'lk_17'
+client client1 [107] -> kvs_hw4_node_0: get 'lk_17' |> 'lv_17'
+client client1 [108] -> kvs_hw4_node_0: get 'lk_18'
+client client1 [108] -> kvs_hw4_node_0: get 'lk_18' |> 'lv_18'
+client client1 [109] -> kvs_hw4_node_0: get 'lk_19'
+client client1 [109] -> kvs_hw4_node_0: get 'lk_19' |> 'lv_19'
+client client1 [110] -> kvs_hw4_node_0: get 'lk_20'
+client client1 [110] -> kvs_hw4_node_0: get 'lk_20' |> 'lv_20'
+client client1 [111] -> kvs_hw4_node_0: get 'lk_21'
+client client1 [111] -> kvs_hw4_node_0: get 'lk_21' |> 'lv_21'
+client client1 [112] -> kvs_hw4_node_0: get 'lk_22'
+client client1 [112] -> kvs_hw4_node_0: get 'lk_22' |> 'lv_22'
+client client1 [113] -> kvs_hw4_node_0: get 'lk_23'
+client client1 [113] -> kvs_hw4_node_0: get 'lk_23' |> 'lv_23'
+client client1 [114] -> kvs_hw4_node_0: get 'lk_24'
+client client1 [114] -> kvs_hw4_node_0: get 'lk_24' |> 'lv_24'
+client client1 [115] -> kvs_hw4_node_0: get 'lk_25'
+client client1 [115] -> kvs_hw4_node_0: get 'lk_25' |> 'lv_25'
+client client1 [116] -> kvs_hw4_node_0: get 'lk_26'
+client client1 [116] -> kvs_hw4_node_0: get 'lk_26' |> 'lv_26'
+client client1 [117] -> kvs_hw4_node_0: get 'lk_27'
+client client1 [117] -> kvs_hw4_node_0: get 'lk_27' |> 'lv_27'
+client client1 [118] -> kvs_hw4_node_0: get 'lk_28'
+client client1 [118] -> kvs_hw4_node_0: get 'lk_28' |> 'lv_28'
+client client1 [119] -> kvs_hw4_node_0: get 'lk_29'
+client client1 [119] -> kvs_hw4_node_0: get 'lk_29' |> 'lv_29'
+client client1 [120] -> kvs_hw4_node_0: get 'lk_30'
+client client1 [120] -> kvs_hw4_node_0: get 'lk_30' |> 'lv_30'
+client client1 [121] -> kvs_hw4_node_0: get 'lk_31'
+client client1 [121] -> kvs_hw4_node_0: get 'lk_31' |> 'lv_31'
+client client1 [122] -> kvs_hw4_node_0: get 'lk_32'
+client client1 [122] -> kvs_hw4_node_0: get 'lk_32' |> 'lv_32'
+client client1 [123] -> kvs_hw4_node_0: get 'lk_33'
+client client1 [123] -> kvs_hw4_node_0: get 'lk_33' |> 'lv_33'
+client client1 [124] -> kvs_hw4_node_0: get 'lk_34'
+client client1 [124] -> kvs_hw4_node_0: get 'lk_34' |> 'lv_34'
+client client1 [125] -> kvs_hw4_node_0: get 'lk_35'
+client client1 [125] -> kvs_hw4_node_0: get 'lk_35' |> 'lv_35'
+client client1 [126] -> kvs_hw4_node_0: get 'lk_36'
+client client1 [126] -> kvs_hw4_node_0: get 'lk_36' |> 'lv_36'
+client client1 [127] -> kvs_hw4_node_0: get 'lk_37'
+client client1 [127] -> kvs_hw4_node_0: get 'lk_37' |> 'lv_37'
+client client1 [128] -> kvs_hw4_node_0: get 'lk_38'
+client client1 [128] -> kvs_hw4_node_0: get 'lk_38' |> 'lv_38'
+client client1 [129] -> kvs_hw4_node_0: get 'lk_39'
+client client1 [129] -> kvs_hw4_node_0: get 'lk_39' |> 'lv_39'
+client client1 [130] -> kvs_hw4_node_0: get 'lk_40'
+client client1 [130] -> kvs_hw4_node_0: get 'lk_40' |> 'lv_40'
+client client1 [131] -> kvs_hw4_node_0: get 'lk_41'
+client client1 [131] -> kvs_hw4_node_0: get 'lk_41' |> 'lv_41'
+client client1 [132] -> kvs_hw4_node_0: get 'lk_42'
+client client1 [132] -> kvs_hw4_node_0: get 'lk_42' |> 'lv_42'
+client client1 [133] -> kvs_hw4_node_0: get 'lk_43'
+client client1 [133] -> kvs_hw4_node_0: get 'lk_43' |> 'lv_43'
+client client1 [134] -> kvs_hw4_node_0: get 'lk_44'
+client client1 [134] -> kvs_hw4_node_0: get 'lk_44' |> 'lv_44'
+client client1 [135] -> kvs_hw4_node_0: get 'lk_45'
+client client1 [135] -> kvs_hw4_node_0: get 'lk_45' |> 'lv_45'
+client client1 [136] -> kvs_hw4_node_0: get 'lk_46'
+client client1 [136] -> kvs_hw4_node_0: get 'lk_46' |> 'lv_46'
+client client1 [137] -> kvs_hw4_node_0: get 'lk_47'
+client client1 [137] -> kvs_hw4_node_0: get 'lk_47' |> 'lv_47'
+client client1 [138] -> kvs_hw4_node_0: get 'lk_48'
+client client1 [138] -> kvs_hw4_node_0: get 'lk_48' |> 'lv_48'
+client client1 [139] -> kvs_hw4_node_0: get 'lk_49'
+client client1 [139] -> kvs_hw4_node_0: get 'lk_49' |> 'lv_49'
+client client1 [140] -> kvs_hw4_node_0: get 'lk_50'
+client client1 [140] -> kvs_hw4_node_0: get 'lk_50' |> 'lv_50'
+client client1 [141] -> kvs_hw4_node_0: get 'lk_51'
+client client1 [141] -> kvs_hw4_node_0: get 'lk_51' |> 'lv_51'
+client client1 [142] -> kvs_hw4_node_0: get 'lk_52'
+client client1 [142] -> kvs_hw4_node_0: get 'lk_52' |> 'lv_52'
+client client1 [143] -> kvs_hw4_node_0: get 'lk_53'
+client client1 [143] -> kvs_hw4_node_0: get 'lk_53' |> 'lv_53'
+client client1 [144] -> kvs_hw4_node_0: get 'lk_54'
+client client1 [144] -> kvs_hw4_node_0: get 'lk_54' |> 'lv_54'
+client client1 [145] -> kvs_hw4_node_0: get 'lk_55'
+client client1 [145] -> kvs_hw4_node_0: get 'lk_55' |> 'lv_55'
+client client1 [146] -> kvs_hw4_node_0: get 'lk_56'
+client client1 [146] -> kvs_hw4_node_0: get 'lk_56' |> 'lv_56'
+client client1 [147] -> kvs_hw4_node_0: get 'lk_57'
+client client1 [147] -> kvs_hw4_node_0: get 'lk_57' |> 'lv_57'
+client client1 [148] -> kvs_hw4_node_0: get 'lk_58'
+client client1 [148] -> kvs_hw4_node_0: get 'lk_58' |> 'lv_58'
+client client1 [149] -> kvs_hw4_node_0: get 'lk_59'
+client client1 [149] -> kvs_hw4_node_0: get 'lk_59' |> 'lv_59'
+client client1 [150] -> kvs_hw4_node_0: get 'lk_60'
+client client1 [150] -> kvs_hw4_node_0: get 'lk_60' |> 'lv_60'
+client client1 [151] -> kvs_hw4_node_0: get 'lk_61'
+client client1 [151] -> kvs_hw4_node_0: get 'lk_61' |> 'lv_61'
+client client1 [152] -> kvs_hw4_node_0: get 'lk_62'
+client client1 [152] -> kvs_hw4_node_0: get 'lk_62' |> 'lv_62'
+client client1 [153] -> kvs_hw4_node_0: get 'lk_63'
+client client1 [153] -> kvs_hw4_node_0: get 'lk_63' |> 'lv_63'
+client client1 [154] -> kvs_hw4_node_0: get 'lk_64'
+client client1 [154] -> kvs_hw4_node_0: get 'lk_64' |> 'lv_64'
+client client1 [155] -> kvs_hw4_node_0: get 'lk_65'
+client client1 [155] -> kvs_hw4_node_0: get 'lk_65' |> 'lv_65'
+client client1 [156] -> kvs_hw4_node_0: get 'lk_66'
+client client1 [156] -> kvs_hw4_node_0: get 'lk_66' |> 'lv_66'
+client client1 [157] -> kvs_hw4_node_0: get 'lk_67'
+client client1 [157] -> kvs_hw4_node_0: get 'lk_67' |> 'lv_67'
+client client1 [158] -> kvs_hw4_node_0: get 'lk_68'
+client client1 [158] -> kvs_hw4_node_0: get 'lk_68' |> 'lv_68'
+client client1 [159] -> kvs_hw4_node_0: get 'lk_69'
+client client1 [159] -> kvs_hw4_node_0: get 'lk_69' |> 'lv_69'
+client client1 [160] -> kvs_hw4_node_0: get 'lk_70'
+client client1 [160] -> kvs_hw4_node_0: get 'lk_70' |> 'lv_70'
+client client1 [161] -> kvs_hw4_node_0: get 'lk_71'
+client client1 [161] -> kvs_hw4_node_0: get 'lk_71' |> 'lv_71'
+client client1 [162] -> kvs_hw4_node_0: get 'lk_72'
+client client1 [162] -> kvs_hw4_node_0: get 'lk_72' |> 'lv_72'
+client client1 [163] -> kvs_hw4_node_0: get 'lk_73'
+client client1 [163] -> kvs_hw4_node_0: get 'lk_73' |> 'lv_73'
+client client1 [164] -> kvs_hw4_node_0: get 'lk_74'
+client client1 [164] -> kvs_hw4_node_0: get 'lk_74' |> 'lv_74'
+client client1 [165] -> kvs_hw4_node_0: get 'lk_75'
+client client1 [165] -> kvs_hw4_node_0: get 'lk_75' |> 'lv_75'
+client client1 [166] -> kvs_hw4_node_0: get 'lk_76'
+client client1 [166] -> kvs_hw4_node_0: get 'lk_76' |> 'lv_76'
+client client1 [167] -> kvs_hw4_node_0: get 'lk_77'
+client client1 [167] -> kvs_hw4_node_0: get 'lk_77' |> 'lv_77'
+client client1 [168] -> kvs_hw4_node_0: get 'lk_78'
+client client1 [168] -> kvs_hw4_node_0: get 'lk_78' |> 'lv_78'
+client client1 [169] -> kvs_hw4_node_0: get 'lk_79'
+client client1 [169] -> kvs_hw4_node_0: get 'lk_79' |> 'lv_79'
+Integrity: 100.0%
+dumped logs to ../test_results/2025-06-08_20-50-49/test_large_dataset_resharding/nodes/kvs_hw4_node_0
+dumped logs to ../test_results/2025-06-08_20-50-49/test_large_dataset_resharding/nodes/kvs_hw4_node_1
+dumped logs to ../test_results/2025-06-08_20-50-49/test_large_dataset_resharding/nodes/kvs_hw4_node_2
+dumped logs to ../test_results/2025-06-08_20-50-49/test_large_dataset_resharding/nodes/kvs_hw4_node_3
+dumped logs to ../test_results/2025-06-08_20-50-49/test_large_dataset_resharding/nodes/kvs_hw4_node_4
+dumped logs to ../test_results/2025-06-08_20-50-49/test_large_dataset_resharding/nodes/kvs_hw4_node_5
+cleaning up group hw4
+  cleaning up group containers
+removing container kvs_hw4_node_5
+removing container kvs_hw4_node_4
+removing container kvs_hw4_node_3
+removing container kvs_hw4_node_2
+removing container kvs_hw4_node_1
+removing container kvs_hw4_node_0
+  cleaning up group networks
+removing network kvs_hw4_net_base
+
+
+✓ PASSED test_large_dataset_resharding

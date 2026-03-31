@@ -1,0 +1,87 @@
+ * Serving Flask app 'app'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8081
+ * Running on http://172.17.0.3:8081
+[33mPress CTRL+C to quit[0m
+192.168.65.1 - - [09/Jun/2025 04:33:12] "GET /ping HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 04:33:12] "PUT /view HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_20 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 04:33:14] "PUT /data/lk_21 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 04:33:14] "PUT /data/lk_1 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 04:33:14] "PUT /data/lk_41 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_22 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 04:33:14] "PUT /data/lk_61 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_23 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_42 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_2 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_3 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_43 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_44 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 04:33:14] "PUT /data/lk_45 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 04:33:14] "PUT /data/lk_25 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 04:33:14] "PUT /data/lk_65 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 04:33:14] "PUT /data/lk_5 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_26 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_6 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_48 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_66 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_27 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 04:33:14] "PUT /data/lk_49 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_8 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_50 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 04:33:14] "PUT /data/lk_9 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_28 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 04:33:14] "PUT /data/lk_69 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_51 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 04:33:14] "PUT /data/lk_29 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_11 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 04:33:14] "PUT /data/lk_53 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_12 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_71 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_32 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 04:33:14] "PUT /data/lk_33 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_72 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 04:33:14] "PUT /data/lk_13 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_55 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 04:33:14] "PUT /data/lk_73 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_56 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 04:33:14] "PUT /data/lk_57 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_74 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_36 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 04:33:14] "PUT /data/lk_37 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_58 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_75 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_38 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 04:33:14] "PUT /data/lk_17 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 04:33:14] "PUT /data/lk_77 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_18 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:14] "PUT /internal/data/lk_78 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:17] "GET /internal/sync HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:18] "PUT /move/data/lk_20 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:18] "PUT /move/data/lk_1 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:18] "PUT /move/data/lk_22 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:18] "PUT /move/data/lk_23 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:18] "PUT /move/data/lk_42 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:18] "PUT /move/data/lk_3 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:18] "PUT /move/data/lk_43 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:18] "PUT /move/data/lk_45 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:18] "PUT /move/data/lk_26 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:18] "PUT /move/data/lk_6 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:18] "PUT /move/data/lk_66 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:18] "PUT /move/data/lk_50 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:18] "PUT /move/data/lk_11 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:18] "PUT /move/data/lk_72 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:18] "PUT /move/data/lk_55 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:18] "PUT /move/data/lk_56 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:18] "PUT /move/data/lk_57 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:18] "PUT /move/data/lk_58 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:18] "PUT /move/data/lk_75 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:18] "PUT /move/data/lk_38 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:18] "PUT /move/data/lk_17 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:18] "PUT /move/data/lk_18 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:18] "PUT /move/data/lk_77 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:18] "PUT /move/data/lk_78 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 04:33:18] "PUT /view HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:33:22] "GET /internal/sync HTTP/1.1" 200 -

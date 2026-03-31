@@ -1,0 +1,213 @@
+== TEST: [large_scale_sharding] ==
+
+creating network kvs_hw4_net_base
+created network kvs_hw4_net_base with subnet 172.16.29.0/24
+spawning cluster of 6 nodes
+  starting container kvs_hw4_node_0 (ext_port=9000)
+    attaching container kvs_hw4_node_0 to base network
+    inspecting container kvs_hw4_node_0
+    container kvs_hw4_node_0 spawned, base_net_ip=172.16.29.2
+  starting container kvs_hw4_node_1 (ext_port=9001)
+    attaching container kvs_hw4_node_1 to base network
+    inspecting container kvs_hw4_node_1
+    container kvs_hw4_node_1 spawned, base_net_ip=172.16.29.3
+  starting container kvs_hw4_node_2 (ext_port=9002)
+    attaching container kvs_hw4_node_2 to base network
+    inspecting container kvs_hw4_node_2
+    container kvs_hw4_node_2 spawned, base_net_ip=172.16.29.4
+  starting container kvs_hw4_node_3 (ext_port=9003)
+    attaching container kvs_hw4_node_3 to base network
+    inspecting container kvs_hw4_node_3
+    container kvs_hw4_node_3 spawned, base_net_ip=172.16.29.5
+  starting container kvs_hw4_node_4 (ext_port=9004)
+    attaching container kvs_hw4_node_4 to base network
+    inspecting container kvs_hw4_node_4
+    container kvs_hw4_node_4 spawned, base_net_ip=172.16.29.6
+  starting container kvs_hw4_node_5 (ext_port=9005)
+    attaching container kvs_hw4_node_5 to base network
+    inspecting container kvs_hw4_node_5
+    container kvs_hw4_node_5 spawned, base_net_ip=172.16.29.7
+waiting for nodes to come online...
+  node kvs_hw4_node_0 online
+  node kvs_hw4_node_1 online
+  node kvs_hw4_node_2 online
+  node kvs_hw4_node_3 online
+  node kvs_hw4_node_4 online
+node kvs_hw4_node_5 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+node kvs_hw4_node_5 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  node kvs_hw4_node_5 online
+all nodes online
+
+> TEST: Large Scale Sharding
+client client1: broadcast view
+client client1 [0] -> kvs_hw4_node_0: view {'DataShard1': [{'address': '172.16.29.2:8081', 'id': 0}, {'address': '172.16.29.3:8081', 'id': 1}], 'DataShard2': [{'address': '172.16.29.4:8081', 'id': 2}, {'address': '172.16.29.5:8081', 'id': 3}], 'DataShard3': [{'address': '172.16.29.6:8081', 'id': 4}, {'address': '172.16.29.7:8081', 'id': 5}]}
+client client1 [1] -> kvs_hw4_node_1: view {'DataShard1': [{'address': '172.16.29.2:8081', 'id': 0}, {'address': '172.16.29.3:8081', 'id': 1}], 'DataShard2': [{'address': '172.16.29.4:8081', 'id': 2}, {'address': '172.16.29.5:8081', 'id': 3}], 'DataShard3': [{'address': '172.16.29.6:8081', 'id': 4}, {'address': '172.16.29.7:8081', 'id': 5}]}
+client client1 [2] -> kvs_hw4_node_2: view {'DataShard1': [{'address': '172.16.29.2:8081', 'id': 0}, {'address': '172.16.29.3:8081', 'id': 1}], 'DataShard2': [{'address': '172.16.29.4:8081', 'id': 2}, {'address': '172.16.29.5:8081', 'id': 3}], 'DataShard3': [{'address': '172.16.29.6:8081', 'id': 4}, {'address': '172.16.29.7:8081', 'id': 5}]}
+client client1 [3] -> kvs_hw4_node_3: view {'DataShard1': [{'address': '172.16.29.2:8081', 'id': 0}, {'address': '172.16.29.3:8081', 'id': 1}], 'DataShard2': [{'address': '172.16.29.4:8081', 'id': 2}, {'address': '172.16.29.5:8081', 'id': 3}], 'DataShard3': [{'address': '172.16.29.6:8081', 'id': 4}, {'address': '172.16.29.7:8081', 'id': 5}]}
+client client1 [4] -> kvs_hw4_node_4: view {'DataShard1': [{'address': '172.16.29.2:8081', 'id': 0}, {'address': '172.16.29.3:8081', 'id': 1}], 'DataShard2': [{'address': '172.16.29.4:8081', 'id': 2}, {'address': '172.16.29.5:8081', 'id': 3}], 'DataShard3': [{'address': '172.16.29.6:8081', 'id': 4}, {'address': '172.16.29.7:8081', 'id': 5}]}
+client client1 [5] -> kvs_hw4_node_5: view {'DataShard1': [{'address': '172.16.29.2:8081', 'id': 0}, {'address': '172.16.29.3:8081', 'id': 1}], 'DataShard2': [{'address': '172.16.29.4:8081', 'id': 2}, {'address': '172.16.29.5:8081', 'id': 3}], 'DataShard3': [{'address': '172.16.29.6:8081', 'id': 4}, {'address': '172.16.29.7:8081', 'id': 5}]}
+client client1 [6] -> kvs_hw4_node_0: put 'large_key_0000' := 'val_large_key_0000'
+client client1 [7] -> kvs_hw4_node_0: put 'large_key_0001' := 'val_large_key_0001'
+client client1 [8] -> kvs_hw4_node_0: put 'large_key_0002' := 'val_large_key_0002'
+client client1 [9] -> kvs_hw4_node_0: put 'large_key_0003' := 'val_large_key_0003'
+client client1 [10] -> kvs_hw4_node_0: put 'large_key_0004' := 'val_large_key_0004'
+client client1 [11] -> kvs_hw4_node_0: put 'large_key_0005' := 'val_large_key_0005'
+client client1 [12] -> kvs_hw4_node_0: put 'large_key_0006' := 'val_large_key_0006'
+client client1 [13] -> kvs_hw4_node_0: put 'large_key_0007' := 'val_large_key_0007'
+client client1 [14] -> kvs_hw4_node_0: put 'large_key_0008' := 'val_large_key_0008'
+client client1 [15] -> kvs_hw4_node_0: put 'large_key_0009' := 'val_large_key_0009'
+client client1 [16] -> kvs_hw4_node_0: put 'large_key_0010' := 'val_large_key_0010'
+client client1 [17] -> kvs_hw4_node_0: put 'large_key_0011' := 'val_large_key_0011'
+client client1 [18] -> kvs_hw4_node_0: put 'large_key_0012' := 'val_large_key_0012'
+client client1 [19] -> kvs_hw4_node_0: put 'large_key_0013' := 'val_large_key_0013'
+client client1 [20] -> kvs_hw4_node_0: put 'large_key_0014' := 'val_large_key_0014'
+client client1 [21] -> kvs_hw4_node_0: put 'large_key_0015' := 'val_large_key_0015'
+client client1 [22] -> kvs_hw4_node_0: put 'large_key_0016' := 'val_large_key_0016'
+client client1 [23] -> kvs_hw4_node_0: put 'large_key_0017' := 'val_large_key_0017'
+client client1 [24] -> kvs_hw4_node_0: put 'large_key_0018' := 'val_large_key_0018'
+client client1 [25] -> kvs_hw4_node_0: put 'large_key_0019' := 'val_large_key_0019'
+client client1 [26] -> kvs_hw4_node_0: put 'large_key_0020' := 'val_large_key_0020'
+client client1 [27] -> kvs_hw4_node_0: put 'large_key_0021' := 'val_large_key_0021'
+client client1 [28] -> kvs_hw4_node_0: put 'large_key_0022' := 'val_large_key_0022'
+client client1 [29] -> kvs_hw4_node_0: put 'large_key_0023' := 'val_large_key_0023'
+client client1 [30] -> kvs_hw4_node_0: put 'large_key_0024' := 'val_large_key_0024'
+client client1 [31] -> kvs_hw4_node_0: put 'large_key_0025' := 'val_large_key_0025'
+client client1 [32] -> kvs_hw4_node_0: put 'large_key_0026' := 'val_large_key_0026'
+client client1 [33] -> kvs_hw4_node_0: put 'large_key_0027' := 'val_large_key_0027'
+client client1 [34] -> kvs_hw4_node_0: put 'large_key_0028' := 'val_large_key_0028'
+client client1 [35] -> kvs_hw4_node_0: put 'large_key_0029' := 'val_large_key_0029'
+client client1 [36] -> kvs_hw4_node_0: put 'large_key_0030' := 'val_large_key_0030'
+client client1 [37] -> kvs_hw4_node_0: put 'large_key_0031' := 'val_large_key_0031'
+client client1 [38] -> kvs_hw4_node_0: put 'large_key_0032' := 'val_large_key_0032'
+client client1 [39] -> kvs_hw4_node_0: put 'large_key_0033' := 'val_large_key_0033'
+client client1 [40] -> kvs_hw4_node_0: put 'large_key_0034' := 'val_large_key_0034'
+client client1 [41] -> kvs_hw4_node_0: put 'large_key_0035' := 'val_large_key_0035'
+client client1 [42] -> kvs_hw4_node_0: put 'large_key_0036' := 'val_large_key_0036'
+client client1 [43] -> kvs_hw4_node_0: put 'large_key_0037' := 'val_large_key_0037'
+client client1 [44] -> kvs_hw4_node_0: put 'large_key_0038' := 'val_large_key_0038'
+client client1 [45] -> kvs_hw4_node_0: put 'large_key_0039' := 'val_large_key_0039'
+client client1 [46] -> kvs_hw4_node_0: put 'large_key_0040' := 'val_large_key_0040'
+client client1 [47] -> kvs_hw4_node_0: put 'large_key_0041' := 'val_large_key_0041'
+client client1 [48] -> kvs_hw4_node_0: put 'large_key_0042' := 'val_large_key_0042'
+client client1 [49] -> kvs_hw4_node_0: put 'large_key_0043' := 'val_large_key_0043'
+client client1 [50] -> kvs_hw4_node_0: put 'large_key_0044' := 'val_large_key_0044'
+client client1 [51] -> kvs_hw4_node_0: put 'large_key_0045' := 'val_large_key_0045'
+client client1 [52] -> kvs_hw4_node_0: put 'large_key_0046' := 'val_large_key_0046'
+client client1 [53] -> kvs_hw4_node_0: put 'large_key_0047' := 'val_large_key_0047'
+client client1 [54] -> kvs_hw4_node_0: put 'large_key_0048' := 'val_large_key_0048'
+client client1 [55] -> kvs_hw4_node_0: put 'large_key_0049' := 'val_large_key_0049'
+client client1 [56] -> kvs_hw4_node_0: put 'large_key_0050' := 'val_large_key_0050'
+client client1 [57] -> kvs_hw4_node_0: put 'large_key_0051' := 'val_large_key_0051'
+client client1 [58] -> kvs_hw4_node_0: put 'large_key_0052' := 'val_large_key_0052'
+client client1 [59] -> kvs_hw4_node_0: put 'large_key_0053' := 'val_large_key_0053'
+client client1 [60] -> kvs_hw4_node_0: put 'large_key_0054' := 'val_large_key_0054'
+client client1 [61] -> kvs_hw4_node_0: put 'large_key_0055' := 'val_large_key_0055'
+client client1 [62] -> kvs_hw4_node_0: put 'large_key_0056' := 'val_large_key_0056'
+client client1 [63] -> kvs_hw4_node_0: put 'large_key_0057' := 'val_large_key_0057'
+client client1 [64] -> kvs_hw4_node_0: put 'large_key_0058' := 'val_large_key_0058'
+client client1 [65] -> kvs_hw4_node_0: put 'large_key_0059' := 'val_large_key_0059'
+client client1 [66] -> kvs_hw4_node_0: put 'large_key_0060' := 'val_large_key_0060'
+client client1 [67] -> kvs_hw4_node_0: put 'large_key_0061' := 'val_large_key_0061'
+client client1 [68] -> kvs_hw4_node_0: put 'large_key_0062' := 'val_large_key_0062'
+client client1 [69] -> kvs_hw4_node_0: put 'large_key_0063' := 'val_large_key_0063'
+client client1 [70] -> kvs_hw4_node_0: put 'large_key_0064' := 'val_large_key_0064'
+client client1 [71] -> kvs_hw4_node_0: put 'large_key_0065' := 'val_large_key_0065'
+client client1 [72] -> kvs_hw4_node_0: put 'large_key_0066' := 'val_large_key_0066'
+client client1 [73] -> kvs_hw4_node_0: put 'large_key_0067' := 'val_large_key_0067'
+client client1 [74] -> kvs_hw4_node_0: put 'large_key_0068' := 'val_large_key_0068'
+client client1 [75] -> kvs_hw4_node_0: put 'large_key_0069' := 'val_large_key_0069'
+client client1 [76] -> kvs_hw4_node_0: put 'large_key_0070' := 'val_large_key_0070'
+client client1 [77] -> kvs_hw4_node_0: put 'large_key_0071' := 'val_large_key_0071'
+client client1 [78] -> kvs_hw4_node_0: put 'large_key_0072' := 'val_large_key_0072'
+client client1 [79] -> kvs_hw4_node_0: put 'large_key_0073' := 'val_large_key_0073'
+client client1 [80] -> kvs_hw4_node_0: put 'large_key_0074' := 'val_large_key_0074'
+client client1 [81] -> kvs_hw4_node_0: put 'large_key_0075' := 'val_large_key_0075'
+client client1 [82] -> kvs_hw4_node_0: put 'large_key_0076' := 'val_large_key_0076'
+client client1 [83] -> kvs_hw4_node_0: put 'large_key_0077' := 'val_large_key_0077'
+client client1 [84] -> kvs_hw4_node_0: put 'large_key_0078' := 'val_large_key_0078'
+client client1 [85] -> kvs_hw4_node_0: put 'large_key_0079' := 'val_large_key_0079'
+client client1 [86] -> kvs_hw4_node_0: put 'large_key_0080' := 'val_large_key_0080'
+client client1 [87] -> kvs_hw4_node_0: put 'large_key_0081' := 'val_large_key_0081'
+client client1 [88] -> kvs_hw4_node_0: put 'large_key_0082' := 'val_large_key_0082'
+client client1 [89] -> kvs_hw4_node_0: put 'large_key_0083' := 'val_large_key_0083'
+client client1 [90] -> kvs_hw4_node_0: put 'large_key_0084' := 'val_large_key_0084'
+client client1 [91] -> kvs_hw4_node_0: put 'large_key_0085' := 'val_large_key_0085'
+client client1 [92] -> kvs_hw4_node_0: put 'large_key_0086' := 'val_large_key_0086'
+client client1 [93] -> kvs_hw4_node_0: put 'large_key_0087' := 'val_large_key_0087'
+client client1 [94] -> kvs_hw4_node_0: put 'large_key_0088' := 'val_large_key_0088'
+client client1 [95] -> kvs_hw4_node_0: put 'large_key_0089' := 'val_large_key_0089'
+client client1 [96] -> kvs_hw4_node_0: put 'large_key_0090' := 'val_large_key_0090'
+client client1 [97] -> kvs_hw4_node_0: put 'large_key_0091' := 'val_large_key_0091'
+client client1 [98] -> kvs_hw4_node_0: put 'large_key_0092' := 'val_large_key_0092'
+client client1 [99] -> kvs_hw4_node_0: put 'large_key_0093' := 'val_large_key_0093'
+client client1 [100] -> kvs_hw4_node_0: put 'large_key_0094' := 'val_large_key_0094'
+client client1 [101] -> kvs_hw4_node_0: put 'large_key_0095' := 'val_large_key_0095'
+client client1 [102] -> kvs_hw4_node_0: put 'large_key_0096' := 'val_large_key_0096'
+client client1 [103] -> kvs_hw4_node_0: put 'large_key_0097' := 'val_large_key_0097'
+client client1 [104] -> kvs_hw4_node_0: put 'large_key_0098' := 'val_large_key_0098'
+client client1 [105] -> kvs_hw4_node_0: put 'large_key_0099' := 'val_large_key_0099'
+client client1 [106] -> kvs_hw4_node_0: list
+client client1 [106] -> kvs_hw4_node_0: list |> [29 items]
+client client1 [107] -> kvs_hw4_node_2: list
+client client1 [107] -> kvs_hw4_node_2: list |> [35 items]
+client client1 [108] -> kvs_hw4_node_4: list
+client client1 [108] -> kvs_hw4_node_4: list |> [36 items]
+client client1 [109] -> kvs_hw4_node_1: get 'large_key_0000'
+client client1 [109] -> kvs_hw4_node_1: get 'large_key_0000' |> 'val_large_key_0000'
+client client1 [110] -> kvs_hw4_node_1: get 'large_key_0001'
+client client1 [110] -> kvs_hw4_node_1: get 'large_key_0001' |> 'val_large_key_0001'
+client client1 [111] -> kvs_hw4_node_1: get 'large_key_0002'
+client client1 [111] -> kvs_hw4_node_1: get 'large_key_0002' |> 'val_large_key_0002'
+client client1 [112] -> kvs_hw4_node_1: get 'large_key_0003'
+client client1 [112] -> kvs_hw4_node_1: get 'large_key_0003' |> 'val_large_key_0003'
+client client1 [113] -> kvs_hw4_node_1: get 'large_key_0004'
+client client1 [113] -> kvs_hw4_node_1: get 'large_key_0004' |> 'val_large_key_0004'
+client client1 [114] -> kvs_hw4_node_1: get 'large_key_0005'
+client client1 [114] -> kvs_hw4_node_1: get 'large_key_0005' |> 'val_large_key_0005'
+client client1 [115] -> kvs_hw4_node_1: get 'large_key_0006'
+client client1 [115] -> kvs_hw4_node_1: get 'large_key_0006' |> 'val_large_key_0006'
+client client1 [116] -> kvs_hw4_node_1: get 'large_key_0007'
+client client1 [116] -> kvs_hw4_node_1: get 'large_key_0007' |> 'val_large_key_0007'
+client client1 [117] -> kvs_hw4_node_1: get 'large_key_0008'
+client client1 [117] -> kvs_hw4_node_1: get 'large_key_0008' |> 'val_large_key_0008'
+client client1 [118] -> kvs_hw4_node_1: get 'large_key_0009'
+client client1 [118] -> kvs_hw4_node_1: get 'large_key_0009' |> 'val_large_key_0009'
+client client1 [119] -> kvs_hw4_node_1: get 'large_key_0010'
+client client1 [119] -> kvs_hw4_node_1: get 'large_key_0010' |> 'val_large_key_0010'
+client client1 [120] -> kvs_hw4_node_1: get 'large_key_0011'
+client client1 [120] -> kvs_hw4_node_1: get 'large_key_0011' |> 'val_large_key_0011'
+client client1 [121] -> kvs_hw4_node_1: get 'large_key_0012'
+client client1 [121] -> kvs_hw4_node_1: get 'large_key_0012' |> 'val_large_key_0012'
+client client1 [122] -> kvs_hw4_node_1: get 'large_key_0013'
+client client1 [122] -> kvs_hw4_node_1: get 'large_key_0013' |> 'val_large_key_0013'
+client client1 [123] -> kvs_hw4_node_1: get 'large_key_0014'
+client client1 [123] -> kvs_hw4_node_1: get 'large_key_0014' |> 'val_large_key_0014'
+client client1 [124] -> kvs_hw4_node_1: get 'large_key_0015'
+client client1 [124] -> kvs_hw4_node_1: get 'large_key_0015' |> 'val_large_key_0015'
+client client1 [125] -> kvs_hw4_node_1: get 'large_key_0016'
+client client1 [125] -> kvs_hw4_node_1: get 'large_key_0016' |> 'val_large_key_0016'
+client client1 [126] -> kvs_hw4_node_1: get 'large_key_0017'
+client client1 [126] -> kvs_hw4_node_1: get 'large_key_0017' |> 'val_large_key_0017'
+client client1 [127] -> kvs_hw4_node_1: get 'large_key_0018'
+client client1 [127] -> kvs_hw4_node_1: get 'large_key_0018' |> 'val_large_key_0018'
+client client1 [128] -> kvs_hw4_node_1: get 'large_key_0019'
+client client1 [128] -> kvs_hw4_node_1: get 'large_key_0019' |> 'val_large_key_0019'
+dumped logs to ../test_results/2025-06-08_21-29-08/large_scale_sharding/nodes/kvs_hw4_node_0
+dumped logs to ../test_results/2025-06-08_21-29-08/large_scale_sharding/nodes/kvs_hw4_node_1
+dumped logs to ../test_results/2025-06-08_21-29-08/large_scale_sharding/nodes/kvs_hw4_node_2
+dumped logs to ../test_results/2025-06-08_21-29-08/large_scale_sharding/nodes/kvs_hw4_node_3
+dumped logs to ../test_results/2025-06-08_21-29-08/large_scale_sharding/nodes/kvs_hw4_node_4
+dumped logs to ../test_results/2025-06-08_21-29-08/large_scale_sharding/nodes/kvs_hw4_node_5
+cleaning up group hw4
+  cleaning up group containers
+removing container kvs_hw4_node_5
+removing container kvs_hw4_node_4
+removing container kvs_hw4_node_3
+removing container kvs_hw4_node_2
+removing container kvs_hw4_node_1
+removing container kvs_hw4_node_0
+  cleaning up group networks
+removing network kvs_hw4_net_base
+
+
+✓ PASSED large_scale_sharding

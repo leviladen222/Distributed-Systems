@@ -1,0 +1,97 @@
+== TEST: [kvs_put_delete] ==
+
+creating network kvs_hw2_net_base
+created network kvs_hw2_net_base with subnet 172.16.2.0/24
+spawning cluster of 4 nodes
+  starting container kvs_hw2_node_0 (ext_port=9000)
+    attaching container kvs_hw2_node_0 to base network
+    inspecting container kvs_hw2_node_0
+    container kvs_hw2_node_0 spawned, base_net_ip=172.16.2.2
+  starting container kvs_hw2_node_1 (ext_port=9001)
+    attaching container kvs_hw2_node_1 to base network
+    inspecting container kvs_hw2_node_1
+    container kvs_hw2_node_1 spawned, base_net_ip=172.16.2.3
+  starting container kvs_hw2_node_2 (ext_port=9002)
+    attaching container kvs_hw2_node_2 to base network
+    inspecting container kvs_hw2_node_2
+    container kvs_hw2_node_2 spawned, base_net_ip=172.16.2.4
+  starting container kvs_hw2_node_3 (ext_port=9003)
+    attaching container kvs_hw2_node_3 to base network
+    inspecting container kvs_hw2_node_3
+    container kvs_hw2_node_3 spawned, base_net_ip=172.16.2.5
+waiting for nodes to come online...
+  node kvs_hw2_node_0 online
+  node kvs_hw2_node_1 online
+node kvs_hw2_node_2 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  node kvs_hw2_node_2 online
+  node kvs_hw2_node_3 online
+all nodes online
+client tester: broadcast view
+client tester [0] -> kvs_hw2_node_0: view ['kvs_hw2_node_0 (addr=172.16.2.2:8081, id=0)', 'kvs_hw2_node_1 (addr=172.16.2.3:8081, id=1)', 'kvs_hw2_node_2 (addr=172.16.2.4:8081, id=2)', 'kvs_hw2_node_3 (addr=172.16.2.5:8081, id=3)']
+client tester [1] -> kvs_hw2_node_1: view ['kvs_hw2_node_0 (addr=172.16.2.2:8081, id=0)', 'kvs_hw2_node_1 (addr=172.16.2.3:8081, id=1)', 'kvs_hw2_node_2 (addr=172.16.2.4:8081, id=2)', 'kvs_hw2_node_3 (addr=172.16.2.5:8081, id=3)']
+client tester [2] -> kvs_hw2_node_2: view ['kvs_hw2_node_0 (addr=172.16.2.2:8081, id=0)', 'kvs_hw2_node_1 (addr=172.16.2.3:8081, id=1)', 'kvs_hw2_node_2 (addr=172.16.2.4:8081, id=2)', 'kvs_hw2_node_3 (addr=172.16.2.5:8081, id=3)']
+client tester [3] -> kvs_hw2_node_3: view ['kvs_hw2_node_0 (addr=172.16.2.2:8081, id=0)', 'kvs_hw2_node_1 (addr=172.16.2.3:8081, id=1)', 'kvs_hw2_node_2 (addr=172.16.2.4:8081, id=2)', 'kvs_hw2_node_3 (addr=172.16.2.5:8081, id=3)']
+
+> PUT NEW KEY
+client tester [4] -> kvs_hw2_node_0: put 'test1' := '1'
+client tester [5] -> kvs_hw2_node_1: put 'test2' := '2'
+client tester [6] -> kvs_hw2_node_2: put 'test3' := '3'
+client tester [7] -> kvs_hw2_node_3: put 'test4' := '4'
+
+>DELETE FROM BACKUP
+client tester [8] -> kvs_hw2_node_3: delete 'test1'
+creating partition p0 with nodes [0, 1]
+creating network kvs_hw2_net_p0
+created network kvs_hw2_net_p0 with subnet 172.16.94.0/24
+  disconnecting nodes from other networks
+    disconnecting kvs_hw2_node_0 from network kvs_hw2_net_base
+    disconnecting kvs_hw2_node_1 from network kvs_hw2_net_base
+  connecting nodes to partition network kvs_hw2_net_p0
+    connecting kvs_hw2_node_0 to network kvs_hw2_net_p0
+    node kvs_hw2_node_0 ip in network kvs_hw2_net_p0: 172.16.94.2
+    connecting kvs_hw2_node_1 to network kvs_hw2_net_p0
+    node kvs_hw2_node_1 ip in network kvs_hw2_net_p0: 172.16.94.3
+creating partition p1 with nodes [2, 3]
+creating network kvs_hw2_net_p1
+created network kvs_hw2_net_p1 with subnet 172.16.181.0/24
+  disconnecting nodes from other networks
+    disconnecting kvs_hw2_node_2 from network kvs_hw2_net_base
+    disconnecting kvs_hw2_node_3 from network kvs_hw2_net_base
+  connecting nodes to partition network kvs_hw2_net_p1
+    connecting kvs_hw2_node_2 to network kvs_hw2_net_p1
+    node kvs_hw2_node_2 ip in network kvs_hw2_net_p1: 172.16.181.2
+    connecting kvs_hw2_node_3 to network kvs_hw2_net_p1
+    node kvs_hw2_node_3 ip in network kvs_hw2_net_p1: 172.16.181.3
+client tester: broadcast view
+client tester [9] -> kvs_hw2_node_0: view ['kvs_hw2_node_0 (addr=172.16.94.2:8081, id=0)', 'kvs_hw2_node_1 (addr=172.16.94.3:8081, id=1)']
+client tester [10] -> kvs_hw2_node_1: view ['kvs_hw2_node_0 (addr=172.16.94.2:8081, id=0)', 'kvs_hw2_node_1 (addr=172.16.94.3:8081, id=1)']
+client tester: broadcast view
+client tester [11] -> kvs_hw2_node_2: view ['kvs_hw2_node_2 (addr=172.16.181.2:8081, id=2)', 'kvs_hw2_node_3 (addr=172.16.181.3:8081, id=3)']
+client tester [12] -> kvs_hw2_node_3: view ['kvs_hw2_node_2 (addr=172.16.181.2:8081, id=2)', 'kvs_hw2_node_3 (addr=172.16.181.3:8081, id=3)']
+client tester [13] -> kvs_hw2_node_1: delete 'test2'
+client tester [14] -> kvs_hw2_node_3: delete 'test2'
+client tester [15] -> kvs_hw2_node_1: delete 'test3'
+client tester [16] -> kvs_hw2_node_3: delete 'test3'
+client tester [17] -> kvs_hw2_node_1: delete 'test4'
+client tester [18] -> kvs_hw2_node_3: delete 'test4'
+client tester [19] -> kvs_hw2_node_1: list
+client tester [19] -> kvs_hw2_node_1: list |> [0 items]
+client tester [20] -> kvs_hw2_node_3: list
+client tester [20] -> kvs_hw2_node_3: list |> [0 items]
+dumped logs to /Users/leviladen/cse138/cse138_assignment2/test_results/2025-04-24_09-43-37/kvs_put_delete/nodes/kvs_hw2_node_0
+dumped logs to /Users/leviladen/cse138/cse138_assignment2/test_results/2025-04-24_09-43-37/kvs_put_delete/nodes/kvs_hw2_node_1
+dumped logs to /Users/leviladen/cse138/cse138_assignment2/test_results/2025-04-24_09-43-37/kvs_put_delete/nodes/kvs_hw2_node_2
+dumped logs to /Users/leviladen/cse138/cse138_assignment2/test_results/2025-04-24_09-43-37/kvs_put_delete/nodes/kvs_hw2_node_3
+cleaning up group hw2
+  cleaning up group containers
+removing container kvs_hw2_node_3
+removing container kvs_hw2_node_2
+removing container kvs_hw2_node_1
+removing container kvs_hw2_node_0
+  cleaning up group networks
+removing network kvs_hw2_net_p0
+removing network kvs_hw2_net_p1
+removing network kvs_hw2_net_base
+
+
+✓ PASSED kvs_put_delete

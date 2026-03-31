@@ -1,0 +1,53 @@
+== TEST: [kvs_concurrent_put_get_strong_consistency] ==
+
+creating network kvs_hw2_net_base
+created network kvs_hw2_net_base with subnet 172.16.12.0/24
+spawning cluster of 3 nodes
+  starting container kvs_hw2_node_0 (ext_port=9000)
+    attaching container kvs_hw2_node_0 to base network
+    inspecting container kvs_hw2_node_0
+    container kvs_hw2_node_0 spawned, base_net_ip=172.16.12.2
+  starting container kvs_hw2_node_1 (ext_port=9001)
+    attaching container kvs_hw2_node_1 to base network
+    inspecting container kvs_hw2_node_1
+    container kvs_hw2_node_1 spawned, base_net_ip=172.16.12.3
+  starting container kvs_hw2_node_2 (ext_port=9002)
+    attaching container kvs_hw2_node_2 to base network
+    inspecting container kvs_hw2_node_2
+    container kvs_hw2_node_2 spawned, base_net_ip=172.16.12.4
+waiting for nodes to come online...
+  node kvs_hw2_node_0 online
+node kvs_hw2_node_1 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  node kvs_hw2_node_1 online
+  node kvs_hw2_node_2 online
+all nodes online
+client tester: broadcast view
+client tester [0] -> kvs_hw2_node_0: view ['kvs_hw2_node_0 (addr=172.16.12.2:8081, id=0)', 'kvs_hw2_node_1 (addr=172.16.12.3:8081, id=1)', 'kvs_hw2_node_2 (addr=172.16.12.4:8081, id=2)']
+client tester [1] -> kvs_hw2_node_1: view ['kvs_hw2_node_0 (addr=172.16.12.2:8081, id=0)', 'kvs_hw2_node_1 (addr=172.16.12.3:8081, id=1)', 'kvs_hw2_node_2 (addr=172.16.12.4:8081, id=2)']
+client tester [2] -> kvs_hw2_node_2: view ['kvs_hw2_node_0 (addr=172.16.12.2:8081, id=0)', 'kvs_hw2_node_1 (addr=172.16.12.3:8081, id=1)', 'kvs_hw2_node_2 (addr=172.16.12.4:8081, id=2)']
+
+> CONCURRENT PUTs AND GETs TEST (STRONG CONSISTENCY)
+client tester [3] -> kvs_hw2_node_0: get 'concurrent-key'
+client tester [4] -> kvs_hw2_node_1: get 'concurrent-key'
+client tester [5] -> kvs_hw2_node_2: get 'concurrent-key'
+client tester [9] -> kvs_hw2_node_0: get 'concurrent-key'
+client tester [9] -> kvs_hw2_node_0: get 'concurrent-key' |> 'v3'
+client tester [10] -> kvs_hw2_node_1: get 'concurrent-key'
+client tester [10] -> kvs_hw2_node_1: get 'concurrent-key' |> 'v1'
+client tester [11] -> kvs_hw2_node_2: get 'concurrent-key'
+client tester [11] -> kvs_hw2_node_2: get 'concurrent-key' |> 'v3'
+> Final values from nodes: ['v3', 'v1', 'v3']
+dumped logs to /Users/leviladen/cse138/cse138_assignment2/test_results/2025-04-28_13-30-02/kvs_concurrent_put_get_strong_consistency/nodes/kvs_hw2_node_0
+dumped logs to /Users/leviladen/cse138/cse138_assignment2/test_results/2025-04-28_13-30-02/kvs_concurrent_put_get_strong_consistency/nodes/kvs_hw2_node_1
+dumped logs to /Users/leviladen/cse138/cse138_assignment2/test_results/2025-04-28_13-30-02/kvs_concurrent_put_get_strong_consistency/nodes/kvs_hw2_node_2
+cleaning up group hw2
+  cleaning up group containers
+removing container kvs_hw2_node_2
+removing container kvs_hw2_node_1
+removing container kvs_hw2_node_0
+  cleaning up group networks
+removing network kvs_hw2_net_base
+
+
+✗ FAILED kvs_concurrent_put_get_strong_consistency: FAIL: Inconsistent values: ['v3', 'v1', 'v3']
+FAIL FAST enabled, stopping at first failure

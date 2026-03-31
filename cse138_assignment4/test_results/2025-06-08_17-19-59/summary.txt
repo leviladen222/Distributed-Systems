@@ -1,0 +1,5 @@
+== TEST SUMMARY ==
+  - shard_add_resharding: ✓
+  - shard_removal_resharding: ✓
+  - minimal_data_movement: ✓
+  - resharding_preserves_causality: ✓

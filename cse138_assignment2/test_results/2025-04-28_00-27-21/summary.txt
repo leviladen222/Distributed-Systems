@@ -1,0 +1,2 @@
+== TEST SUMMARY ==
+  - kvs_multiple_clients: ✓

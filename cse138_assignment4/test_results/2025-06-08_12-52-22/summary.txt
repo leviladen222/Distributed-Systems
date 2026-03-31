@@ -1,0 +1,2 @@
+== TEST SUMMARY ==
+  - test_causal_consistency_across_shards: ✓

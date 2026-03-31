@@ -1,0 +1,2 @@
+== TEST SUMMARY ==
+  - test_concurrent_resharding_and_operations: ✓

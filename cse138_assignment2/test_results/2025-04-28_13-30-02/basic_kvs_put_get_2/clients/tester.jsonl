@@ -1,0 +1,6 @@
+{"id": 0, "url": "http://localhost:9000/view", "method": "put", "payload": {"view": [{"address": "172.16.12.2:8081", "id": 0}, {"address": "172.16.12.3:8081", "id": 1}]}, "timed_out": false, "status_code": 200, "response_text": ""}
+{"id": 1, "url": "http://localhost:9001/view", "method": "put", "payload": {"view": [{"address": "172.16.12.2:8081", "id": 0}, {"address": "172.16.12.3:8081", "id": 1}]}, "timed_out": false, "status_code": 200, "response_text": ""}
+{"id": 2, "url": "http://localhost:9000/data/test1", "method": "put", "payload": {"value": "hello"}, "timed_out": false, "status_code": 201, "response_text": ""}
+{"id": 3, "url": "http://localhost:9001/data/test1", "method": "get", "payload": null, "timed_out": false, "status_code": 200, "response_text": "{\"value\":\"hello\"}\n"}
+{"id": 4, "url": "http://localhost:9001/data/test1", "method": "put", "payload": {"value": "bye"}, "timed_out": false, "status_code": 200, "response_text": ""}
+{"id": 5, "url": "http://localhost:9000/data/test1", "method": "get", "payload": null, "timed_out": false, "status_code": 200, "response_text": "{\"value\":\"bye\"}\n"}

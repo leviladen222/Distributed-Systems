@@ -1,0 +1,2 @@
+== TEST SUMMARY ==
+  - test_durability_on_isolation: ✓

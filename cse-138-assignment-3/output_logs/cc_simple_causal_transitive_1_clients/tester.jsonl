@@ -1,0 +1,120 @@
+{
+  "id": 0,
+  "url": "http://localhost:9004/data/winner",
+  "method": "put",
+  "payload": {
+    "value": "0"
+  },
+  "timed_out": false,
+  "status_code": 200,
+  "response_text": {}
+}
+
+{
+  "id": 1,
+  "url": "http://localhost:9005/data/winner",
+  "method": "put",
+  "payload": {
+    "value": "1"
+  },
+  "timed_out": false,
+  "status_code": 200,
+  "response_text": {}
+}
+
+{
+  "id": 2,
+  "url": "http://localhost:9006/data/winner",
+  "method": "put",
+  "payload": {
+    "value": "2"
+  },
+  "timed_out": false,
+  "status_code": 200,
+  "response_text": {}
+}
+
+{
+  "id": 3,
+  "url": "http://localhost:9004/data/winner",
+  "method": "get",
+  "payload": {},
+  "timed_out": false,
+  "status_code": 200,
+  "response_text": {
+    "value": {
+      "value": "2"
+    }
+  }
+}
+
+{
+  "id": 4,
+  "url": "http://localhost:9005/data/winner",
+  "method": "get",
+  "payload": {},
+  "timed_out": false,
+  "status_code": 200,
+  "response_text": {
+    "value": {
+      "value": "2"
+    }
+  }
+}
+
+{
+  "id": 5,
+  "url": "http://localhost:9006/data/winner",
+  "method": "get",
+  "payload": {},
+  "timed_out": false,
+  "status_code": 200,
+  "response_text": {
+    "value": {
+      "value": "2"
+    }
+  }
+}
+
+{
+  "id": 6,
+  "url": "http://localhost:9004/data/winner",
+  "method": "get",
+  "payload": {},
+  "timed_out": false,
+  "status_code": 200,
+  "response_text": {
+    "value": {
+      "value": "2"
+    }
+  }
+}
+
+{
+  "id": 7,
+  "url": "http://localhost:9005/data/winner",
+  "method": "get",
+  "payload": {},
+  "timed_out": false,
+  "status_code": 200,
+  "response_text": {
+    "value": {
+      "value": "2"
+    }
+  }
+}
+
+{
+  "id": 8,
+  "url": "http://localhost:9006/data/winner",
+  "method": "get",
+  "payload": {},
+  "timed_out": false,
+  "status_code": 200,
+  "response_text": {
+    "value": {
+      "value": "2"
+    }
+  }
+}
+

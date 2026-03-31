@@ -1,0 +1,28 @@
+== TEST: [initial_view_empty] ==
+
+creating network kvs_hw3_net_base
+created network kvs_hw3_net_base with subnet 172.16.191.0/24
+spawning cluster of 1 nodes
+  starting container kvs_hw3_node_0 (ext_port=9000)
+    attaching container kvs_hw3_node_0 to base network
+    inspecting container kvs_hw3_node_0
+    container kvs_hw3_node_0 spawned, base_net_ip=172.16.191.2
+waiting for nodes to come online...
+node kvs_hw3_node_0 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+node kvs_hw3_node_0 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  node kvs_hw3_node_0 online
+all nodes online
+
+> TEST: Initial View Empty
+client client1 [0] -> kvs_hw3_node_0: put 'test_key' := 'test_value'
+client client1 [1] -> kvs_hw3_node_0: view ['kvs_hw3_node_0 (addr=172.16.191.2:8081, id=0)']
+client client1 [2] -> kvs_hw3_node_0: put 'test_key' := 'test_value'
+dumped logs to ../test_results/2025-06-02_10-49-59/initial_view_empty/nodes/kvs_hw3_node_0
+cleaning up group hw3
+  cleaning up group containers
+removing container kvs_hw3_node_0
+  cleaning up group networks
+removing network kvs_hw3_net_base
+
+
+✓ PASSED initial_view_empty

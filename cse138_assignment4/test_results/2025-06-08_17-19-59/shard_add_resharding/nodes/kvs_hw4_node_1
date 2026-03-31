@@ -1,0 +1,25 @@
+ * Serving Flask app 'app'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8081
+ * Running on http://172.17.0.3:8081
+[33mPress CTRL+C to quit[0m
+192.168.65.1 - - [09/Jun/2025 00:20:04] "GET /ping HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:20:05] "PUT /view HTTP/1.1" 200 -
+172.16.128.2 - - [09/Jun/2025 00:20:07] "PUT /internal/data/initial_key_02 HTTP/1.1" 200 -
+172.16.128.2 - - [09/Jun/2025 00:20:07] "PUT /internal/data/initial_key_03 HTTP/1.1" 200 -
+172.16.128.2 - - [09/Jun/2025 00:20:07] "PUT /internal/data/initial_key_04 HTTP/1.1" 200 -
+172.16.128.2 - - [09/Jun/2025 00:20:07] "PUT /internal/data/initial_key_05 HTTP/1.1" 200 -
+172.16.128.2 - - [09/Jun/2025 00:20:07] "PUT /internal/data/initial_key_06 HTTP/1.1" 200 -
+172.16.128.2 - - [09/Jun/2025 00:20:07] "PUT /internal/data/initial_key_07 HTTP/1.1" 200 -
+172.16.128.2 - - [09/Jun/2025 00:20:07] "PUT /internal/data/initial_key_08 HTTP/1.1" 200 -
+172.16.128.2 - - [09/Jun/2025 00:20:10] "PUT /move/data/initial_key_03 HTTP/1.1" 200 -
+172.16.128.2 - - [09/Jun/2025 00:20:10] "PUT /move/data/initial_key_04 HTTP/1.1" 200 -
+172.16.128.2 - - [09/Jun/2025 00:20:10] "PUT /move/data/initial_key_05 HTTP/1.1" 200 -
+172.16.128.2 - - [09/Jun/2025 00:20:10] "PUT /move/data/initial_key_06 HTTP/1.1" 200 -
+172.16.128.2 - - [09/Jun/2025 00:20:10] "PUT /move/data/initial_key_07 HTTP/1.1" 200 -
+172.16.128.2 - - [09/Jun/2025 00:20:10] "PUT /move/data/initial_key_08 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 00:20:10] "PUT /view HTTP/1.1" 200 -
+172.16.128.2 - - [09/Jun/2025 00:20:10] "GET /internal/sync HTTP/1.1" 200 -
+172.16.128.2 - - [09/Jun/2025 00:20:15] "GET /internal/sync HTTP/1.1" 200 -

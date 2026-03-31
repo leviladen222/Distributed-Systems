@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "url": "http://localhost:9004/data/a",
+  "method": "put",
+  "payload": {
+    "value": "1"
+  },
+  "timed_out": false,
+  "status_code": 200,
+  "response_text": {}
+}
+
+{
+  "id": 1,
+  "url": "http://localhost:9004/data/n0dead",
+  "method": "put",
+  "payload": {
+    "value": "yes2"
+  },
+  "timed_out": false,
+  "status_code": 200,
+  "response_text": {}
+}
+
+{
+  "id": 2,
+  "url": "http://localhost:9005/data/n1dead",
+  "method": "put",
+  "payload": {
+    "value": "yes2"
+  },
+  "timed_out": false,
+  "status_code": 200,
+  "response_text": {}
+}
+
+{
+  "id": 3,
+  "url": "http://localhost:9006/data/n2dead",
+  "method": "put",
+  "payload": {
+    "value": "yes2"
+  },
+  "timed_out": false,
+  "status_code": 200,
+  "response_text": {}
+}
+

@@ -1,0 +1,42 @@
+ * Serving Flask app 'app'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8081
+ * Running on http://172.17.0.6:8081
+[33mPress CTRL+C to quit[0m
+192.168.65.1 - - [09/Jun/2025 04:31:45] "GET /ping HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:31:50] "PUT /move/data/migration_key_00 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:31:50] "PUT /move/data/migration_key_10 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:31:50] "PUT /move/data/migration_key_15 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:31:50] "PUT /move/data/migration_key_16 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:31:50] "PUT /move/data/migration_key_17 HTTP/1.1" 200 -
+172.16.29.3 - - [09/Jun/2025 04:31:50] "PUT /move/data/migration_key_00 HTTP/1.1" 200 -
+172.16.29.3 - - [09/Jun/2025 04:31:50] "PUT /move/data/migration_key_10 HTTP/1.1" 200 -
+172.16.29.3 - - [09/Jun/2025 04:31:50] "PUT /move/data/migration_key_15 HTTP/1.1" 200 -
+172.16.29.3 - - [09/Jun/2025 04:31:50] "PUT /move/data/migration_key_16 HTTP/1.1" 200 -
+172.16.29.3 - - [09/Jun/2025 04:31:50] "PUT /move/data/migration_key_17 HTTP/1.1" 200 -
+172.16.29.4 - - [09/Jun/2025 04:31:50] "PUT /move/data/migration_key_03 HTTP/1.1" 200 -
+172.16.29.4 - - [09/Jun/2025 04:31:50] "PUT /move/data/migration_key_08 HTTP/1.1" 200 -
+172.16.29.4 - - [09/Jun/2025 04:31:50] "PUT /move/data/migration_key_09 HTTP/1.1" 200 -
+172.16.29.4 - - [09/Jun/2025 04:31:50] "PUT /move/data/migration_key_11 HTTP/1.1" 200 -
+172.16.29.4 - - [09/Jun/2025 04:31:50] "PUT /move/data/migration_key_14 HTTP/1.1" 200 -
+172.16.29.5 - - [09/Jun/2025 04:31:50] "PUT /move/data/migration_key_03 HTTP/1.1" 200 -
+172.16.29.5 - - [09/Jun/2025 04:31:50] "PUT /move/data/migration_key_08 HTTP/1.1" 200 -
+172.16.29.5 - - [09/Jun/2025 04:31:50] "PUT /move/data/migration_key_09 HTTP/1.1" 200 -
+172.16.29.5 - - [09/Jun/2025 04:31:50] "PUT /move/data/migration_key_11 HTTP/1.1" 200 -
+172.16.29.5 - - [09/Jun/2025 04:31:50] "PUT /move/data/migration_key_14 HTTP/1.1" 200 -
+192.168.65.1 - - [09/Jun/2025 04:31:50] "PUT /view HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:31:54] "GET /proxy/data/migration_key_00 HTTP/1.1" 200 -
+172.16.29.7 - - [09/Jun/2025 04:31:55] "GET /internal/sync HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:31:57] "GET /proxy/data/migration_key_03 HTTP/1.1" 200 -
+172.16.29.7 - - [09/Jun/2025 04:32:00] "GET /internal/sync HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:32:03] "GET /proxy/data/migration_key_08 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:32:03] "GET /proxy/data/migration_key_09 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:32:03] "GET /proxy/data/migration_key_10 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:32:03] "GET /proxy/data/migration_key_11 HTTP/1.1" 200 -
+172.16.29.7 - - [09/Jun/2025 04:32:05] "GET /internal/sync HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:32:06] "GET /proxy/data/migration_key_14 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:32:06] "GET /proxy/data/migration_key_15 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:32:06] "GET /proxy/data/migration_key_16 HTTP/1.1" 200 -
+172.16.29.2 - - [09/Jun/2025 04:32:06] "GET /proxy/data/migration_key_17 HTTP/1.1" 200 -

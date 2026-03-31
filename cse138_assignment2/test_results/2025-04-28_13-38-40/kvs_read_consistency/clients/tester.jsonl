@@ -1,0 +1,11 @@
+{"id": 0, "url": "http://localhost:9000/view", "method": "put", "payload": {"view": [{"address": "172.16.234.2:8081", "id": 0}, {"address": "172.16.234.3:8081", "id": 1}, {"address": "172.16.234.4:8081", "id": 2}]}, "timed_out": false, "status_code": 200, "response_text": ""}
+{"id": 1, "url": "http://localhost:9001/view", "method": "put", "payload": {"view": [{"address": "172.16.234.2:8081", "id": 0}, {"address": "172.16.234.3:8081", "id": 1}, {"address": "172.16.234.4:8081", "id": 2}]}, "timed_out": false, "status_code": 200, "response_text": ""}
+{"id": 2, "url": "http://localhost:9002/view", "method": "put", "payload": {"view": [{"address": "172.16.234.2:8081", "id": 0}, {"address": "172.16.234.3:8081", "id": 1}, {"address": "172.16.234.4:8081", "id": 2}]}, "timed_out": false, "status_code": 200, "response_text": ""}
+{"id": 3, "url": "http://localhost:9000/data/consistency-key", "method": "put", "payload": {"value": "initial"}, "timed_out": false, "status_code": 201, "response_text": ""}
+{"id": 4, "url": "http://localhost:9000/data/consistency-key", "method": "get", "payload": null, "timed_out": false, "status_code": 200, "response_text": "{\"value\":\"initial\"}\n"}
+{"id": 5, "url": "http://localhost:9001/data/consistency-key", "method": "get", "payload": null, "timed_out": false, "status_code": 200, "response_text": "{\"value\":\"initial\"}\n"}
+{"id": 6, "url": "http://localhost:9002/data/consistency-key", "method": "get", "payload": null, "timed_out": false, "status_code": 200, "response_text": "{\"value\":\"initial\"}\n"}
+{"id": 7, "url": "http://localhost:9000/data/consistency-key", "method": "put", "payload": {"value": "updated"}, "timed_out": false, "status_code": 200, "response_text": ""}
+{"id": 8, "url": "http://localhost:9000/data/consistency-key", "method": "get", "payload": null, "timed_out": false, "status_code": 200, "response_text": "{\"value\":\"updated\"}\n"}
+{"id": 9, "url": "http://localhost:9001/data/consistency-key", "method": "get", "payload": null, "timed_out": false, "status_code": 200, "response_text": "{\"value\":\"updated\"}\n"}
+{"id": 10, "url": "http://localhost:9002/data/consistency-key", "method": "get", "payload": null, "timed_out": false, "status_code": 200, "response_text": "{\"value\":\"updated\"}\n"}

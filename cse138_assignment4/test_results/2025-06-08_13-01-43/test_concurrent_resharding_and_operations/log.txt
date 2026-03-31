@@ -1,0 +1,166 @@
+== TEST: [test_concurrent_resharding_and_operations] ==
+
+creating network kvs_hw4_net_base
+created network kvs_hw4_net_base with subnet 172.16.210.0/24
+spawning cluster of 6 nodes
+  starting container kvs_hw4_node_0 (ext_port=9000)
+    attaching container kvs_hw4_node_0 to base network
+    inspecting container kvs_hw4_node_0
+    container kvs_hw4_node_0 spawned, base_net_ip=172.16.210.2
+  starting container kvs_hw4_node_1 (ext_port=9001)
+    attaching container kvs_hw4_node_1 to base network
+    inspecting container kvs_hw4_node_1
+    container kvs_hw4_node_1 spawned, base_net_ip=172.16.210.3
+  starting container kvs_hw4_node_2 (ext_port=9002)
+    attaching container kvs_hw4_node_2 to base network
+    inspecting container kvs_hw4_node_2
+    container kvs_hw4_node_2 spawned, base_net_ip=172.16.210.4
+  starting container kvs_hw4_node_3 (ext_port=9003)
+    attaching container kvs_hw4_node_3 to base network
+    inspecting container kvs_hw4_node_3
+    container kvs_hw4_node_3 spawned, base_net_ip=172.16.210.5
+  starting container kvs_hw4_node_4 (ext_port=9004)
+    attaching container kvs_hw4_node_4 to base network
+    inspecting container kvs_hw4_node_4
+    container kvs_hw4_node_4 spawned, base_net_ip=172.16.210.6
+  starting container kvs_hw4_node_5 (ext_port=9005)
+    attaching container kvs_hw4_node_5 to base network
+    inspecting container kvs_hw4_node_5
+    container kvs_hw4_node_5 spawned, base_net_ip=172.16.210.7
+waiting for nodes to come online...
+  node kvs_hw4_node_0 online
+  node kvs_hw4_node_1 online
+  node kvs_hw4_node_2 online
+  node kvs_hw4_node_3 online
+  node kvs_hw4_node_4 online
+node kvs_hw4_node_5 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+node kvs_hw4_node_5 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+node kvs_hw4_node_5 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  node kvs_hw4_node_5 online
+all nodes online
+
+> TEST: Concurrent Resharding and Operations
+client client1: broadcast view
+client client1 [0] -> kvs_hw4_node_0: view {'ShardA': [{'address': '172.16.210.2:8081', 'id': 0}, {'address': '172.16.210.3:8081', 'id': 1}], 'ShardB': [{'address': '172.16.210.4:8081', 'id': 2}, {'address': '172.16.210.5:8081', 'id': 3}]}
+client client1 [1] -> kvs_hw4_node_1: view {'ShardA': [{'address': '172.16.210.2:8081', 'id': 0}, {'address': '172.16.210.3:8081', 'id': 1}], 'ShardB': [{'address': '172.16.210.4:8081', 'id': 2}, {'address': '172.16.210.5:8081', 'id': 3}]}
+client client1 [2] -> kvs_hw4_node_2: view {'ShardA': [{'address': '172.16.210.2:8081', 'id': 0}, {'address': '172.16.210.3:8081', 'id': 1}], 'ShardB': [{'address': '172.16.210.4:8081', 'id': 2}, {'address': '172.16.210.5:8081', 'id': 3}]}
+client client1 [3] -> kvs_hw4_node_3: view {'ShardA': [{'address': '172.16.210.2:8081', 'id': 0}, {'address': '172.16.210.3:8081', 'id': 1}], 'ShardB': [{'address': '172.16.210.4:8081', 'id': 2}, {'address': '172.16.210.5:8081', 'id': 3}]}
+client client1 [4] -> kvs_hw4_node_0: put 'concurrent_key_00' := 'initial_value_0'
+client client1 [5] -> kvs_hw4_node_0: put 'concurrent_key_01' := 'initial_value_1'
+client client1 [6] -> kvs_hw4_node_0: put 'concurrent_key_02' := 'initial_value_2'
+client client1 [7] -> kvs_hw4_node_0: put 'concurrent_key_03' := 'initial_value_3'
+client client1 [8] -> kvs_hw4_node_0: put 'concurrent_key_04' := 'initial_value_4'
+client client1 [9] -> kvs_hw4_node_0: put 'concurrent_key_05' := 'initial_value_5'
+client client1 [10] -> kvs_hw4_node_0: put 'concurrent_key_06' := 'initial_value_6'
+client client1 [11] -> kvs_hw4_node_0: put 'concurrent_key_07' := 'initial_value_7'
+client client1 [12] -> kvs_hw4_node_0: put 'concurrent_key_08' := 'initial_value_8'
+client client1 [13] -> kvs_hw4_node_0: put 'concurrent_key_09' := 'initial_value_9'
+client client1: broadcast view
+client client1 [14] -> kvs_hw4_node_0: view {'ShardA': [{'address': '172.16.210.2:8081', 'id': 0}, {'address': '172.16.210.3:8081', 'id': 1}], 'ShardB': [{'address': '172.16.210.4:8081', 'id': 2}, {'address': '172.16.210.5:8081', 'id': 3}], 'ShardC': [{'address': '172.16.210.6:8081', 'id': 4}, {'address': '172.16.210.7:8081', 'id': 5}]}
+client client1 [15] -> kvs_hw4_node_1: view {'ShardA': [{'address': '172.16.210.2:8081', 'id': 0}, {'address': '172.16.210.3:8081', 'id': 1}], 'ShardB': [{'address': '172.16.210.4:8081', 'id': 2}, {'address': '172.16.210.5:8081', 'id': 3}], 'ShardC': [{'address': '172.16.210.6:8081', 'id': 4}, {'address': '172.16.210.7:8081', 'id': 5}]}
+client client1 [16] -> kvs_hw4_node_2: view {'ShardA': [{'address': '172.16.210.2:8081', 'id': 0}, {'address': '172.16.210.3:8081', 'id': 1}], 'ShardB': [{'address': '172.16.210.4:8081', 'id': 2}, {'address': '172.16.210.5:8081', 'id': 3}], 'ShardC': [{'address': '172.16.210.6:8081', 'id': 4}, {'address': '172.16.210.7:8081', 'id': 5}]}
+client client1 [17] -> kvs_hw4_node_3: view {'ShardA': [{'address': '172.16.210.2:8081', 'id': 0}, {'address': '172.16.210.3:8081', 'id': 1}], 'ShardB': [{'address': '172.16.210.4:8081', 'id': 2}, {'address': '172.16.210.5:8081', 'id': 3}], 'ShardC': [{'address': '172.16.210.6:8081', 'id': 4}, {'address': '172.16.210.7:8081', 'id': 5}]}
+client client1 [18] -> kvs_hw4_node_4: view {'ShardA': [{'address': '172.16.210.2:8081', 'id': 0}, {'address': '172.16.210.3:8081', 'id': 1}], 'ShardB': [{'address': '172.16.210.4:8081', 'id': 2}, {'address': '172.16.210.5:8081', 'id': 3}], 'ShardC': [{'address': '172.16.210.6:8081', 'id': 4}, {'address': '172.16.210.7:8081', 'id': 5}]}
+client client1 [19] -> kvs_hw4_node_5: view {'ShardA': [{'address': '172.16.210.2:8081', 'id': 0}, {'address': '172.16.210.3:8081', 'id': 1}], 'ShardB': [{'address': '172.16.210.4:8081', 'id': 2}, {'address': '172.16.210.5:8081', 'id': 3}], 'ShardC': [{'address': '172.16.210.6:8081', 'id': 4}, {'address': '172.16.210.7:8081', 'id': 5}]}
+Performing operations during resharding...
+client client2 [0] -> kvs_hw4_node_1: put 'concurrent_key_10' := 'during_reshard_value_10'
+Successfully added concurrent_key_10 during resharding
+client client2 [1] -> kvs_hw4_node_1: put 'concurrent_key_11' := 'during_reshard_value_11'
+Successfully added concurrent_key_11 during resharding
+client client2 [2] -> kvs_hw4_node_1: put 'concurrent_key_12' := 'during_reshard_value_12'
+Successfully added concurrent_key_12 during resharding
+client client2 [3] -> kvs_hw4_node_1: put 'concurrent_key_13' := 'during_reshard_value_13'
+Successfully added concurrent_key_13 during resharding
+client client2 [4] -> kvs_hw4_node_1: put 'concurrent_key_14' := 'during_reshard_value_14'
+Successfully added concurrent_key_14 during resharding
+client client2 [5] -> kvs_hw4_node_1: put 'concurrent_key_15' := 'during_reshard_value_15'
+Successfully added concurrent_key_15 during resharding
+client client2 [6] -> kvs_hw4_node_1: put 'concurrent_key_16' := 'during_reshard_value_16'
+Successfully added concurrent_key_16 during resharding
+client client2 [7] -> kvs_hw4_node_1: put 'concurrent_key_17' := 'during_reshard_value_17'
+Successfully added concurrent_key_17 during resharding
+client client2 [8] -> kvs_hw4_node_1: put 'concurrent_key_18' := 'during_reshard_value_18'
+Successfully added concurrent_key_18 during resharding
+client client2 [9] -> kvs_hw4_node_1: put 'concurrent_key_19' := 'during_reshard_value_19'
+Successfully added concurrent_key_19 during resharding
+client client2 [10] -> kvs_hw4_node_2: get 'concurrent_key_00'
+client client2 [10] -> kvs_hw4_node_2: get 'concurrent_key_00' |> 'initial_value_0'
+client client2 [11] -> kvs_hw4_node_2: get 'concurrent_key_01'
+client client2 [11] -> kvs_hw4_node_2: get 'concurrent_key_01' |> 'initial_value_1'
+client client2 [12] -> kvs_hw4_node_2: get 'concurrent_key_02'
+client client2 [12] -> kvs_hw4_node_2: get 'concurrent_key_02' |> 'initial_value_2'
+client client2 [13] -> kvs_hw4_node_2: get 'concurrent_key_03'
+client client2 [13] -> kvs_hw4_node_2: get 'concurrent_key_03' |> 'initial_value_3'
+client client2 [14] -> kvs_hw4_node_2: get 'concurrent_key_04'
+client client2 [14] -> kvs_hw4_node_2: get 'concurrent_key_04' |> 'initial_value_4'
+client client2 [15] -> kvs_hw4_node_2: get 'concurrent_key_05'
+client client2 [15] -> kvs_hw4_node_2: get 'concurrent_key_05' |> 'initial_value_5'
+client client2 [16] -> kvs_hw4_node_2: get 'concurrent_key_06'
+client client2 [16] -> kvs_hw4_node_2: get 'concurrent_key_06' |> 'initial_value_6'
+client client2 [17] -> kvs_hw4_node_2: get 'concurrent_key_07'
+client client2 [17] -> kvs_hw4_node_2: get 'concurrent_key_07' |> 'initial_value_7'
+client client2 [18] -> kvs_hw4_node_2: get 'concurrent_key_08'
+client client2 [18] -> kvs_hw4_node_2: get 'concurrent_key_08' |> 'initial_value_8'
+client client2 [19] -> kvs_hw4_node_2: get 'concurrent_key_09'
+client client2 [19] -> kvs_hw4_node_2: get 'concurrent_key_09' |> 'initial_value_9'
+Successfully read 10/10 keys during resharding
+Verifying data integrity after resharding...
+client client1 [20] -> kvs_hw4_node_0: get 'concurrent_key_00'
+client client1 [20] -> kvs_hw4_node_0: get 'concurrent_key_00' |> 'initial_value_0'
+client client1 [21] -> kvs_hw4_node_0: get 'concurrent_key_01'
+client client1 [21] -> kvs_hw4_node_0: get 'concurrent_key_01' |> 'initial_value_1'
+client client1 [22] -> kvs_hw4_node_0: get 'concurrent_key_02'
+client client1 [22] -> kvs_hw4_node_0: get 'concurrent_key_02' |> 'initial_value_2'
+client client1 [23] -> kvs_hw4_node_0: get 'concurrent_key_03'
+client client1 [23] -> kvs_hw4_node_0: get 'concurrent_key_03' |> 'initial_value_3'
+client client1 [24] -> kvs_hw4_node_0: get 'concurrent_key_04'
+client client1 [24] -> kvs_hw4_node_0: get 'concurrent_key_04' |> 'initial_value_4'
+client client1 [25] -> kvs_hw4_node_0: get 'concurrent_key_05'
+client client1 [25] -> kvs_hw4_node_0: get 'concurrent_key_05' |> 'initial_value_5'
+client client1 [26] -> kvs_hw4_node_0: get 'concurrent_key_06'
+client client1 [26] -> kvs_hw4_node_0: get 'concurrent_key_06' |> 'initial_value_6'
+client client1 [27] -> kvs_hw4_node_0: get 'concurrent_key_07'
+client client1 [27] -> kvs_hw4_node_0: get 'concurrent_key_07' |> 'initial_value_7'
+client client1 [28] -> kvs_hw4_node_0: get 'concurrent_key_08'
+client client1 [28] -> kvs_hw4_node_0: get 'concurrent_key_08' |> 'initial_value_8'
+client client1 [29] -> kvs_hw4_node_0: get 'concurrent_key_09'
+client client1 [29] -> kvs_hw4_node_0: get 'concurrent_key_09' |> 'initial_value_9'
+client client1 [30] -> kvs_hw4_node_0: get 'concurrent_key_10'
+client client1 [30] -> kvs_hw4_node_0: get 'concurrent_key_10' |> 'during_reshard_value_10'
+client client1 [31] -> kvs_hw4_node_0: get 'concurrent_key_11'
+client client1 [31] -> kvs_hw4_node_0: get 'concurrent_key_11' |> 'during_reshard_value_11'
+client client1 [32] -> kvs_hw4_node_0: get 'concurrent_key_12'
+client client1 [32] -> kvs_hw4_node_0: get 'concurrent_key_12' |> 'during_reshard_value_12'
+client client1 [33] -> kvs_hw4_node_0: get 'concurrent_key_13'
+client client1 [33] -> kvs_hw4_node_0: get 'concurrent_key_13' |> 'during_reshard_value_13'
+client client1 [34] -> kvs_hw4_node_0: get 'concurrent_key_14'
+client client1 [34] -> kvs_hw4_node_0: get 'concurrent_key_14' |> 'during_reshard_value_14'
+client client1 [35] -> kvs_hw4_node_0: get 'concurrent_key_15'
+client client1 [35] -> kvs_hw4_node_0: get 'concurrent_key_15' |> 'during_reshard_value_15'
+client client1 [36] -> kvs_hw4_node_0: get 'concurrent_key_16'
+client client1 [36] -> kvs_hw4_node_0: get 'concurrent_key_16' |> 'during_reshard_value_16'
+client client1 [37] -> kvs_hw4_node_0: get 'concurrent_key_17'
+client client1 [37] -> kvs_hw4_node_0: get 'concurrent_key_17' |> 'during_reshard_value_17'
+client client1 [38] -> kvs_hw4_node_0: get 'concurrent_key_18'
+client client1 [38] -> kvs_hw4_node_0: get 'concurrent_key_18' |> 'during_reshard_value_18'
+client client1 [39] -> kvs_hw4_node_0: get 'concurrent_key_19'
+client client1 [39] -> kvs_hw4_node_0: get 'concurrent_key_19' |> 'during_reshard_value_19'
+dumped logs to ../test_results/2025-06-08_13-01-43/test_concurrent_resharding_and_operations/nodes/kvs_hw4_node_0
+dumped logs to ../test_results/2025-06-08_13-01-43/test_concurrent_resharding_and_operations/nodes/kvs_hw4_node_1
+dumped logs to ../test_results/2025-06-08_13-01-43/test_concurrent_resharding_and_operations/nodes/kvs_hw4_node_2
+dumped logs to ../test_results/2025-06-08_13-01-43/test_concurrent_resharding_and_operations/nodes/kvs_hw4_node_3
+dumped logs to ../test_results/2025-06-08_13-01-43/test_concurrent_resharding_and_operations/nodes/kvs_hw4_node_4
+dumped logs to ../test_results/2025-06-08_13-01-43/test_concurrent_resharding_and_operations/nodes/kvs_hw4_node_5
+cleaning up group hw4
+  cleaning up group containers
+removing container kvs_hw4_node_5
+removing container kvs_hw4_node_4
+removing container kvs_hw4_node_3
+removing container kvs_hw4_node_2
+removing container kvs_hw4_node_1
+removing container kvs_hw4_node_0
+  cleaning up group networks
+removing network kvs_hw4_net_base
+
+
+✓ PASSED test_concurrent_resharding_and_operations

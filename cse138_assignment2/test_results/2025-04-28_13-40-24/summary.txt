@@ -1,0 +1,2 @@
+== TEST SUMMARY ==
+  - kvs_concurrent_put_get_strong_consistency: ✓

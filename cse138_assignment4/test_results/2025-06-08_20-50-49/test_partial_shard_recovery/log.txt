@@ -1,0 +1,149 @@
+== TEST: [test_partial_shard_recovery] ==
+
+creating network kvs_hw4_net_base
+created network kvs_hw4_net_base with subnet 172.16.25.0/24
+spawning cluster of 6 nodes
+  starting container kvs_hw4_node_0 (ext_port=9000)
+    attaching container kvs_hw4_node_0 to base network
+    inspecting container kvs_hw4_node_0
+    container kvs_hw4_node_0 spawned, base_net_ip=172.16.25.2
+  starting container kvs_hw4_node_1 (ext_port=9001)
+    attaching container kvs_hw4_node_1 to base network
+    inspecting container kvs_hw4_node_1
+    container kvs_hw4_node_1 spawned, base_net_ip=172.16.25.3
+  starting container kvs_hw4_node_2 (ext_port=9002)
+    attaching container kvs_hw4_node_2 to base network
+    inspecting container kvs_hw4_node_2
+    container kvs_hw4_node_2 spawned, base_net_ip=172.16.25.4
+  starting container kvs_hw4_node_3 (ext_port=9003)
+    attaching container kvs_hw4_node_3 to base network
+    inspecting container kvs_hw4_node_3
+    container kvs_hw4_node_3 spawned, base_net_ip=172.16.25.5
+  starting container kvs_hw4_node_4 (ext_port=9004)
+    attaching container kvs_hw4_node_4 to base network
+    inspecting container kvs_hw4_node_4
+    container kvs_hw4_node_4 spawned, base_net_ip=172.16.25.6
+  starting container kvs_hw4_node_5 (ext_port=9005)
+    attaching container kvs_hw4_node_5 to base network
+    inspecting container kvs_hw4_node_5
+    container kvs_hw4_node_5 spawned, base_net_ip=172.16.25.7
+waiting for nodes to come online...
+  node kvs_hw4_node_0 online
+  node kvs_hw4_node_1 online
+  node kvs_hw4_node_2 online
+  node kvs_hw4_node_3 online
+  node kvs_hw4_node_4 online
+node kvs_hw4_node_5 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  node kvs_hw4_node_5 online
+all nodes online
+
+> TEST: Partial Shard Recovery
+client client1: broadcast view
+client client1 [0] -> kvs_hw4_node_0: view {'RecoverA': [{'address': '172.16.25.2:8081', 'id': 0}, {'address': '172.16.25.3:8081', 'id': 1}], 'RecoverB': [{'address': '172.16.25.4:8081', 'id': 2}, {'address': '172.16.25.5:8081', 'id': 3}], 'RecoverC': [{'address': '172.16.25.6:8081', 'id': 4}, {'address': '172.16.25.7:8081', 'id': 5}]}
+client client1 [1] -> kvs_hw4_node_1: view {'RecoverA': [{'address': '172.16.25.2:8081', 'id': 0}, {'address': '172.16.25.3:8081', 'id': 1}], 'RecoverB': [{'address': '172.16.25.4:8081', 'id': 2}, {'address': '172.16.25.5:8081', 'id': 3}], 'RecoverC': [{'address': '172.16.25.6:8081', 'id': 4}, {'address': '172.16.25.7:8081', 'id': 5}]}
+client client1 [2] -> kvs_hw4_node_2: view {'RecoverA': [{'address': '172.16.25.2:8081', 'id': 0}, {'address': '172.16.25.3:8081', 'id': 1}], 'RecoverB': [{'address': '172.16.25.4:8081', 'id': 2}, {'address': '172.16.25.5:8081', 'id': 3}], 'RecoverC': [{'address': '172.16.25.6:8081', 'id': 4}, {'address': '172.16.25.7:8081', 'id': 5}]}
+client client1 [3] -> kvs_hw4_node_3: view {'RecoverA': [{'address': '172.16.25.2:8081', 'id': 0}, {'address': '172.16.25.3:8081', 'id': 1}], 'RecoverB': [{'address': '172.16.25.4:8081', 'id': 2}, {'address': '172.16.25.5:8081', 'id': 3}], 'RecoverC': [{'address': '172.16.25.6:8081', 'id': 4}, {'address': '172.16.25.7:8081', 'id': 5}]}
+client client1 [4] -> kvs_hw4_node_4: view {'RecoverA': [{'address': '172.16.25.2:8081', 'id': 0}, {'address': '172.16.25.3:8081', 'id': 1}], 'RecoverB': [{'address': '172.16.25.4:8081', 'id': 2}, {'address': '172.16.25.5:8081', 'id': 3}], 'RecoverC': [{'address': '172.16.25.6:8081', 'id': 4}, {'address': '172.16.25.7:8081', 'id': 5}]}
+client client1 [5] -> kvs_hw4_node_5: view {'RecoverA': [{'address': '172.16.25.2:8081', 'id': 0}, {'address': '172.16.25.3:8081', 'id': 1}], 'RecoverB': [{'address': '172.16.25.4:8081', 'id': 2}, {'address': '172.16.25.5:8081', 'id': 3}], 'RecoverC': [{'address': '172.16.25.6:8081', 'id': 4}, {'address': '172.16.25.7:8081', 'id': 5}]}
+client client1 [6] -> kvs_hw4_node_0: put 'recovery_key_00' := 'value_recovery_key_00'
+client client1 [7] -> kvs_hw4_node_0: put 'recovery_key_01' := 'value_recovery_key_01'
+client client1 [8] -> kvs_hw4_node_0: put 'recovery_key_02' := 'value_recovery_key_02'
+client client1 [9] -> kvs_hw4_node_0: put 'recovery_key_03' := 'value_recovery_key_03'
+client client1 [10] -> kvs_hw4_node_0: put 'recovery_key_04' := 'value_recovery_key_04'
+client client1 [11] -> kvs_hw4_node_0: put 'recovery_key_05' := 'value_recovery_key_05'
+client client1 [12] -> kvs_hw4_node_0: put 'recovery_key_06' := 'value_recovery_key_06'
+client client1 [13] -> kvs_hw4_node_0: put 'recovery_key_07' := 'value_recovery_key_07'
+client client1 [14] -> kvs_hw4_node_0: put 'recovery_key_08' := 'value_recovery_key_08'
+client client1 [15] -> kvs_hw4_node_0: put 'recovery_key_09' := 'value_recovery_key_09'
+client client1 [16] -> kvs_hw4_node_0: put 'recovery_key_10' := 'value_recovery_key_10'
+client client1 [17] -> kvs_hw4_node_0: put 'recovery_key_11' := 'value_recovery_key_11'
+simulating kill of node kvs_hw4_node_2 on network kvs_hw4_net_base
+simulating kill of node kvs_hw4_node_3 on network kvs_hw4_net_base
+client client1 [18] -> kvs_hw4_node_0: get 'recovery_key_00'
+client client1 [18] -> kvs_hw4_node_0: get 'recovery_key_00' |> 'value_recovery_key_00'
+client client1 [19] -> kvs_hw4_node_0: get 'recovery_key_01'
+client client1 [20] -> kvs_hw4_node_0: get 'recovery_key_02'
+client client1 [21] -> kvs_hw4_node_0: get 'recovery_key_03'
+client client1 [22] -> kvs_hw4_node_0: get 'recovery_key_04'
+client client1 [22] -> kvs_hw4_node_0: get 'recovery_key_04' |> 'value_recovery_key_04'
+client client1 [23] -> kvs_hw4_node_0: get 'recovery_key_05'
+client client1 [23] -> kvs_hw4_node_0: get 'recovery_key_05' |> 'value_recovery_key_05'
+client client1 [24] -> kvs_hw4_node_0: get 'recovery_key_06'
+client client1 [25] -> kvs_hw4_node_0: get 'recovery_key_07'
+client client1 [25] -> kvs_hw4_node_0: get 'recovery_key_07' |> 'value_recovery_key_07'
+client client1 [26] -> kvs_hw4_node_0: get 'recovery_key_08'
+client client1 [26] -> kvs_hw4_node_0: get 'recovery_key_08' |> 'value_recovery_key_08'
+client client1 [27] -> kvs_hw4_node_0: get 'recovery_key_09'
+client client1 [27] -> kvs_hw4_node_0: get 'recovery_key_09' |> 'value_recovery_key_09'
+client client1 [28] -> kvs_hw4_node_0: get 'recovery_key_10'
+client client1 [28] -> kvs_hw4_node_0: get 'recovery_key_10' |> 'value_recovery_key_10'
+client client1 [29] -> kvs_hw4_node_0: get 'recovery_key_11'
+simulating revive of node kvs_hw4_node_2 on network kvs_hw4_net_base
+client client1 [30] -> kvs_hw4_node_0: get 'recovery_key_00'
+client client1 [30] -> kvs_hw4_node_0: get 'recovery_key_00' |> 'value_recovery_key_00'
+client client1 [31] -> kvs_hw4_node_0: get 'recovery_key_01'
+client client1 [31] -> kvs_hw4_node_0: get 'recovery_key_01' |> 'value_recovery_key_01'
+client client1 [32] -> kvs_hw4_node_0: get 'recovery_key_02'
+client client1 [32] -> kvs_hw4_node_0: get 'recovery_key_02' |> 'value_recovery_key_02'
+client client1 [33] -> kvs_hw4_node_0: get 'recovery_key_03'
+client client1 [33] -> kvs_hw4_node_0: get 'recovery_key_03' |> 'value_recovery_key_03'
+client client1 [34] -> kvs_hw4_node_0: get 'recovery_key_04'
+client client1 [34] -> kvs_hw4_node_0: get 'recovery_key_04' |> 'value_recovery_key_04'
+client client1 [35] -> kvs_hw4_node_0: get 'recovery_key_05'
+client client1 [35] -> kvs_hw4_node_0: get 'recovery_key_05' |> 'value_recovery_key_05'
+client client1 [36] -> kvs_hw4_node_0: get 'recovery_key_06'
+client client1 [36] -> kvs_hw4_node_0: get 'recovery_key_06' |> 'value_recovery_key_06'
+client client1 [37] -> kvs_hw4_node_0: get 'recovery_key_07'
+client client1 [37] -> kvs_hw4_node_0: get 'recovery_key_07' |> 'value_recovery_key_07'
+client client1 [38] -> kvs_hw4_node_0: get 'recovery_key_08'
+client client1 [38] -> kvs_hw4_node_0: get 'recovery_key_08' |> 'value_recovery_key_08'
+client client1 [39] -> kvs_hw4_node_0: get 'recovery_key_09'
+client client1 [39] -> kvs_hw4_node_0: get 'recovery_key_09' |> 'value_recovery_key_09'
+client client1 [40] -> kvs_hw4_node_0: get 'recovery_key_10'
+client client1 [40] -> kvs_hw4_node_0: get 'recovery_key_10' |> 'value_recovery_key_10'
+client client1 [41] -> kvs_hw4_node_0: get 'recovery_key_11'
+client client1 [41] -> kvs_hw4_node_0: get 'recovery_key_11' |> 'value_recovery_key_11'
+simulating revive of node kvs_hw4_node_3 on network kvs_hw4_net_base
+client client1 [42] -> kvs_hw4_node_0: get 'recovery_key_00'
+client client1 [42] -> kvs_hw4_node_0: get 'recovery_key_00' |> 'value_recovery_key_00'
+client client1 [43] -> kvs_hw4_node_0: get 'recovery_key_01'
+client client1 [43] -> kvs_hw4_node_0: get 'recovery_key_01' |> 'value_recovery_key_01'
+client client1 [44] -> kvs_hw4_node_0: get 'recovery_key_02'
+client client1 [44] -> kvs_hw4_node_0: get 'recovery_key_02' |> 'value_recovery_key_02'
+client client1 [45] -> kvs_hw4_node_0: get 'recovery_key_03'
+client client1 [45] -> kvs_hw4_node_0: get 'recovery_key_03' |> 'value_recovery_key_03'
+client client1 [46] -> kvs_hw4_node_0: get 'recovery_key_04'
+client client1 [46] -> kvs_hw4_node_0: get 'recovery_key_04' |> 'value_recovery_key_04'
+client client1 [47] -> kvs_hw4_node_0: get 'recovery_key_05'
+client client1 [47] -> kvs_hw4_node_0: get 'recovery_key_05' |> 'value_recovery_key_05'
+client client1 [48] -> kvs_hw4_node_0: get 'recovery_key_06'
+client client1 [48] -> kvs_hw4_node_0: get 'recovery_key_06' |> 'value_recovery_key_06'
+client client1 [49] -> kvs_hw4_node_0: get 'recovery_key_07'
+client client1 [49] -> kvs_hw4_node_0: get 'recovery_key_07' |> 'value_recovery_key_07'
+client client1 [50] -> kvs_hw4_node_0: get 'recovery_key_08'
+client client1 [50] -> kvs_hw4_node_0: get 'recovery_key_08' |> 'value_recovery_key_08'
+client client1 [51] -> kvs_hw4_node_0: get 'recovery_key_09'
+client client1 [51] -> kvs_hw4_node_0: get 'recovery_key_09' |> 'value_recovery_key_09'
+client client1 [52] -> kvs_hw4_node_0: get 'recovery_key_10'
+client client1 [52] -> kvs_hw4_node_0: get 'recovery_key_10' |> 'value_recovery_key_10'
+client client1 [53] -> kvs_hw4_node_0: get 'recovery_key_11'
+client client1 [53] -> kvs_hw4_node_0: get 'recovery_key_11' |> 'value_recovery_key_11'
+dumped logs to ../test_results/2025-06-08_20-50-49/test_partial_shard_recovery/nodes/kvs_hw4_node_0
+dumped logs to ../test_results/2025-06-08_20-50-49/test_partial_shard_recovery/nodes/kvs_hw4_node_1
+dumped logs to ../test_results/2025-06-08_20-50-49/test_partial_shard_recovery/nodes/kvs_hw4_node_2
+dumped logs to ../test_results/2025-06-08_20-50-49/test_partial_shard_recovery/nodes/kvs_hw4_node_3
+dumped logs to ../test_results/2025-06-08_20-50-49/test_partial_shard_recovery/nodes/kvs_hw4_node_4
+dumped logs to ../test_results/2025-06-08_20-50-49/test_partial_shard_recovery/nodes/kvs_hw4_node_5
+cleaning up group hw4
+  cleaning up group containers
+removing container kvs_hw4_node_5
+removing container kvs_hw4_node_4
+removing container kvs_hw4_node_3
+removing container kvs_hw4_node_2
+removing container kvs_hw4_node_1
+removing container kvs_hw4_node_0
+  cleaning up group networks
+removing network kvs_hw4_net_base
+
+
+✓ PASSED test_partial_shard_recovery

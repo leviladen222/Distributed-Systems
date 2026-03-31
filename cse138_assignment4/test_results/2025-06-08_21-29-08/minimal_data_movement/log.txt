@@ -1,0 +1,153 @@
+== TEST: [minimal_data_movement] ==
+
+creating network kvs_hw4_net_base
+created network kvs_hw4_net_base with subnet 172.16.29.0/24
+spawning cluster of 8 nodes
+  starting container kvs_hw4_node_0 (ext_port=9000)
+    attaching container kvs_hw4_node_0 to base network
+    inspecting container kvs_hw4_node_0
+    container kvs_hw4_node_0 spawned, base_net_ip=172.16.29.2
+  starting container kvs_hw4_node_1 (ext_port=9001)
+    attaching container kvs_hw4_node_1 to base network
+    inspecting container kvs_hw4_node_1
+    container kvs_hw4_node_1 spawned, base_net_ip=172.16.29.3
+  starting container kvs_hw4_node_2 (ext_port=9002)
+    attaching container kvs_hw4_node_2 to base network
+    inspecting container kvs_hw4_node_2
+    container kvs_hw4_node_2 spawned, base_net_ip=172.16.29.4
+  starting container kvs_hw4_node_3 (ext_port=9003)
+    attaching container kvs_hw4_node_3 to base network
+    inspecting container kvs_hw4_node_3
+    container kvs_hw4_node_3 spawned, base_net_ip=172.16.29.5
+  starting container kvs_hw4_node_4 (ext_port=9004)
+    attaching container kvs_hw4_node_4 to base network
+    inspecting container kvs_hw4_node_4
+    container kvs_hw4_node_4 spawned, base_net_ip=172.16.29.6
+  starting container kvs_hw4_node_5 (ext_port=9005)
+    attaching container kvs_hw4_node_5 to base network
+    inspecting container kvs_hw4_node_5
+    container kvs_hw4_node_5 spawned, base_net_ip=172.16.29.7
+  starting container kvs_hw4_node_6 (ext_port=9006)
+    attaching container kvs_hw4_node_6 to base network
+    inspecting container kvs_hw4_node_6
+    container kvs_hw4_node_6 spawned, base_net_ip=172.16.29.8
+  starting container kvs_hw4_node_7 (ext_port=9007)
+    attaching container kvs_hw4_node_7 to base network
+    inspecting container kvs_hw4_node_7
+    container kvs_hw4_node_7 spawned, base_net_ip=172.16.29.9
+waiting for nodes to come online...
+  node kvs_hw4_node_0 online
+  node kvs_hw4_node_1 online
+  node kvs_hw4_node_2 online
+  node kvs_hw4_node_3 online
+  node kvs_hw4_node_4 online
+  node kvs_hw4_node_5 online
+  node kvs_hw4_node_6 online
+node kvs_hw4_node_7 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+node kvs_hw4_node_7 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  node kvs_hw4_node_7 online
+all nodes online
+
+> TEST: Minimal Data Movement During Resharding
+client client1: broadcast view
+client client1 [0] -> kvs_hw4_node_0: view {'Shard1': [{'address': '172.16.29.2:8081', 'id': 0}, {'address': '172.16.29.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.29.4:8081', 'id': 2}, {'address': '172.16.29.5:8081', 'id': 3}]}
+client client1 [1] -> kvs_hw4_node_1: view {'Shard1': [{'address': '172.16.29.2:8081', 'id': 0}, {'address': '172.16.29.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.29.4:8081', 'id': 2}, {'address': '172.16.29.5:8081', 'id': 3}]}
+client client1 [2] -> kvs_hw4_node_2: view {'Shard1': [{'address': '172.16.29.2:8081', 'id': 0}, {'address': '172.16.29.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.29.4:8081', 'id': 2}, {'address': '172.16.29.5:8081', 'id': 3}]}
+client client1 [3] -> kvs_hw4_node_3: view {'Shard1': [{'address': '172.16.29.2:8081', 'id': 0}, {'address': '172.16.29.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.29.4:8081', 'id': 2}, {'address': '172.16.29.5:8081', 'id': 3}]}
+client client1 [4] -> kvs_hw4_node_0: put 'minimal_key_000' := 'value_minimal_key_000'
+client client1 [5] -> kvs_hw4_node_0: put 'minimal_key_001' := 'value_minimal_key_001'
+client client1 [6] -> kvs_hw4_node_0: put 'minimal_key_002' := 'value_minimal_key_002'
+client client1 [7] -> kvs_hw4_node_0: put 'minimal_key_003' := 'value_minimal_key_003'
+client client1 [8] -> kvs_hw4_node_0: put 'minimal_key_004' := 'value_minimal_key_004'
+client client1 [9] -> kvs_hw4_node_0: put 'minimal_key_005' := 'value_minimal_key_005'
+client client1 [10] -> kvs_hw4_node_0: put 'minimal_key_006' := 'value_minimal_key_006'
+client client1 [11] -> kvs_hw4_node_0: put 'minimal_key_007' := 'value_minimal_key_007'
+client client1 [12] -> kvs_hw4_node_0: put 'minimal_key_008' := 'value_minimal_key_008'
+client client1 [13] -> kvs_hw4_node_0: put 'minimal_key_009' := 'value_minimal_key_009'
+client client1 [14] -> kvs_hw4_node_0: put 'minimal_key_010' := 'value_minimal_key_010'
+client client1 [15] -> kvs_hw4_node_0: put 'minimal_key_011' := 'value_minimal_key_011'
+client client1 [16] -> kvs_hw4_node_0: put 'minimal_key_012' := 'value_minimal_key_012'
+client client1 [17] -> kvs_hw4_node_0: put 'minimal_key_013' := 'value_minimal_key_013'
+client client1 [18] -> kvs_hw4_node_0: put 'minimal_key_014' := 'value_minimal_key_014'
+client client1 [19] -> kvs_hw4_node_0: put 'minimal_key_015' := 'value_minimal_key_015'
+client client1 [20] -> kvs_hw4_node_0: put 'minimal_key_016' := 'value_minimal_key_016'
+client client1 [21] -> kvs_hw4_node_0: put 'minimal_key_017' := 'value_minimal_key_017'
+client client1 [22] -> kvs_hw4_node_0: put 'minimal_key_018' := 'value_minimal_key_018'
+client client1 [23] -> kvs_hw4_node_0: put 'minimal_key_019' := 'value_minimal_key_019'
+client client1 [24] -> kvs_hw4_node_0: put 'minimal_key_020' := 'value_minimal_key_020'
+client client1 [25] -> kvs_hw4_node_0: put 'minimal_key_021' := 'value_minimal_key_021'
+client client1 [26] -> kvs_hw4_node_0: put 'minimal_key_022' := 'value_minimal_key_022'
+client client1 [27] -> kvs_hw4_node_0: put 'minimal_key_023' := 'value_minimal_key_023'
+client client1 [28] -> kvs_hw4_node_0: put 'minimal_key_024' := 'value_minimal_key_024'
+client client1 [29] -> kvs_hw4_node_0: put 'minimal_key_025' := 'value_minimal_key_025'
+client client1 [30] -> kvs_hw4_node_0: put 'minimal_key_026' := 'value_minimal_key_026'
+client client1 [31] -> kvs_hw4_node_0: put 'minimal_key_027' := 'value_minimal_key_027'
+client client1 [32] -> kvs_hw4_node_0: put 'minimal_key_028' := 'value_minimal_key_028'
+client client1 [33] -> kvs_hw4_node_0: put 'minimal_key_029' := 'value_minimal_key_029'
+client client1 [34] -> kvs_hw4_node_0: put 'minimal_key_030' := 'value_minimal_key_030'
+client client1 [35] -> kvs_hw4_node_0: put 'minimal_key_031' := 'value_minimal_key_031'
+client client1 [36] -> kvs_hw4_node_0: put 'minimal_key_032' := 'value_minimal_key_032'
+client client1 [37] -> kvs_hw4_node_0: put 'minimal_key_033' := 'value_minimal_key_033'
+client client1 [38] -> kvs_hw4_node_0: put 'minimal_key_034' := 'value_minimal_key_034'
+client client1 [39] -> kvs_hw4_node_0: put 'minimal_key_035' := 'value_minimal_key_035'
+client client1 [40] -> kvs_hw4_node_0: put 'minimal_key_036' := 'value_minimal_key_036'
+client client1 [41] -> kvs_hw4_node_0: put 'minimal_key_037' := 'value_minimal_key_037'
+client client1 [42] -> kvs_hw4_node_0: put 'minimal_key_038' := 'value_minimal_key_038'
+client client1 [43] -> kvs_hw4_node_0: put 'minimal_key_039' := 'value_minimal_key_039'
+client client1 [44] -> kvs_hw4_node_0: put 'minimal_key_040' := 'value_minimal_key_040'
+client client1 [45] -> kvs_hw4_node_0: put 'minimal_key_041' := 'value_minimal_key_041'
+client client1 [46] -> kvs_hw4_node_0: put 'minimal_key_042' := 'value_minimal_key_042'
+client client1 [47] -> kvs_hw4_node_0: put 'minimal_key_043' := 'value_minimal_key_043'
+client client1 [48] -> kvs_hw4_node_0: put 'minimal_key_044' := 'value_minimal_key_044'
+client client1 [49] -> kvs_hw4_node_0: put 'minimal_key_045' := 'value_minimal_key_045'
+client client1 [50] -> kvs_hw4_node_0: put 'minimal_key_046' := 'value_minimal_key_046'
+client client1 [51] -> kvs_hw4_node_0: put 'minimal_key_047' := 'value_minimal_key_047'
+client client1 [52] -> kvs_hw4_node_0: put 'minimal_key_048' := 'value_minimal_key_048'
+client client1 [53] -> kvs_hw4_node_0: put 'minimal_key_049' := 'value_minimal_key_049'
+client client1 [54] -> kvs_hw4_node_0: list
+client client1 [54] -> kvs_hw4_node_0: list |> [29 items]
+client client1 [55] -> kvs_hw4_node_2: list
+client client1 [55] -> kvs_hw4_node_2: list |> [21 items]
+Initial: Shard1=29, Shard2=21
+client client1: broadcast view
+client client1 [56] -> kvs_hw4_node_0: view {'Shard1': [{'address': '172.16.29.2:8081', 'id': 0}, {'address': '172.16.29.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.29.4:8081', 'id': 2}, {'address': '172.16.29.5:8081', 'id': 3}], 'Shard3': [{'address': '172.16.29.6:8081', 'id': 4}, {'address': '172.16.29.7:8081', 'id': 5}], 'Shard4': [{'address': '172.16.29.8:8081', 'id': 6}, {'address': '172.16.29.9:8081', 'id': 7}]}
+client client1 [57] -> kvs_hw4_node_1: view {'Shard1': [{'address': '172.16.29.2:8081', 'id': 0}, {'address': '172.16.29.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.29.4:8081', 'id': 2}, {'address': '172.16.29.5:8081', 'id': 3}], 'Shard3': [{'address': '172.16.29.6:8081', 'id': 4}, {'address': '172.16.29.7:8081', 'id': 5}], 'Shard4': [{'address': '172.16.29.8:8081', 'id': 6}, {'address': '172.16.29.9:8081', 'id': 7}]}
+client client1 [58] -> kvs_hw4_node_2: view {'Shard1': [{'address': '172.16.29.2:8081', 'id': 0}, {'address': '172.16.29.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.29.4:8081', 'id': 2}, {'address': '172.16.29.5:8081', 'id': 3}], 'Shard3': [{'address': '172.16.29.6:8081', 'id': 4}, {'address': '172.16.29.7:8081', 'id': 5}], 'Shard4': [{'address': '172.16.29.8:8081', 'id': 6}, {'address': '172.16.29.9:8081', 'id': 7}]}
+client client1 [59] -> kvs_hw4_node_3: view {'Shard1': [{'address': '172.16.29.2:8081', 'id': 0}, {'address': '172.16.29.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.29.4:8081', 'id': 2}, {'address': '172.16.29.5:8081', 'id': 3}], 'Shard3': [{'address': '172.16.29.6:8081', 'id': 4}, {'address': '172.16.29.7:8081', 'id': 5}], 'Shard4': [{'address': '172.16.29.8:8081', 'id': 6}, {'address': '172.16.29.9:8081', 'id': 7}]}
+client client1 [60] -> kvs_hw4_node_4: view {'Shard1': [{'address': '172.16.29.2:8081', 'id': 0}, {'address': '172.16.29.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.29.4:8081', 'id': 2}, {'address': '172.16.29.5:8081', 'id': 3}], 'Shard3': [{'address': '172.16.29.6:8081', 'id': 4}, {'address': '172.16.29.7:8081', 'id': 5}], 'Shard4': [{'address': '172.16.29.8:8081', 'id': 6}, {'address': '172.16.29.9:8081', 'id': 7}]}
+client client1 [61] -> kvs_hw4_node_5: view {'Shard1': [{'address': '172.16.29.2:8081', 'id': 0}, {'address': '172.16.29.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.29.4:8081', 'id': 2}, {'address': '172.16.29.5:8081', 'id': 3}], 'Shard3': [{'address': '172.16.29.6:8081', 'id': 4}, {'address': '172.16.29.7:8081', 'id': 5}], 'Shard4': [{'address': '172.16.29.8:8081', 'id': 6}, {'address': '172.16.29.9:8081', 'id': 7}]}
+client client1 [62] -> kvs_hw4_node_6: view {'Shard1': [{'address': '172.16.29.2:8081', 'id': 0}, {'address': '172.16.29.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.29.4:8081', 'id': 2}, {'address': '172.16.29.5:8081', 'id': 3}], 'Shard3': [{'address': '172.16.29.6:8081', 'id': 4}, {'address': '172.16.29.7:8081', 'id': 5}], 'Shard4': [{'address': '172.16.29.8:8081', 'id': 6}, {'address': '172.16.29.9:8081', 'id': 7}]}
+client client1 [63] -> kvs_hw4_node_7: view {'Shard1': [{'address': '172.16.29.2:8081', 'id': 0}, {'address': '172.16.29.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.29.4:8081', 'id': 2}, {'address': '172.16.29.5:8081', 'id': 3}], 'Shard3': [{'address': '172.16.29.6:8081', 'id': 4}, {'address': '172.16.29.7:8081', 'id': 5}], 'Shard4': [{'address': '172.16.29.8:8081', 'id': 6}, {'address': '172.16.29.9:8081', 'id': 7}]}
+client client1 [64] -> kvs_hw4_node_0: list
+client client1 [64] -> kvs_hw4_node_0: list |> [10 items]
+client client1 [65] -> kvs_hw4_node_2: list
+client client1 [65] -> kvs_hw4_node_2: list |> [9 items]
+client client1 [66] -> kvs_hw4_node_4: list
+client client1 [66] -> kvs_hw4_node_4: list |> [20 items]
+client client1 [67] -> kvs_hw4_node_6: list
+client client1 [67] -> kvs_hw4_node_6: list |> [11 items]
+Final: 10, 9, 20, 11
+Moved 31/50 keys (62.0%)
+dumped logs to ../test_results/2025-06-08_21-29-08/minimal_data_movement/nodes/kvs_hw4_node_0
+dumped logs to ../test_results/2025-06-08_21-29-08/minimal_data_movement/nodes/kvs_hw4_node_1
+dumped logs to ../test_results/2025-06-08_21-29-08/minimal_data_movement/nodes/kvs_hw4_node_2
+dumped logs to ../test_results/2025-06-08_21-29-08/minimal_data_movement/nodes/kvs_hw4_node_3
+dumped logs to ../test_results/2025-06-08_21-29-08/minimal_data_movement/nodes/kvs_hw4_node_4
+dumped logs to ../test_results/2025-06-08_21-29-08/minimal_data_movement/nodes/kvs_hw4_node_5
+dumped logs to ../test_results/2025-06-08_21-29-08/minimal_data_movement/nodes/kvs_hw4_node_6
+dumped logs to ../test_results/2025-06-08_21-29-08/minimal_data_movement/nodes/kvs_hw4_node_7
+cleaning up group hw4
+  cleaning up group containers
+removing container kvs_hw4_node_7
+removing container kvs_hw4_node_6
+removing container kvs_hw4_node_5
+removing container kvs_hw4_node_4
+removing container kvs_hw4_node_3
+removing container kvs_hw4_node_2
+removing container kvs_hw4_node_1
+removing container kvs_hw4_node_0
+  cleaning up group networks
+removing network kvs_hw4_net_base
+
+
+✓ PASSED minimal_data_movement

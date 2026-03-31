@@ -1,0 +1,49 @@
+== TEST: [add_new_shard] ==
+
+creating network kvs_hw4_net_base
+created network kvs_hw4_net_base with subnet 172.16.97.0/24
+spawning cluster of 2 nodes
+  starting container kvs_hw4_node_0 (ext_port=9000)
+    attaching container kvs_hw4_node_0 to base network
+    inspecting container kvs_hw4_node_0
+    container kvs_hw4_node_0 spawned, base_net_ip=172.16.97.2
+  starting container kvs_hw4_node_1 (ext_port=9001)
+    attaching container kvs_hw4_node_1 to base network
+    inspecting container kvs_hw4_node_1
+    container kvs_hw4_node_1 spawned, base_net_ip=172.16.97.3
+waiting for nodes to come online...
+node kvs_hw4_node_0 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  node kvs_hw4_node_0 online
+node kvs_hw4_node_1 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  node kvs_hw4_node_1 online
+all nodes online
+client client1: broadcast view
+client client1 [0] -> kvs_hw4_node_0: view {'A': [{'address': '172.16.97.2:8081', 'id': 0}, {'address': '172.16.97.3:8081', 'id': 1}]}
+client client1 [1] -> kvs_hw4_node_1: view {'A': [{'address': '172.16.97.2:8081', 'id': 0}, {'address': '172.16.97.3:8081', 'id': 1}]}
+
+> TEST: Add New Shard
+client client1 [2] -> kvs_hw4_node_0: put 'key0' := '0'
+client client1 [3] -> kvs_hw4_node_0: put 'key1' := '1'
+client client1 [4] -> kvs_hw4_node_0: put 'key2' := '2'
+client client1 [5] -> kvs_hw4_node_0: put 'key3' := '3'
+client client1 [6] -> kvs_hw4_node_0: put 'key4' := '4'
+client client1: broadcast view
+client client1 [7] -> kvs_hw4_node_0: view {'A': [{'address': '172.16.97.2:8081', 'id': 0}], 'B': [{'address': '172.16.97.3:8081', 'id': 1}]}
+client client1 [8] -> kvs_hw4_node_1: view {'A': [{'address': '172.16.97.2:8081', 'id': 0}], 'B': [{'address': '172.16.97.3:8081', 'id': 1}]}
+client client1 [9] -> kvs_hw4_node_0: list
+client client1 [9] -> kvs_hw4_node_0: list |> [1 items]
+client client1 [10] -> kvs_hw4_node_1: list
+client client1 [10] -> kvs_hw4_node_1: list |> [4 items]
+Node0 Key Values: {'key4': '4'}
+Node1 Key Values: {'key0': '0', 'key1': '1', 'key2': '2', 'key3': '3'}
+dumped logs to ../test_results/2025-06-08_11-24-28/add_new_shard/nodes/kvs_hw4_node_0
+dumped logs to ../test_results/2025-06-08_11-24-28/add_new_shard/nodes/kvs_hw4_node_1
+cleaning up group hw4
+  cleaning up group containers
+removing container kvs_hw4_node_1
+removing container kvs_hw4_node_0
+  cleaning up group networks
+removing network kvs_hw4_net_base
+
+
+✓ PASSED add_new_shard

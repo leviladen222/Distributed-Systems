@@ -1,0 +1,697 @@
+status: FAIL: causal violation witnessed
+spawning cluster of 5 nodes
+  starting container kvs_cluster-hw3-lladen_node_0 (ext_port=9004)
+    attaching container kvs_cluster-hw3-lladen_node_0 to base network
+    inspecting container kvs_cluster-hw3-lladen_node_0
+    container kvs_cluster-hw3-lladen_node_0 spawned, base_net_ip=172.16.66.2
+  starting container kvs_cluster-hw3-lladen_node_1 (ext_port=9005)
+    attaching container kvs_cluster-hw3-lladen_node_1 to base network
+    inspecting container kvs_cluster-hw3-lladen_node_1
+    container kvs_cluster-hw3-lladen_node_1 spawned, base_net_ip=172.16.66.3
+  starting container kvs_cluster-hw3-lladen_node_2 (ext_port=9006)
+    attaching container kvs_cluster-hw3-lladen_node_2 to base network
+    inspecting container kvs_cluster-hw3-lladen_node_2
+    container kvs_cluster-hw3-lladen_node_2 spawned, base_net_ip=172.16.66.4
+  starting container kvs_cluster-hw3-lladen_node_3 (ext_port=9007)
+    attaching container kvs_cluster-hw3-lladen_node_3 to base network
+    inspecting container kvs_cluster-hw3-lladen_node_3
+    container kvs_cluster-hw3-lladen_node_3 spawned, base_net_ip=172.16.66.5
+  starting container kvs_cluster-hw3-lladen_node_4 (ext_port=9008)
+    attaching container kvs_cluster-hw3-lladen_node_4 to base network
+    inspecting container kvs_cluster-hw3-lladen_node_4
+    container kvs_cluster-hw3-lladen_node_4 spawned, base_net_ip=172.16.66.6
+waiting for nodes to come online...
+  node kvs_cluster-hw3-lladen_node_0 online
+  node kvs_cluster-hw3-lladen_node_1 online
+  node kvs_cluster-hw3-lladen_node_2 online
+  node kvs_cluster-hw3-lladen_node_3 online
+node kvs_cluster-hw3-lladen_node_4 is not online (i'll wait): ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+  node kvs_cluster-hw3-lladen_node_4 online
+all nodes online
+client view_broadcast: broadcast view
+client view_broadcast [0] -> kvs_cluster-hw3-lladen_node_0: view ['kvs_cluster-hw3-lladen_node_0 (addr=172.16.66.2:8081, id=0)', 'kvs_cluster-hw3-lladen_node_1 (addr=172.16.66.3:8081, id=1)', 'kvs_cluster-hw3-lladen_node_2 (addr=172.16.66.4:8081, id=2)', 'kvs_cluster-hw3-lladen_node_3 (addr=172.16.66.5:8081, id=3)', 'kvs_cluster-hw3-lladen_node_4 (addr=172.16.66.6:8081, id=4)']
+client view_broadcast [1] -> kvs_cluster-hw3-lladen_node_1: view ['kvs_cluster-hw3-lladen_node_0 (addr=172.16.66.2:8081, id=0)', 'kvs_cluster-hw3-lladen_node_1 (addr=172.16.66.3:8081, id=1)', 'kvs_cluster-hw3-lladen_node_2 (addr=172.16.66.4:8081, id=2)', 'kvs_cluster-hw3-lladen_node_3 (addr=172.16.66.5:8081, id=3)', 'kvs_cluster-hw3-lladen_node_4 (addr=172.16.66.6:8081, id=4)']
+client view_broadcast [2] -> kvs_cluster-hw3-lladen_node_2: view ['kvs_cluster-hw3-lladen_node_0 (addr=172.16.66.2:8081, id=0)', 'kvs_cluster-hw3-lladen_node_1 (addr=172.16.66.3:8081, id=1)', 'kvs_cluster-hw3-lladen_node_2 (addr=172.16.66.4:8081, id=2)', 'kvs_cluster-hw3-lladen_node_3 (addr=172.16.66.5:8081, id=3)', 'kvs_cluster-hw3-lladen_node_4 (addr=172.16.66.6:8081, id=4)']
+client view_broadcast [3] -> kvs_cluster-hw3-lladen_node_3: view ['kvs_cluster-hw3-lladen_node_0 (addr=172.16.66.2:8081, id=0)', 'kvs_cluster-hw3-lladen_node_1 (addr=172.16.66.3:8081, id=1)', 'kvs_cluster-hw3-lladen_node_2 (addr=172.16.66.4:8081, id=2)', 'kvs_cluster-hw3-lladen_node_3 (addr=172.16.66.5:8081, id=3)', 'kvs_cluster-hw3-lladen_node_4 (addr=172.16.66.6:8081, id=4)']
+client view_broadcast [4] -> kvs_cluster-hw3-lladen_node_4: view ['kvs_cluster-hw3-lladen_node_0 (addr=172.16.66.2:8081, id=0)', 'kvs_cluster-hw3-lladen_node_1 (addr=172.16.66.3:8081, id=1)', 'kvs_cluster-hw3-lladen_node_2 (addr=172.16.66.4:8081, id=2)', 'kvs_cluster-hw3-lladen_node_3 (addr=172.16.66.5:8081, id=3)', 'kvs_cluster-hw3-lladen_node_4 (addr=172.16.66.6:8081, id=4)']
+simulating kill of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+client client-0 [0] -> kvs_cluster-hw3-lladen_node_0: get 'b'
+client client-1 [0] -> kvs_cluster-hw3-lladen_node_0: get 'a'
+client client-2 [0] -> kvs_cluster-hw3-lladen_node_0: get 'a'
+client client-3 [0] -> kvs_cluster-hw3-lladen_node_4: get 'a'
+client client-4 [0] -> kvs_cluster-hw3-lladen_node_0: get 'a'
+client client-2 [0] -> kvs_cluster-hw3-lladen_node_0: get 'a' |> [http 404]
+client client-1 [0] -> kvs_cluster-hw3-lladen_node_0: get 'a' |> [http 404]
+simulating revive of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+client client-2 [1] -> kvs_cluster-hw3-lladen_node_0: put 'a' := '1'
+client client-0 [0] -> kvs_cluster-hw3-lladen_node_0: get 'b' |> [http 404]
+client client-4 [0] -> kvs_cluster-hw3-lladen_node_0: get 'a' |> [http 404]
+client client-3 [0] -> kvs_cluster-hw3-lladen_node_4: get 'a' |> [http 404]
+client client-1 [1] -> kvs_cluster-hw3-lladen_node_0: put 'c' := '2'
+client client-0 [1] -> kvs_cluster-hw3-lladen_node_0: put 'b' := '3'
+client client-4 [1] -> kvs_cluster-hw3-lladen_node_0: put 'b' := '4'
+client client-3 [1] -> kvs_cluster-hw3-lladen_node_4: put 'c' := '5'
+client client-2 [2] -> kvs_cluster-hw3-lladen_node_2: get 'b'
+client client-4 [2] -> kvs_cluster-hw3-lladen_node_3: get 'c'
+client client-0 [2] -> kvs_cluster-hw3-lladen_node_3: get 'b'
+client client-3 [2] -> kvs_cluster-hw3-lladen_node_4: get 'a'
+client client-1 [2] -> kvs_cluster-hw3-lladen_node_3: get 'b'
+client client-3 [2] -> kvs_cluster-hw3-lladen_node_4: get 'a' |> [http 404]
+client client-3 [3] -> kvs_cluster-hw3-lladen_node_4: put 'b' := '6'
+client client-3 [4] -> kvs_cluster-hw3-lladen_node_4: get 'b'
+client client-3 [4] -> kvs_cluster-hw3-lladen_node_4: get 'b' |> '6'
+client client-3 [5] -> kvs_cluster-hw3-lladen_node_4: put 'c' := '7'
+client client-3 [6] -> kvs_cluster-hw3-lladen_node_0: get 'a'
+simulating revive of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+client client-2 [2] -> kvs_cluster-hw3-lladen_node_2: get 'b' |> '3'
+client client-2 [3] -> kvs_cluster-hw3-lladen_node_2: put 'a' := '8'
+client client-2 [4] -> kvs_cluster-hw3-lladen_node_1: get 'b'
+simulating kill of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+client client-1 [2] -> kvs_cluster-hw3-lladen_node_3: get 'b' |> [http 408]
+client client-1 [3] -> kvs_cluster-hw3-lladen_node_3: put 'a' := '9'
+client client-4 [2] -> kvs_cluster-hw3-lladen_node_3: get 'c' |> [http 408]
+client client-4 [3] -> kvs_cluster-hw3-lladen_node_3: put 'b' := '10'
+client client-0 [2] -> kvs_cluster-hw3-lladen_node_3: get 'b' |> [http 408]
+client client-0 [3] -> kvs_cluster-hw3-lladen_node_3: put 'c' := '11'
+client client-1 [4] -> kvs_cluster-hw3-lladen_node_3: get 'b'
+client client-4 [4] -> kvs_cluster-hw3-lladen_node_0: get 'a'
+client client-1 [4] -> kvs_cluster-hw3-lladen_node_3: get 'b' |> '10'
+client client-0 [4] -> kvs_cluster-hw3-lladen_node_3: get 'b'
+client client-3 [6] -> kvs_cluster-hw3-lladen_node_0: get 'a' |> [http 408]
+client client-1 [5] -> kvs_cluster-hw3-lladen_node_3: put 'b' := '12'
+client client-3 [7] -> kvs_cluster-hw3-lladen_node_0: put 'c' := '13'
+client client-0 [4] -> kvs_cluster-hw3-lladen_node_3: get 'b' |> '12'
+client client-1 [6] -> kvs_cluster-hw3-lladen_node_3: get 'a'
+client client-0 [5] -> kvs_cluster-hw3-lladen_node_3: put 'b' := '14'
+client client-3 [8] -> kvs_cluster-hw3-lladen_node_4: get 'b'
+client client-1 [6] -> kvs_cluster-hw3-lladen_node_3: get 'a' |> '9'
+client client-1 [7] -> kvs_cluster-hw3-lladen_node_3: put 'a' := '15'
+client client-1 [8] -> kvs_cluster-hw3-lladen_node_3: get 'a'
+client client-0 [6] -> kvs_cluster-hw3-lladen_node_1: get 'b'
+client client-1 [8] -> kvs_cluster-hw3-lladen_node_3: get 'a' |> '15'
+client client-1 [9] -> kvs_cluster-hw3-lladen_node_3: put 'b' := '16'
+client client-1 [10] -> kvs_cluster-hw3-lladen_node_3: get 'c'
+client client-1 [10] -> kvs_cluster-hw3-lladen_node_3: get 'c' |> '11'
+client client-1 [11] -> kvs_cluster-hw3-lladen_node_3: put 'a' := '17'
+client client-1 [12] -> kvs_cluster-hw3-lladen_node_1: get 'b'
+simulating revive of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+client client-2 [4] -> kvs_cluster-hw3-lladen_node_1: get 'b' |> [http 408]
+client client-2 [5] -> kvs_cluster-hw3-lladen_node_1: put 'c' := '18'
+client client-2 [6] -> kvs_cluster-hw3-lladen_node_4: get 'c'
+simulating revive of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+client client-4 [4] -> kvs_cluster-hw3-lladen_node_0: get 'a' |> [http 408]
+client client-4 [5] -> kvs_cluster-hw3-lladen_node_0: put 'a' := '19'
+client client-4 [6] -> kvs_cluster-hw3-lladen_node_4: get 'a'
+client client-3 [8] -> kvs_cluster-hw3-lladen_node_4: get 'b' |> [http 408]
+client client-3 [9] -> kvs_cluster-hw3-lladen_node_4: put 'b' := '20'
+client client-0 [6] -> kvs_cluster-hw3-lladen_node_1: get 'b' |> [http 408]
+client client-0 [7] -> kvs_cluster-hw3-lladen_node_1: put 'c' := '21'
+client client-3 [10] -> kvs_cluster-hw3-lladen_node_3: get 'a'
+client client-0 [8] -> kvs_cluster-hw3-lladen_node_2: get 'c'
+client client-1 [12] -> kvs_cluster-hw3-lladen_node_1: get 'b' |> [http 408]
+client client-1 [13] -> kvs_cluster-hw3-lladen_node_1: put 'c' := '22'
+client client-1 [14] -> kvs_cluster-hw3-lladen_node_2: get 'c'
+simulating kill of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+client client-2 [6] -> kvs_cluster-hw3-lladen_node_4: get 'c' |> [http 408]
+client client-2 [7] -> kvs_cluster-hw3-lladen_node_4: put 'a' := '23'
+client client-2 [8] -> kvs_cluster-hw3-lladen_node_3: get 'c'
+simulating kill of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+client client-4 [6] -> kvs_cluster-hw3-lladen_node_4: get 'a' |> [http 408]
+client client-4 [7] -> kvs_cluster-hw3-lladen_node_4: put 'b' := '24'
+client client-4 [8] -> kvs_cluster-hw3-lladen_node_1: get 'b'
+client client-3 [10] -> kvs_cluster-hw3-lladen_node_3: get 'a' |> [http 408]
+client client-3 [11] -> kvs_cluster-hw3-lladen_node_3: put 'a' := '25'
+client client-0 [8] -> kvs_cluster-hw3-lladen_node_2: get 'c' |> [http 408]
+client client-0 [9] -> kvs_cluster-hw3-lladen_node_2: put 'a' := '26'
+client client-0 [10] -> kvs_cluster-hw3-lladen_node_4: get 'a'
+client client-3 [12] -> kvs_cluster-hw3-lladen_node_3: get 'c'
+client client-3 [12] -> kvs_cluster-hw3-lladen_node_3: get 'c' |> '11'
+client client-3 [13] -> kvs_cluster-hw3-lladen_node_3: put 'c' := '27'
+client client-1 [14] -> kvs_cluster-hw3-lladen_node_2: get 'c' |> [http 408]
+client client-1 [15] -> kvs_cluster-hw3-lladen_node_2: put 'a' := '28'
+client client-3 [14] -> kvs_cluster-hw3-lladen_node_1: get 'b'
+client client-1 [16] -> kvs_cluster-hw3-lladen_node_0: get 'a'
+simulating revive of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+client client-1 [16] -> kvs_cluster-hw3-lladen_node_0: get 'a' |> '28'
+client client-1 [17] -> kvs_cluster-hw3-lladen_node_0: put 'a' := '29'
+client client-1 [18] -> kvs_cluster-hw3-lladen_node_0: get 'c'
+client client-1 [18] -> kvs_cluster-hw3-lladen_node_0: get 'c' |> '22'
+client client-1 [19] -> kvs_cluster-hw3-lladen_node_0: put 'c' := '30'
+client client-1 [20] -> kvs_cluster-hw3-lladen_node_1: get 'b'
+simulating kill of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+client client-2 [8] -> kvs_cluster-hw3-lladen_node_3: get 'c' |> [http 408]
+client client-2 [9] -> kvs_cluster-hw3-lladen_node_3: put 'a' := '31'
+client client-2 [10] -> kvs_cluster-hw3-lladen_node_4: get 'c'
+simulating revive of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+client client-4 [8] -> kvs_cluster-hw3-lladen_node_1: get 'b' |> [http 408]
+client client-4 [9] -> kvs_cluster-hw3-lladen_node_1: put 'a' := '32'
+client client-4 [10] -> kvs_cluster-hw3-lladen_node_2: get 'c'
+client client-0 [10] -> kvs_cluster-hw3-lladen_node_4: get 'a' |> [http 408]
+client client-0 [11] -> kvs_cluster-hw3-lladen_node_4: put 'a' := '33'
+client client-0 [12] -> kvs_cluster-hw3-lladen_node_4: get 'b'
+client client-0 [12] -> kvs_cluster-hw3-lladen_node_4: get 'b' |> '24'
+client client-0 [13] -> kvs_cluster-hw3-lladen_node_4: put 'c' := '34'
+client client-3 [14] -> kvs_cluster-hw3-lladen_node_1: get 'b' |> [http 408]
+client client-3 [15] -> kvs_cluster-hw3-lladen_node_1: put 'c' := '35'
+client client-0 [14] -> kvs_cluster-hw3-lladen_node_0: get 'a'
+client client-3 [16] -> kvs_cluster-hw3-lladen_node_1: get 'a'
+client client-3 [16] -> kvs_cluster-hw3-lladen_node_1: get 'a' |> '32'
+client client-3 [17] -> kvs_cluster-hw3-lladen_node_1: put 'c' := '36'
+client client-3 [18] -> kvs_cluster-hw3-lladen_node_0: get 'c'
+client client-3 [18] -> kvs_cluster-hw3-lladen_node_0: get 'c' |> '36'
+client client-3 [19] -> kvs_cluster-hw3-lladen_node_0: put 'b' := '37'
+client client-3 [20] -> kvs_cluster-hw3-lladen_node_1: get 'c'
+client client-3 [20] -> kvs_cluster-hw3-lladen_node_1: get 'c' |> '36'
+client client-1 [20] -> kvs_cluster-hw3-lladen_node_1: get 'b' |> '37'
+client client-3 [21] -> kvs_cluster-hw3-lladen_node_1: put 'a' := '38'
+client client-1 [21] -> kvs_cluster-hw3-lladen_node_1: put 'c' := '39'
+client client-3 [22] -> kvs_cluster-hw3-lladen_node_2: get 'c'
+client client-1 [22] -> kvs_cluster-hw3-lladen_node_0: get 'b'
+client client-1 [22] -> kvs_cluster-hw3-lladen_node_0: get 'b' |> '37'
+client client-1 [23] -> kvs_cluster-hw3-lladen_node_0: put 'c' := '40'
+client client-1 [24] -> kvs_cluster-hw3-lladen_node_3: get 'c'
+simulating kill of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+client client-2 [10] -> kvs_cluster-hw3-lladen_node_4: get 'c' |> [http 408]
+client client-2 [11] -> kvs_cluster-hw3-lladen_node_4: put 'b' := '41'
+simulating kill of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+client client-2 [12] -> kvs_cluster-hw3-lladen_node_3: get 'b'
+simulating kill of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+client client-1 [24] -> kvs_cluster-hw3-lladen_node_3: get 'c' |> '40'
+client client-1 [25] -> kvs_cluster-hw3-lladen_node_3: put 'a' := '42'
+client client-1 [26] -> kvs_cluster-hw3-lladen_node_1: get 'b'
+simulating kill of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+client client-4 [10] -> kvs_cluster-hw3-lladen_node_2: get 'c' |> [http 408]
+client client-4 [11] -> kvs_cluster-hw3-lladen_node_2: put 'c' := '43'
+client client-4 [12] -> kvs_cluster-hw3-lladen_node_0: get 'b'
+client client-0 [14] -> kvs_cluster-hw3-lladen_node_0: get 'a' |> [http 408]
+client client-0 [15] -> kvs_cluster-hw3-lladen_node_0: put 'b' := '44'
+client client-0 [16] -> kvs_cluster-hw3-lladen_node_2: get 'c'
+client client-3 [22] -> kvs_cluster-hw3-lladen_node_2: get 'c' |> [http 408]
+client client-3 [23] -> kvs_cluster-hw3-lladen_node_2: put 'a' := '45'
+client client-3 [24] -> kvs_cluster-hw3-lladen_node_3: get 'a'
+simulating revive of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+client client-2 [12] -> kvs_cluster-hw3-lladen_node_3: get 'b' |> [http 408]
+client client-2 [13] -> kvs_cluster-hw3-lladen_node_3: put 'c' := '46'
+client client-2 [14] -> kvs_cluster-hw3-lladen_node_0: get 'c'
+simulating kill of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+client client-3 [24] -> kvs_cluster-hw3-lladen_node_3: get 'a' |> '45'
+client client-3 [25] -> kvs_cluster-hw3-lladen_node_3: put 'b' := '47'
+client client-3 [26] -> kvs_cluster-hw3-lladen_node_3: get 'c'
+client client-3 [26] -> kvs_cluster-hw3-lladen_node_3: get 'c' |> '46'
+client client-3 [27] -> kvs_cluster-hw3-lladen_node_3: put 'c' := '48'
+client client-3 [28] -> kvs_cluster-hw3-lladen_node_3: get 'c'
+client client-3 [28] -> kvs_cluster-hw3-lladen_node_3: get 'c' |> '48'
+client client-3 [29] -> kvs_cluster-hw3-lladen_node_3: put 'b' := '49'
+client client-3 [30] -> kvs_cluster-hw3-lladen_node_3: get 'c'
+client client-3 [30] -> kvs_cluster-hw3-lladen_node_3: get 'c' |> '48'
+client client-3 [31] -> kvs_cluster-hw3-lladen_node_3: put 'c' := '50'
+client client-3 [32] -> kvs_cluster-hw3-lladen_node_0: get 'a'
+simulating kill of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+client client-1 [26] -> kvs_cluster-hw3-lladen_node_1: get 'b' |> [http 408]
+client client-1 [27] -> kvs_cluster-hw3-lladen_node_1: put 'c' := '51'
+client client-1 [28] -> kvs_cluster-hw3-lladen_node_1: get 'b'
+client client-1 [28] -> kvs_cluster-hw3-lladen_node_1: get 'b' |> '37'
+client client-1 [29] -> kvs_cluster-hw3-lladen_node_1: put 'a' := '52'
+client client-1 [30] -> kvs_cluster-hw3-lladen_node_0: get 'b'
+simulating revive of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+client client-4 [12] -> kvs_cluster-hw3-lladen_node_0: get 'b' |> [http 408]
+client client-4 [13] -> kvs_cluster-hw3-lladen_node_0: put 'a' := '53'
+client client-4 [14] -> kvs_cluster-hw3-lladen_node_0: get 'b'
+client client-4 [14] -> kvs_cluster-hw3-lladen_node_0: get 'b' |> '44'
+client client-4 [15] -> kvs_cluster-hw3-lladen_node_0: put 'a' := '54'
+client client-4 [16] -> kvs_cluster-hw3-lladen_node_2: get 'c'
+client client-0 [16] -> kvs_cluster-hw3-lladen_node_2: get 'c' |> [http 408]
+client client-0 [17] -> kvs_cluster-hw3-lladen_node_2: put 'a' := '55'
+client client-0 [18] -> kvs_cluster-hw3-lladen_node_0: get 'b'
+simulating kill of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+client client-2 [14] -> kvs_cluster-hw3-lladen_node_0: get 'c' |> [http 408]
+client client-2 [15] -> kvs_cluster-hw3-lladen_node_0: put 'b' := '56'
+client client-2 [16] -> kvs_cluster-hw3-lladen_node_3: get 'a'
+simulating revive of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+client client-3 [32] -> kvs_cluster-hw3-lladen_node_0: get 'a' |> [http 408]
+client client-3 [33] -> kvs_cluster-hw3-lladen_node_0: put 'b' := '57'
+client client-3 [34] -> kvs_cluster-hw3-lladen_node_3: get 'a'
+simulating revive of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+client client-1 [30] -> kvs_cluster-hw3-lladen_node_0: get 'b' |> [http 408]
+client client-1 [31] -> kvs_cluster-hw3-lladen_node_0: put 'b' := '58'
+client client-1 [32] -> kvs_cluster-hw3-lladen_node_0: get 'b'
+client client-1 [32] -> kvs_cluster-hw3-lladen_node_0: get 'b' |> '58'
+client client-1 [33] -> kvs_cluster-hw3-lladen_node_0: put 'c' := '59'
+client client-1 [34] -> kvs_cluster-hw3-lladen_node_2: get 'a'
+simulating kill of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+client client-4 [16] -> kvs_cluster-hw3-lladen_node_2: get 'c' |> [http 408]
+client client-4 [17] -> kvs_cluster-hw3-lladen_node_2: put 'b' := '60'
+client client-4 [18] -> kvs_cluster-hw3-lladen_node_2: get 'a'
+client client-4 [18] -> kvs_cluster-hw3-lladen_node_2: get 'a' |> '55'
+client client-4 [19] -> kvs_cluster-hw3-lladen_node_2: put 'a' := '61'
+client client-4 [20] -> kvs_cluster-hw3-lladen_node_2: get 'b'
+client client-4 [20] -> kvs_cluster-hw3-lladen_node_2: get 'b' |> '60'
+client client-4 [21] -> kvs_cluster-hw3-lladen_node_2: put 'c' := '62'
+client client-4 [22] -> kvs_cluster-hw3-lladen_node_2: get 'a'
+client client-4 [22] -> kvs_cluster-hw3-lladen_node_2: get 'a' |> '61'
+client client-4 [23] -> kvs_cluster-hw3-lladen_node_2: put 'c' := '63'
+client client-4 [24] -> kvs_cluster-hw3-lladen_node_4: get 'c'
+client client-0 [18] -> kvs_cluster-hw3-lladen_node_0: get 'b' |> [http 408]
+client client-0 [19] -> kvs_cluster-hw3-lladen_node_0: put 'c' := '64'
+client client-0 [20] -> kvs_cluster-hw3-lladen_node_2: get 'b'
+simulating revive of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+client client-2 [16] -> kvs_cluster-hw3-lladen_node_3: get 'a' |> [http 408]
+client client-2 [17] -> kvs_cluster-hw3-lladen_node_3: put 'b' := '65'
+client client-2 [18] -> kvs_cluster-hw3-lladen_node_3: get 'b'
+client client-2 [18] -> kvs_cluster-hw3-lladen_node_3: get 'b' |> '65'
+client client-2 [19] -> kvs_cluster-hw3-lladen_node_3: put 'b' := '66'
+client client-2 [20] -> kvs_cluster-hw3-lladen_node_4: get 'c'
+simulating kill of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+client client-3 [34] -> kvs_cluster-hw3-lladen_node_3: get 'a' |> [http 408]
+client client-3 [35] -> kvs_cluster-hw3-lladen_node_3: put 'a' := '67'
+simulating kill of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+client client-3 [36] -> kvs_cluster-hw3-lladen_node_3: get 'a'
+client client-3 [36] -> kvs_cluster-hw3-lladen_node_3: get 'a' |> '67'
+client client-3 [37] -> kvs_cluster-hw3-lladen_node_3: put 'b' := '68'
+client client-3 [38] -> kvs_cluster-hw3-lladen_node_3: get 'c'
+client client-3 [38] -> kvs_cluster-hw3-lladen_node_3: get 'c' |> '50'
+client client-3 [39] -> kvs_cluster-hw3-lladen_node_3: put 'b' := '69'
+client client-3 [40] -> kvs_cluster-hw3-lladen_node_4: get 'c'
+client client-1 [34] -> kvs_cluster-hw3-lladen_node_2: get 'a' |> [http 408]
+client client-1 [35] -> kvs_cluster-hw3-lladen_node_2: put 'c' := '70'
+client client-1 [36] -> kvs_cluster-hw3-lladen_node_2: get 'a'
+client client-1 [36] -> kvs_cluster-hw3-lladen_node_2: get 'a' |> '61'
+client client-1 [37] -> kvs_cluster-hw3-lladen_node_2: put 'c' := '71'
+client client-1 [38] -> kvs_cluster-hw3-lladen_node_4: get 'c'
+simulating revive of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+client client-4 [24] -> kvs_cluster-hw3-lladen_node_4: get 'c' |> [http 408]
+client client-4 [25] -> kvs_cluster-hw3-lladen_node_4: put 'b' := '72'
+client client-4 [26] -> kvs_cluster-hw3-lladen_node_1: get 'a'
+client client-0 [20] -> kvs_cluster-hw3-lladen_node_2: get 'b' |> [http 408]
+client client-0 [21] -> kvs_cluster-hw3-lladen_node_2: put 'b' := '73'
+client client-0 [22] -> kvs_cluster-hw3-lladen_node_1: get 'c'
+simulating kill of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+client client-2 [20] -> kvs_cluster-hw3-lladen_node_4: get 'c' |> [http 408]
+client client-2 [21] -> kvs_cluster-hw3-lladen_node_4: put 'a' := '74'
+client client-2 [22] -> kvs_cluster-hw3-lladen_node_1: get 'a'
+simulating revive of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+client client-3 [40] -> kvs_cluster-hw3-lladen_node_4: get 'c' |> [http 408]
+client client-3 [41] -> kvs_cluster-hw3-lladen_node_4: put 'b' := '75'
+client client-3 [42] -> kvs_cluster-hw3-lladen_node_4: get 'b'
+client client-3 [42] -> kvs_cluster-hw3-lladen_node_4: get 'b' |> '75'
+client client-3 [43] -> kvs_cluster-hw3-lladen_node_4: put 'c' := '76'
+client client-3 [44] -> kvs_cluster-hw3-lladen_node_1: get 'b'
+simulating revive of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+client client-1 [38] -> kvs_cluster-hw3-lladen_node_4: get 'c' |> [http 408]
+client client-1 [39] -> kvs_cluster-hw3-lladen_node_4: put 'c' := '77'
+client client-1 [40] -> kvs_cluster-hw3-lladen_node_1: get 'b'
+client client-4 [26] -> kvs_cluster-hw3-lladen_node_1: get 'a' |> [http 408]
+client client-4 [27] -> kvs_cluster-hw3-lladen_node_1: put 'a' := '78'
+client client-4 [28] -> kvs_cluster-hw3-lladen_node_0: get 'b'
+client client-0 [22] -> kvs_cluster-hw3-lladen_node_1: get 'c' |> [http 408]
+client client-0 [23] -> kvs_cluster-hw3-lladen_node_1: put 'c' := '79'
+client client-0 [24] -> kvs_cluster-hw3-lladen_node_3: get 'c'
+simulating revive of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+client client-2 [22] -> kvs_cluster-hw3-lladen_node_1: get 'a' |> [http 408]
+client client-2 [23] -> kvs_cluster-hw3-lladen_node_1: put 'a' := '80'
+client client-2 [24] -> kvs_cluster-hw3-lladen_node_2: get 'a'
+simulating kill of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+client client-3 [44] -> kvs_cluster-hw3-lladen_node_1: get 'b' |> [http 408]
+client client-3 [45] -> kvs_cluster-hw3-lladen_node_1: put 'c' := '81'
+client client-3 [46] -> kvs_cluster-hw3-lladen_node_0: get 'b'
+simulating kill of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+client client-1 [40] -> kvs_cluster-hw3-lladen_node_1: get 'b' |> [http 408]
+client client-1 [41] -> kvs_cluster-hw3-lladen_node_1: put 'c' := '82'
+client client-1 [42] -> kvs_cluster-hw3-lladen_node_4: get 'b'
+simulating revive of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+client client-4 [28] -> kvs_cluster-hw3-lladen_node_0: get 'b' |> [http 408]
+client client-4 [29] -> kvs_cluster-hw3-lladen_node_0: put 'b' := '83'
+client client-4 [30] -> kvs_cluster-hw3-lladen_node_0: get 'c'
+client client-4 [30] -> kvs_cluster-hw3-lladen_node_0: get 'c' |> '77'
+client client-4 [31] -> kvs_cluster-hw3-lladen_node_0: put 'b' := '84'
+client client-4 [32] -> kvs_cluster-hw3-lladen_node_2: get 'b'
+client client-0 [24] -> kvs_cluster-hw3-lladen_node_3: get 'c' |> [http 408]
+client client-0 [25] -> kvs_cluster-hw3-lladen_node_3: put 'b' := '85'
+client client-0 [26] -> kvs_cluster-hw3-lladen_node_0: get 'c'
+simulating kill of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+client client-2 [24] -> kvs_cluster-hw3-lladen_node_2: get 'a' |> [http 408]
+client client-2 [25] -> kvs_cluster-hw3-lladen_node_2: put 'a' := '86'
+client client-2 [26] -> kvs_cluster-hw3-lladen_node_4: get 'a'
+simulating revive of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+client client-2 [26] -> kvs_cluster-hw3-lladen_node_4: get 'a' |> '86'
+client client-2 [27] -> kvs_cluster-hw3-lladen_node_4: put 'a' := '87'
+client client-2 [28] -> kvs_cluster-hw3-lladen_node_4: get 'c'
+client client-2 [28] -> kvs_cluster-hw3-lladen_node_4: get 'c' |> '77'
+client client-2 [29] -> kvs_cluster-hw3-lladen_node_4: put 'b' := '88'
+client client-2 [30] -> kvs_cluster-hw3-lladen_node_1: get 'c'
+simulating kill of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+client client-3 [46] -> kvs_cluster-hw3-lladen_node_0: get 'b' |> [http 408]
+client client-3 [47] -> kvs_cluster-hw3-lladen_node_0: put 'c' := '89'
+client client-3 [48] -> kvs_cluster-hw3-lladen_node_1: get 'b'
+client client-1 [42] -> kvs_cluster-hw3-lladen_node_4: get 'b' |> [http 408]
+client client-1 [43] -> kvs_cluster-hw3-lladen_node_4: put 'b' := '90'
+client client-1 [44] -> kvs_cluster-hw3-lladen_node_3: get 'b'
+simulating kill of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+client client-4 [32] -> kvs_cluster-hw3-lladen_node_2: get 'b' |> [http 408]
+client client-4 [33] -> kvs_cluster-hw3-lladen_node_2: put 'c' := '91'
+client client-4 [34] -> kvs_cluster-hw3-lladen_node_3: get 'c'
+client client-0 [26] -> kvs_cluster-hw3-lladen_node_0: get 'c' |> [http 408]
+client client-0 [27] -> kvs_cluster-hw3-lladen_node_0: put 'b' := '92'
+client client-0 [28] -> kvs_cluster-hw3-lladen_node_0: get 'c'
+client client-0 [28] -> kvs_cluster-hw3-lladen_node_0: get 'c' |> '89'
+client client-0 [29] -> kvs_cluster-hw3-lladen_node_0: put 'a' := '93'
+client client-0 [30] -> kvs_cluster-hw3-lladen_node_0: get 'c'
+client client-0 [30] -> kvs_cluster-hw3-lladen_node_0: get 'c' |> '89'
+client client-0 [31] -> kvs_cluster-hw3-lladen_node_0: put 'b' := '94'
+client client-0 [32] -> kvs_cluster-hw3-lladen_node_2: get 'c'
+simulating revive of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_2 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+client client-2 [30] -> kvs_cluster-hw3-lladen_node_1: get 'c' |> [http 408]
+client client-2 [31] -> kvs_cluster-hw3-lladen_node_1: put 'c' := '95'
+client client-2 [32] -> kvs_cluster-hw3-lladen_node_4: get 'b'
+simulating revive of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+client client-3 [48] -> kvs_cluster-hw3-lladen_node_1: get 'b' |> [http 408]
+client client-3 [49] -> kvs_cluster-hw3-lladen_node_1: put 'c' := '96'
+client client-3 [50] -> kvs_cluster-hw3-lladen_node_4: get 'c'
+simulating kill of node kvs_cluster-hw3-lladen_node_1 on network kvs_cluster-hw3-lladen_net_base
+simulating kill of node kvs_cluster-hw3-lladen_node_3 on network kvs_cluster-hw3-lladen_net_base
+client client-1 [44] -> kvs_cluster-hw3-lladen_node_3: get 'b' |> [http 408]
+client client-1 [45] -> kvs_cluster-hw3-lladen_node_3: put 'c' := '97'
+client client-1 [46] -> kvs_cluster-hw3-lladen_node_3: get 'c'
+client client-1 [46] -> kvs_cluster-hw3-lladen_node_3: get 'c' |> '97'
+client client-1 [47] -> kvs_cluster-hw3-lladen_node_3: put 'a' := '98'
+client client-1 [48] -> kvs_cluster-hw3-lladen_node_3: get 'a'
+client client-1 [48] -> kvs_cluster-hw3-lladen_node_3: get 'a' |> '98'
+client client-1 [49] -> kvs_cluster-hw3-lladen_node_3: put 'c' := '99'
+client client-1 [50] -> kvs_cluster-hw3-lladen_node_1: get 'b'
+5 threads did not complete
+simulating revive of node kvs_cluster-hw3-lladen_node_0 on network kvs_cluster-hw3-lladen_net_base
+simulating revive of node kvs_cluster-hw3-lladen_node_4 on network kvs_cluster-hw3-lladen_net_base
+client client-4 [34] -> kvs_cluster-hw3-lladen_node_3: get 'c' |> [http 408]
+client client-4 [35] -> kvs_cluster-hw3-lladen_node_3: put 'a' := '100'
+client client-4 [36] -> kvs_cluster-hw3-lladen_node_2: get 'b'
+client client-0 [32] -> kvs_cluster-hw3-lladen_node_2: get 'c' |> [http 408]
+client client-0 [33] -> kvs_cluster-hw3-lladen_node_2: put 'b' := '101'
+client client-0 [34] -> kvs_cluster-hw3-lladen_node_2: get 'a'
+client client-0 [34] -> kvs_cluster-hw3-lladen_node_2: get 'a' |> '86'
+client client-0 [35] -> kvs_cluster-hw3-lladen_node_2: put 'c' := '102'
+client client-0 [36] -> kvs_cluster-hw3-lladen_node_1: get 'c'
+client client-2 [32] -> kvs_cluster-hw3-lladen_node_4: get 'b' |> [http 408]
+client client-2 [33] -> kvs_cluster-hw3-lladen_node_4: put 'b' := '103'
+client client-2 [34] -> kvs_cluster-hw3-lladen_node_2: get 'b'
+client client-3 [50] -> kvs_cluster-hw3-lladen_node_4: get 'c' |> [http 408]
+client client-3 [51] -> kvs_cluster-hw3-lladen_node_4: put 'b' := '104'
+client client-3 [52] -> kvs_cluster-hw3-lladen_node_0: get 'c'
+client client-3 [52] -> kvs_cluster-hw3-lladen_node_0: get 'c' |> '89'
+client client-1 [50] -> kvs_cluster-hw3-lladen_node_1: get 'b' |> [http 408]
+client client-1 [51] -> kvs_cluster-hw3-lladen_node_1: put 'c' := '105'
+client client-1 [52] -> kvs_cluster-hw3-lladen_node_2: get 'b'
+client client-4 [36] -> kvs_cluster-hw3-lladen_node_2: get 'b' |> [http 408]
+client client-4 [37] -> kvs_cluster-hw3-lladen_node_2: put 'c' := '106'
+client client-4 [38] -> kvs_cluster-hw3-lladen_node_1: get 'b'
+client client-0 [36] -> kvs_cluster-hw3-lladen_node_1: get 'c' |> [http 408]
+client client-0 [37] -> kvs_cluster-hw3-lladen_node_1: put 'a' := '107'
+client client-0 [38] -> kvs_cluster-hw3-lladen_node_1: get 'c'
+client client-0 [38] -> kvs_cluster-hw3-lladen_node_1: get 'c' |> '105'
+client client-0 [39] -> kvs_cluster-hw3-lladen_node_1: put 'a' := '108'
+client client-0 [40] -> kvs_cluster-hw3-lladen_node_3: get 'a'
+client client-2 [34] -> kvs_cluster-hw3-lladen_node_2: get 'b' |> [http 408]
+client client-2 [35] -> kvs_cluster-hw3-lladen_node_2: put 'c' := '109'
+client client-2 [36] -> kvs_cluster-hw3-lladen_node_1: get 'b'
+client client-1 [52] -> kvs_cluster-hw3-lladen_node_2: get 'b' |> [http 408]
+client client-1 [53] -> kvs_cluster-hw3-lladen_node_2: put 'c' := '110'
+client client-1 [54] -> kvs_cluster-hw3-lladen_node_4: get 'a'
+client client-4 [38] -> kvs_cluster-hw3-lladen_node_1: get 'b' |> [http 408]
+client client-4 [39] -> kvs_cluster-hw3-lladen_node_1: put 'b' := '111'
+client client-4 [40] -> kvs_cluster-hw3-lladen_node_2: get 'a'
+client client-0 [40] -> kvs_cluster-hw3-lladen_node_3: get 'a' |> [http 408]
+client client-0 [41] -> kvs_cluster-hw3-lladen_node_3: put 'c' := '112'
+client client-0 [42] -> kvs_cluster-hw3-lladen_node_2: get 'a'
+client client-2 [36] -> kvs_cluster-hw3-lladen_node_1: get 'b' |> [http 408]
+client client-2 [37] -> kvs_cluster-hw3-lladen_node_1: put 'b' := '113'
+client client-2 [38] -> kvs_cluster-hw3-lladen_node_3: get 'b'
+client client-1 [54] -> kvs_cluster-hw3-lladen_node_4: get 'a' |> [http 408]
+client client-1 [55] -> kvs_cluster-hw3-lladen_node_4: put 'b' := '114'
+client client-1 [56] -> kvs_cluster-hw3-lladen_node_4: get 'a'
+client client-1 [56] -> kvs_cluster-hw3-lladen_node_4: get 'a' |> '93'
+client client-1 [57] -> kvs_cluster-hw3-lladen_node_4: put 'a' := '115'
+client client-1 [58] -> kvs_cluster-hw3-lladen_node_3: get 'b'
+client client-4 [40] -> kvs_cluster-hw3-lladen_node_2: get 'a' |> [http 408]
+client client-4 [41] -> kvs_cluster-hw3-lladen_node_2: put 'b' := '116'
+client client-4 [42] -> kvs_cluster-hw3-lladen_node_0: get 'a'
+client client-0 [42] -> kvs_cluster-hw3-lladen_node_2: get 'a' |> [http 408]
+client client-0 [43] -> kvs_cluster-hw3-lladen_node_2: put 'a' := '117'
+client client-0 [44] -> kvs_cluster-hw3-lladen_node_0: get 'c'
+client client-2 [38] -> kvs_cluster-hw3-lladen_node_3: get 'b' |> [http 408]
+client client-2 [39] -> kvs_cluster-hw3-lladen_node_3: put 'c' := '118'
+client client-2 [40] -> kvs_cluster-hw3-lladen_node_1: get 'c'
+client client-1 [58] -> kvs_cluster-hw3-lladen_node_3: get 'b' |> [http 408]
+client client-1 [59] -> kvs_cluster-hw3-lladen_node_3: put 'b' := '119'
+client client-4 [42] -> kvs_cluster-hw3-lladen_node_0: get 'a' |> [http 408]
+client client-4 [43] -> kvs_cluster-hw3-lladen_node_0: put 'a' := '120'
+client client-4 [44] -> kvs_cluster-hw3-lladen_node_2: get 'b'
+client client-0 [44] -> kvs_cluster-hw3-lladen_node_0: get 'c' |> [http 408]
+client client-0 [45] -> kvs_cluster-hw3-lladen_node_0: put 'b' := '121'
+client client-0 [46] -> kvs_cluster-hw3-lladen_node_2: get 'b'
+client client-2 [40] -> kvs_cluster-hw3-lladen_node_1: get 'c' |> [http 408]
+client client-2 [41] -> kvs_cluster-hw3-lladen_node_1: put 'c' := '122'
+client client-2 [42] -> kvs_cluster-hw3-lladen_node_3: get 'b'
+client client-4 [44] -> kvs_cluster-hw3-lladen_node_2: get 'b' |> [http 408]
+client client-4 [45] -> kvs_cluster-hw3-lladen_node_2: put 'c' := '123'
+client client-4 [46] -> kvs_cluster-hw3-lladen_node_3: get 'c'
+client client-0 [46] -> kvs_cluster-hw3-lladen_node_2: get 'b' |> [http 408]
+client client-0 [47] -> kvs_cluster-hw3-lladen_node_2: put 'c' := '124'
+client client-0 [48] -> kvs_cluster-hw3-lladen_node_4: get 'c'
+client client-2 [42] -> kvs_cluster-hw3-lladen_node_3: get 'b' |> [http 408]
+client client-2 [43] -> kvs_cluster-hw3-lladen_node_3: put 'b' := '125'
+client client-2 [44] -> kvs_cluster-hw3-lladen_node_2: get 'c'
+client client-4 [46] -> kvs_cluster-hw3-lladen_node_3: get 'c' |> [http 408]
+client client-4 [47] -> kvs_cluster-hw3-lladen_node_3: put 'c' := '126'
+client client-4 [48] -> kvs_cluster-hw3-lladen_node_1: get 'c'
+client client-0 [48] -> kvs_cluster-hw3-lladen_node_4: get 'c' |> [http 408]
+client client-0 [49] -> kvs_cluster-hw3-lladen_node_4: put 'a' := '127'
+client client-0 [50] -> kvs_cluster-hw3-lladen_node_1: get 'b'
+client client-2 [44] -> kvs_cluster-hw3-lladen_node_2: get 'c' |> [http 408]
+client client-2 [45] -> kvs_cluster-hw3-lladen_node_2: put 'c' := '128'
+client client-2 [46] -> kvs_cluster-hw3-lladen_node_3: get 'c'
+client client-4 [48] -> kvs_cluster-hw3-lladen_node_1: get 'c' |> [http 408]
+client client-4 [49] -> kvs_cluster-hw3-lladen_node_1: put 'b' := '129'
+client client-4 [50] -> kvs_cluster-hw3-lladen_node_0: get 'c'
+client client-0 [50] -> kvs_cluster-hw3-lladen_node_1: get 'b' |> [http 408]
+client client-0 [51] -> kvs_cluster-hw3-lladen_node_1: put 'c' := '130'
+client client-0 [52] -> kvs_cluster-hw3-lladen_node_4: get 'c'
+client client-2 [46] -> kvs_cluster-hw3-lladen_node_3: get 'c' |> [http 408]
+client client-2 [47] -> kvs_cluster-hw3-lladen_node_3: put 'b' := '131'
+client client-2 [48] -> kvs_cluster-hw3-lladen_node_4: get 'b'
+client client-4 [50] -> kvs_cluster-hw3-lladen_node_0: get 'c' |> [http 408]
+client client-4 [51] -> kvs_cluster-hw3-lladen_node_0: put 'a' := '132'
+client client-4 [52] -> kvs_cluster-hw3-lladen_node_3: get 'b'
+client client-0 [52] -> kvs_cluster-hw3-lladen_node_4: get 'c' |> [http 408]
+client client-0 [53] -> kvs_cluster-hw3-lladen_node_4: put 'c' := '133'
+client client-0 [54] -> kvs_cluster-hw3-lladen_node_0: get 'b'
+client client-0 [54] -> kvs_cluster-hw3-lladen_node_0: get 'b' |> '121'
+client client-0 [55] -> kvs_cluster-hw3-lladen_node_0: put 'b' := '134'
+client client-0 [56] -> kvs_cluster-hw3-lladen_node_2: get 'c'
+client client-2 [48] -> kvs_cluster-hw3-lladen_node_4: get 'b' |> [http 408]
+client client-2 [49] -> kvs_cluster-hw3-lladen_node_4: put 'c' := '135'
+client client-2 [50] -> kvs_cluster-hw3-lladen_node_3: get 'c'
+client client-4 [52] -> kvs_cluster-hw3-lladen_node_3: get 'b' |> [http 408]
+client client-4 [53] -> kvs_cluster-hw3-lladen_node_3: put 'a' := '136'
+client client-4 [54] -> kvs_cluster-hw3-lladen_node_2: get 'b'
+client client-0 [56] -> kvs_cluster-hw3-lladen_node_2: get 'c' |> [http 408]
+client client-0 [57] -> kvs_cluster-hw3-lladen_node_2: put 'b' := '137'
+client client-0 [58] -> kvs_cluster-hw3-lladen_node_2: get 'c'
+client client-0 [58] -> kvs_cluster-hw3-lladen_node_2: get 'c' |> '128'
+client client-0 [59] -> kvs_cluster-hw3-lladen_node_2: put 'a' := '138'
+client client-2 [50] -> kvs_cluster-hw3-lladen_node_3: get 'c' |> [http 408]
+client client-2 [51] -> kvs_cluster-hw3-lladen_node_3: put 'b' := '139'
+client client-2 [52] -> kvs_cluster-hw3-lladen_node_2: get 'c'
+client client-4 [54] -> kvs_cluster-hw3-lladen_node_2: get 'b' |> [http 408]
+client client-4 [55] -> kvs_cluster-hw3-lladen_node_2: put 'a' := '140'
+client client-4 [56] -> kvs_cluster-hw3-lladen_node_4: get 'b'
+client client-2 [52] -> kvs_cluster-hw3-lladen_node_2: get 'c' |> [http 408]
+client client-2 [53] -> kvs_cluster-hw3-lladen_node_2: put 'a' := '141'
+client client-2 [54] -> kvs_cluster-hw3-lladen_node_4: get 'c'
+client client-4 [56] -> kvs_cluster-hw3-lladen_node_4: get 'b' |> [http 408]
+client client-4 [57] -> kvs_cluster-hw3-lladen_node_4: put 'c' := '142'
+client client-4 [58] -> kvs_cluster-hw3-lladen_node_4: get 'b'
+client client-4 [58] -> kvs_cluster-hw3-lladen_node_4: get 'b' |> '134'
+client client-4 [59] -> kvs_cluster-hw3-lladen_node_4: put 'c' := '143'
+client client-2 [54] -> kvs_cluster-hw3-lladen_node_4: get 'c' |> [http 408]
+client client-2 [55] -> kvs_cluster-hw3-lladen_node_4: put 'a' := '144'
+client client-2 [56] -> kvs_cluster-hw3-lladen_node_2: get 'b'
+client client-2 [56] -> kvs_cluster-hw3-lladen_node_2: get 'b' |> [http 408]
+client client-2 [57] -> kvs_cluster-hw3-lladen_node_2: put 'b' := '145'
+client client-2 [58] -> kvs_cluster-hw3-lladen_node_4: get 'b'
+client client-2 [58] -> kvs_cluster-hw3-lladen_node_4: get 'b' |> [http 408]
+client client-2 [59] -> kvs_cluster-hw3-lladen_node_4: put 'c' := '146'
+causal violations:  [{'key': 'c', 'event_response': 89, 'happened_after': 96, 'happened after history': {1, 3, 4, 5, 6, 7, 8, 10, 11, 13, 18, 19, 20, 23, 24, 25, 27, 31, 32, 35, 36, 37, 38, 41, 45, 46, 47, 48, 49, 50, 57, 67, 68, 69, 75, 76, 81, 89, 96}, 'client_causal': {1, 3, 4, 5, 6, 7, 8, 10, 11, 13, 18, 19, 20, 23, 24, 25, 27, 31, 32, 35, 36, 37, 38, 41, 45, 46, 47, 48, 49, 50, 57, 67, 68, 69, 75, 76, 81, 89, 96, 104}, 'response': {'causal-metadata': {'a': {'timestamp': 1748240046.6013503, 'vc': {'0': 5, '1': 1, '2': 1, '3': 11, '4': 5}}, 'b': {'timestamp': 1748240099.7797587, 'vc': {'0': 15, '1': 8, '2': 10, '3': 22, '4': 12}}, 'c': {'timestamp': 1748240119.8268688, 'vc': {'0': 21, '1': 14, '2': 13, '3': 22, '4': 14}}}, 'value': '89'}}]

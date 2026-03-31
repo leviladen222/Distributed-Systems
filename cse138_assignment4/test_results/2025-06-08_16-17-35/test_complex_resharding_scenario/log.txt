@@ -1,0 +1,247 @@
+== TEST: [test_complex_resharding_scenario] ==
+
+creating network kvs_hw4_net_base
+created network kvs_hw4_net_base with subnet 172.16.71.0/24
+spawning cluster of 8 nodes
+  starting container kvs_hw4_node_0 (ext_port=9000)
+    attaching container kvs_hw4_node_0 to base network
+    inspecting container kvs_hw4_node_0
+    container kvs_hw4_node_0 spawned, base_net_ip=172.16.71.2
+  starting container kvs_hw4_node_1 (ext_port=9001)
+    attaching container kvs_hw4_node_1 to base network
+    inspecting container kvs_hw4_node_1
+    container kvs_hw4_node_1 spawned, base_net_ip=172.16.71.3
+  starting container kvs_hw4_node_2 (ext_port=9002)
+    attaching container kvs_hw4_node_2 to base network
+    inspecting container kvs_hw4_node_2
+    container kvs_hw4_node_2 spawned, base_net_ip=172.16.71.4
+  starting container kvs_hw4_node_3 (ext_port=9003)
+    attaching container kvs_hw4_node_3 to base network
+    inspecting container kvs_hw4_node_3
+    container kvs_hw4_node_3 spawned, base_net_ip=172.16.71.5
+  starting container kvs_hw4_node_4 (ext_port=9004)
+    attaching container kvs_hw4_node_4 to base network
+    inspecting container kvs_hw4_node_4
+    container kvs_hw4_node_4 spawned, base_net_ip=172.16.71.6
+  starting container kvs_hw4_node_5 (ext_port=9005)
+    attaching container kvs_hw4_node_5 to base network
+    inspecting container kvs_hw4_node_5
+    container kvs_hw4_node_5 spawned, base_net_ip=172.16.71.7
+  starting container kvs_hw4_node_6 (ext_port=9006)
+    attaching container kvs_hw4_node_6 to base network
+    inspecting container kvs_hw4_node_6
+    container kvs_hw4_node_6 spawned, base_net_ip=172.16.71.8
+  starting container kvs_hw4_node_7 (ext_port=9007)
+    attaching container kvs_hw4_node_7 to base network
+    inspecting container kvs_hw4_node_7
+    container kvs_hw4_node_7 spawned, base_net_ip=172.16.71.9
+waiting for nodes to come online...
+  node kvs_hw4_node_0 online
+  node kvs_hw4_node_1 online
+  node kvs_hw4_node_2 online
+  node kvs_hw4_node_3 online
+  node kvs_hw4_node_4 online
+  node kvs_hw4_node_5 online
+  node kvs_hw4_node_6 online
+node kvs_hw4_node_7 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+node kvs_hw4_node_7 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  node kvs_hw4_node_7 online
+all nodes online
+
+> TEST: Complex Resharding Scenario
+client client1: broadcast view
+client client1 [0] -> kvs_hw4_node_0: view {'Shard1': [{'address': '172.16.71.2:8081', 'id': 0}, {'address': '172.16.71.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.71.4:8081', 'id': 2}, {'address': '172.16.71.5:8081', 'id': 3}]}
+client client1 [1] -> kvs_hw4_node_1: view {'Shard1': [{'address': '172.16.71.2:8081', 'id': 0}, {'address': '172.16.71.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.71.4:8081', 'id': 2}, {'address': '172.16.71.5:8081', 'id': 3}]}
+client client1 [2] -> kvs_hw4_node_2: view {'Shard1': [{'address': '172.16.71.2:8081', 'id': 0}, {'address': '172.16.71.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.71.4:8081', 'id': 2}, {'address': '172.16.71.5:8081', 'id': 3}]}
+client client1 [3] -> kvs_hw4_node_3: view {'Shard1': [{'address': '172.16.71.2:8081', 'id': 0}, {'address': '172.16.71.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.71.4:8081', 'id': 2}, {'address': '172.16.71.5:8081', 'id': 3}]}
+client client1 [4] -> kvs_hw4_node_0: put 'data_000' := 'value_data_000'
+client client1 [5] -> kvs_hw4_node_0: put 'data_001' := 'value_data_001'
+client client1 [6] -> kvs_hw4_node_0: put 'data_002' := 'value_data_002'
+client client1 [7] -> kvs_hw4_node_0: put 'data_003' := 'value_data_003'
+client client1 [8] -> kvs_hw4_node_0: put 'data_004' := 'value_data_004'
+client client1 [9] -> kvs_hw4_node_0: put 'data_005' := 'value_data_005'
+client client1 [10] -> kvs_hw4_node_0: put 'data_006' := 'value_data_006'
+client client1 [11] -> kvs_hw4_node_0: put 'data_007' := 'value_data_007'
+client client1 [12] -> kvs_hw4_node_0: put 'data_008' := 'value_data_008'
+client client1 [13] -> kvs_hw4_node_0: put 'data_009' := 'value_data_009'
+client client1 [14] -> kvs_hw4_node_0: put 'data_010' := 'value_data_010'
+client client1 [15] -> kvs_hw4_node_0: put 'data_011' := 'value_data_011'
+client client1 [16] -> kvs_hw4_node_0: put 'data_012' := 'value_data_012'
+client client1 [17] -> kvs_hw4_node_0: put 'data_013' := 'value_data_013'
+client client1 [18] -> kvs_hw4_node_0: put 'data_014' := 'value_data_014'
+client client1 [19] -> kvs_hw4_node_0: put 'data_015' := 'value_data_015'
+client client1 [20] -> kvs_hw4_node_0: put 'data_016' := 'value_data_016'
+client client1 [21] -> kvs_hw4_node_0: put 'data_017' := 'value_data_017'
+client client1 [22] -> kvs_hw4_node_0: put 'data_018' := 'value_data_018'
+client client1 [23] -> kvs_hw4_node_0: put 'data_019' := 'value_data_019'
+client client1 [24] -> kvs_hw4_node_0: put 'data_020' := 'value_data_020'
+client client1 [25] -> kvs_hw4_node_0: put 'data_021' := 'value_data_021'
+client client1 [26] -> kvs_hw4_node_0: put 'data_022' := 'value_data_022'
+client client1 [27] -> kvs_hw4_node_0: put 'data_023' := 'value_data_023'
+client client1 [28] -> kvs_hw4_node_0: put 'data_024' := 'value_data_024'
+client client1 [29] -> kvs_hw4_node_0: put 'data_025' := 'value_data_025'
+client client1 [30] -> kvs_hw4_node_0: put 'data_026' := 'value_data_026'
+client client1 [31] -> kvs_hw4_node_0: put 'data_027' := 'value_data_027'
+client client1 [32] -> kvs_hw4_node_0: put 'data_028' := 'value_data_028'
+client client1 [33] -> kvs_hw4_node_0: put 'data_029' := 'value_data_029'
+Expanding to 4 shards…
+client client1: broadcast view
+client client1 [34] -> kvs_hw4_node_0: view {'Shard1': [{'address': '172.16.71.2:8081', 'id': 0}, {'address': '172.16.71.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.71.4:8081', 'id': 2}, {'address': '172.16.71.5:8081', 'id': 3}], 'Shard3': [{'address': '172.16.71.6:8081', 'id': 4}, {'address': '172.16.71.7:8081', 'id': 5}], 'Shard4': [{'address': '172.16.71.8:8081', 'id': 6}, {'address': '172.16.71.9:8081', 'id': 7}]}
+client client1 [35] -> kvs_hw4_node_1: view {'Shard1': [{'address': '172.16.71.2:8081', 'id': 0}, {'address': '172.16.71.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.71.4:8081', 'id': 2}, {'address': '172.16.71.5:8081', 'id': 3}], 'Shard3': [{'address': '172.16.71.6:8081', 'id': 4}, {'address': '172.16.71.7:8081', 'id': 5}], 'Shard4': [{'address': '172.16.71.8:8081', 'id': 6}, {'address': '172.16.71.9:8081', 'id': 7}]}
+client client1 [36] -> kvs_hw4_node_2: view {'Shard1': [{'address': '172.16.71.2:8081', 'id': 0}, {'address': '172.16.71.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.71.4:8081', 'id': 2}, {'address': '172.16.71.5:8081', 'id': 3}], 'Shard3': [{'address': '172.16.71.6:8081', 'id': 4}, {'address': '172.16.71.7:8081', 'id': 5}], 'Shard4': [{'address': '172.16.71.8:8081', 'id': 6}, {'address': '172.16.71.9:8081', 'id': 7}]}
+client client1 [37] -> kvs_hw4_node_3: view {'Shard1': [{'address': '172.16.71.2:8081', 'id': 0}, {'address': '172.16.71.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.71.4:8081', 'id': 2}, {'address': '172.16.71.5:8081', 'id': 3}], 'Shard3': [{'address': '172.16.71.6:8081', 'id': 4}, {'address': '172.16.71.7:8081', 'id': 5}], 'Shard4': [{'address': '172.16.71.8:8081', 'id': 6}, {'address': '172.16.71.9:8081', 'id': 7}]}
+client client1 [38] -> kvs_hw4_node_4: view {'Shard1': [{'address': '172.16.71.2:8081', 'id': 0}, {'address': '172.16.71.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.71.4:8081', 'id': 2}, {'address': '172.16.71.5:8081', 'id': 3}], 'Shard3': [{'address': '172.16.71.6:8081', 'id': 4}, {'address': '172.16.71.7:8081', 'id': 5}], 'Shard4': [{'address': '172.16.71.8:8081', 'id': 6}, {'address': '172.16.71.9:8081', 'id': 7}]}
+client client1 [39] -> kvs_hw4_node_5: view {'Shard1': [{'address': '172.16.71.2:8081', 'id': 0}, {'address': '172.16.71.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.71.4:8081', 'id': 2}, {'address': '172.16.71.5:8081', 'id': 3}], 'Shard3': [{'address': '172.16.71.6:8081', 'id': 4}, {'address': '172.16.71.7:8081', 'id': 5}], 'Shard4': [{'address': '172.16.71.8:8081', 'id': 6}, {'address': '172.16.71.9:8081', 'id': 7}]}
+client client1 [40] -> kvs_hw4_node_6: view {'Shard1': [{'address': '172.16.71.2:8081', 'id': 0}, {'address': '172.16.71.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.71.4:8081', 'id': 2}, {'address': '172.16.71.5:8081', 'id': 3}], 'Shard3': [{'address': '172.16.71.6:8081', 'id': 4}, {'address': '172.16.71.7:8081', 'id': 5}], 'Shard4': [{'address': '172.16.71.8:8081', 'id': 6}, {'address': '172.16.71.9:8081', 'id': 7}]}
+client client1 [41] -> kvs_hw4_node_7: view {'Shard1': [{'address': '172.16.71.2:8081', 'id': 0}, {'address': '172.16.71.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.71.4:8081', 'id': 2}, {'address': '172.16.71.5:8081', 'id': 3}], 'Shard3': [{'address': '172.16.71.6:8081', 'id': 4}, {'address': '172.16.71.7:8081', 'id': 5}], 'Shard4': [{'address': '172.16.71.8:8081', 'id': 6}, {'address': '172.16.71.9:8081', 'id': 7}]}
+client client1 [42] -> kvs_hw4_node_0: get 'data_000'
+client client1 [42] -> kvs_hw4_node_0: get 'data_000' |> 'value_data_000'
+client client1 [43] -> kvs_hw4_node_0: get 'data_001'
+client client1 [43] -> kvs_hw4_node_0: get 'data_001' |> 'value_data_001'
+client client1 [44] -> kvs_hw4_node_0: get 'data_002'
+client client1 [44] -> kvs_hw4_node_0: get 'data_002' |> 'value_data_002'
+client client1 [45] -> kvs_hw4_node_0: get 'data_003'
+client client1 [45] -> kvs_hw4_node_0: get 'data_003' |> 'value_data_003'
+client client1 [46] -> kvs_hw4_node_0: get 'data_004'
+client client1 [46] -> kvs_hw4_node_0: get 'data_004' |> 'value_data_004'
+client client1 [47] -> kvs_hw4_node_0: get 'data_005'
+client client1 [47] -> kvs_hw4_node_0: get 'data_005' |> 'value_data_005'
+client client1 [48] -> kvs_hw4_node_0: get 'data_006'
+client client1 [48] -> kvs_hw4_node_0: get 'data_006' |> 'value_data_006'
+client client1 [49] -> kvs_hw4_node_0: get 'data_007'
+client client1 [49] -> kvs_hw4_node_0: get 'data_007' |> 'value_data_007'
+client client1 [50] -> kvs_hw4_node_0: get 'data_008'
+client client1 [50] -> kvs_hw4_node_0: get 'data_008' |> 'value_data_008'
+client client1 [51] -> kvs_hw4_node_0: get 'data_009'
+client client1 [51] -> kvs_hw4_node_0: get 'data_009' |> 'value_data_009'
+client client1 [52] -> kvs_hw4_node_0: get 'data_010'
+client client1 [52] -> kvs_hw4_node_0: get 'data_010' |> 'value_data_010'
+client client1 [53] -> kvs_hw4_node_0: get 'data_011'
+client client1 [53] -> kvs_hw4_node_0: get 'data_011' |> 'value_data_011'
+client client1 [54] -> kvs_hw4_node_0: get 'data_012'
+client client1 [54] -> kvs_hw4_node_0: get 'data_012' |> 'value_data_012'
+client client1 [55] -> kvs_hw4_node_0: get 'data_013'
+client client1 [55] -> kvs_hw4_node_0: get 'data_013' |> 'value_data_013'
+client client1 [56] -> kvs_hw4_node_0: get 'data_014'
+client client1 [56] -> kvs_hw4_node_0: get 'data_014' |> 'value_data_014'
+client client1 [57] -> kvs_hw4_node_0: get 'data_015'
+client client1 [57] -> kvs_hw4_node_0: get 'data_015' |> 'value_data_015'
+client client1 [58] -> kvs_hw4_node_0: get 'data_016'
+client client1 [58] -> kvs_hw4_node_0: get 'data_016' |> 'value_data_016'
+client client1 [59] -> kvs_hw4_node_0: get 'data_017'
+client client1 [59] -> kvs_hw4_node_0: get 'data_017' |> 'value_data_017'
+client client1 [60] -> kvs_hw4_node_0: get 'data_018'
+client client1 [60] -> kvs_hw4_node_0: get 'data_018' |> 'value_data_018'
+client client1 [61] -> kvs_hw4_node_0: get 'data_019'
+client client1 [61] -> kvs_hw4_node_0: get 'data_019' |> 'value_data_019'
+client client1 [62] -> kvs_hw4_node_0: get 'data_020'
+client client1 [62] -> kvs_hw4_node_0: get 'data_020' |> 'value_data_020'
+client client1 [63] -> kvs_hw4_node_0: get 'data_021'
+client client1 [63] -> kvs_hw4_node_0: get 'data_021' |> 'value_data_021'
+client client1 [64] -> kvs_hw4_node_0: get 'data_022'
+client client1 [64] -> kvs_hw4_node_0: get 'data_022' |> 'value_data_022'
+client client1 [65] -> kvs_hw4_node_0: get 'data_023'
+client client1 [65] -> kvs_hw4_node_0: get 'data_023' |> 'value_data_023'
+client client1 [66] -> kvs_hw4_node_0: get 'data_024'
+client client1 [66] -> kvs_hw4_node_0: get 'data_024' |> 'value_data_024'
+client client1 [67] -> kvs_hw4_node_0: get 'data_025'
+client client1 [67] -> kvs_hw4_node_0: get 'data_025' |> 'value_data_025'
+client client1 [68] -> kvs_hw4_node_0: get 'data_026'
+client client1 [68] -> kvs_hw4_node_0: get 'data_026' |> 'value_data_026'
+client client1 [69] -> kvs_hw4_node_0: get 'data_027'
+client client1 [69] -> kvs_hw4_node_0: get 'data_027' |> 'value_data_027'
+client client1 [70] -> kvs_hw4_node_0: get 'data_028'
+client client1 [70] -> kvs_hw4_node_0: get 'data_028' |> 'value_data_028'
+client client1 [71] -> kvs_hw4_node_0: get 'data_029'
+client client1 [71] -> kvs_hw4_node_0: get 'data_029' |> 'value_data_029'
+Contracting to 3 shards…
+client client1: broadcast view
+client client1 [72] -> kvs_hw4_node_0: view {'Shard1': [{'address': '172.16.71.2:8081', 'id': 0}, {'address': '172.16.71.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.71.4:8081', 'id': 2}, {'address': '172.16.71.5:8081', 'id': 3}], 'Shard3': [{'address': '172.16.71.6:8081', 'id': 4}, {'address': '172.16.71.7:8081', 'id': 5}]}
+client client1 [73] -> kvs_hw4_node_1: view {'Shard1': [{'address': '172.16.71.2:8081', 'id': 0}, {'address': '172.16.71.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.71.4:8081', 'id': 2}, {'address': '172.16.71.5:8081', 'id': 3}], 'Shard3': [{'address': '172.16.71.6:8081', 'id': 4}, {'address': '172.16.71.7:8081', 'id': 5}]}
+client client1 [74] -> kvs_hw4_node_2: view {'Shard1': [{'address': '172.16.71.2:8081', 'id': 0}, {'address': '172.16.71.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.71.4:8081', 'id': 2}, {'address': '172.16.71.5:8081', 'id': 3}], 'Shard3': [{'address': '172.16.71.6:8081', 'id': 4}, {'address': '172.16.71.7:8081', 'id': 5}]}
+client client1 [75] -> kvs_hw4_node_3: view {'Shard1': [{'address': '172.16.71.2:8081', 'id': 0}, {'address': '172.16.71.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.71.4:8081', 'id': 2}, {'address': '172.16.71.5:8081', 'id': 3}], 'Shard3': [{'address': '172.16.71.6:8081', 'id': 4}, {'address': '172.16.71.7:8081', 'id': 5}]}
+client client1 [76] -> kvs_hw4_node_4: view {'Shard1': [{'address': '172.16.71.2:8081', 'id': 0}, {'address': '172.16.71.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.71.4:8081', 'id': 2}, {'address': '172.16.71.5:8081', 'id': 3}], 'Shard3': [{'address': '172.16.71.6:8081', 'id': 4}, {'address': '172.16.71.7:8081', 'id': 5}]}
+client client1 [77] -> kvs_hw4_node_5: view {'Shard1': [{'address': '172.16.71.2:8081', 'id': 0}, {'address': '172.16.71.3:8081', 'id': 1}], 'Shard2': [{'address': '172.16.71.4:8081', 'id': 2}, {'address': '172.16.71.5:8081', 'id': 3}], 'Shard3': [{'address': '172.16.71.6:8081', 'id': 4}, {'address': '172.16.71.7:8081', 'id': 5}]}
+client client1 [78] -> kvs_hw4_node_0: get 'data_000'
+client client1 [78] -> kvs_hw4_node_0: get 'data_000' |> 'value_data_000'
+client client1 [79] -> kvs_hw4_node_0: get 'data_001'
+client client1 [79] -> kvs_hw4_node_0: get 'data_001' |> 'value_data_001'
+client client1 [80] -> kvs_hw4_node_0: get 'data_002'
+client client1 [80] -> kvs_hw4_node_0: get 'data_002' |> 'value_data_002'
+client client1 [81] -> kvs_hw4_node_0: get 'data_003'
+client client1 [81] -> kvs_hw4_node_0: get 'data_003' |> 'value_data_003'
+client client1 [82] -> kvs_hw4_node_0: get 'data_004'
+client client1 [82] -> kvs_hw4_node_0: get 'data_004' |> 'value_data_004'
+client client1 [83] -> kvs_hw4_node_0: get 'data_005'
+client client1 [83] -> kvs_hw4_node_0: get 'data_005' |> 'value_data_005'
+client client1 [84] -> kvs_hw4_node_0: get 'data_006'
+client client1 [84] -> kvs_hw4_node_0: get 'data_006' |> 'value_data_006'
+client client1 [85] -> kvs_hw4_node_0: get 'data_007'
+client client1 [85] -> kvs_hw4_node_0: get 'data_007' |> 'value_data_007'
+client client1 [86] -> kvs_hw4_node_0: get 'data_008'
+client client1 [86] -> kvs_hw4_node_0: get 'data_008' |> 'value_data_008'
+client client1 [87] -> kvs_hw4_node_0: get 'data_009'
+client client1 [87] -> kvs_hw4_node_0: get 'data_009' |> 'value_data_009'
+client client1 [88] -> kvs_hw4_node_0: get 'data_010'
+client client1 [88] -> kvs_hw4_node_0: get 'data_010' |> 'value_data_010'
+client client1 [89] -> kvs_hw4_node_0: get 'data_011'
+client client1 [89] -> kvs_hw4_node_0: get 'data_011' |> 'value_data_011'
+client client1 [90] -> kvs_hw4_node_0: get 'data_012'
+client client1 [90] -> kvs_hw4_node_0: get 'data_012' |> 'value_data_012'
+client client1 [91] -> kvs_hw4_node_0: get 'data_013'
+client client1 [91] -> kvs_hw4_node_0: get 'data_013' |> 'value_data_013'
+client client1 [92] -> kvs_hw4_node_0: get 'data_014'
+client client1 [92] -> kvs_hw4_node_0: get 'data_014' |> 'value_data_014'
+client client1 [93] -> kvs_hw4_node_0: get 'data_015'
+client client1 [93] -> kvs_hw4_node_0: get 'data_015' |> 'value_data_015'
+client client1 [94] -> kvs_hw4_node_0: get 'data_016'
+client client1 [94] -> kvs_hw4_node_0: get 'data_016' |> 'value_data_016'
+client client1 [95] -> kvs_hw4_node_0: get 'data_017'
+client client1 [95] -> kvs_hw4_node_0: get 'data_017' |> 'value_data_017'
+client client1 [96] -> kvs_hw4_node_0: get 'data_018'
+client client1 [96] -> kvs_hw4_node_0: get 'data_018' |> 'value_data_018'
+client client1 [97] -> kvs_hw4_node_0: get 'data_019'
+client client1 [97] -> kvs_hw4_node_0: get 'data_019' |> 'value_data_019'
+client client1 [98] -> kvs_hw4_node_0: get 'data_020'
+client client1 [98] -> kvs_hw4_node_0: get 'data_020' |> 'value_data_020'
+client client1 [99] -> kvs_hw4_node_0: get 'data_021'
+client client1 [99] -> kvs_hw4_node_0: get 'data_021' |> 'value_data_021'
+client client1 [100] -> kvs_hw4_node_0: get 'data_022'
+client client1 [100] -> kvs_hw4_node_0: get 'data_022' |> 'value_data_022'
+client client1 [101] -> kvs_hw4_node_0: get 'data_023'
+client client1 [101] -> kvs_hw4_node_0: get 'data_023' |> 'value_data_023'
+client client1 [102] -> kvs_hw4_node_0: get 'data_024'
+client client1 [102] -> kvs_hw4_node_0: get 'data_024' |> 'value_data_024'
+client client1 [103] -> kvs_hw4_node_0: get 'data_025'
+client client1 [103] -> kvs_hw4_node_0: get 'data_025' |> 'value_data_025'
+client client1 [104] -> kvs_hw4_node_0: get 'data_026'
+client client1 [104] -> kvs_hw4_node_0: get 'data_026' |> 'value_data_026'
+client client1 [105] -> kvs_hw4_node_0: get 'data_027'
+client client1 [105] -> kvs_hw4_node_0: get 'data_027' |> 'value_data_027'
+client client1 [106] -> kvs_hw4_node_0: get 'data_028'
+client client1 [106] -> kvs_hw4_node_0: get 'data_028' |> 'value_data_028'
+client client1 [107] -> kvs_hw4_node_0: get 'data_029'
+client client1 [107] -> kvs_hw4_node_0: get 'data_029' |> 'value_data_029'
+dumped logs to ../test_results/2025-06-08_16-17-35/test_complex_resharding_scenario/nodes/kvs_hw4_node_0
+dumped logs to ../test_results/2025-06-08_16-17-35/test_complex_resharding_scenario/nodes/kvs_hw4_node_1
+dumped logs to ../test_results/2025-06-08_16-17-35/test_complex_resharding_scenario/nodes/kvs_hw4_node_2
+dumped logs to ../test_results/2025-06-08_16-17-35/test_complex_resharding_scenario/nodes/kvs_hw4_node_3
+dumped logs to ../test_results/2025-06-08_16-17-35/test_complex_resharding_scenario/nodes/kvs_hw4_node_4
+dumped logs to ../test_results/2025-06-08_16-17-35/test_complex_resharding_scenario/nodes/kvs_hw4_node_5
+dumped logs to ../test_results/2025-06-08_16-17-35/test_complex_resharding_scenario/nodes/kvs_hw4_node_6
+dumped logs to ../test_results/2025-06-08_16-17-35/test_complex_resharding_scenario/nodes/kvs_hw4_node_7
+cleaning up group hw4
+  cleaning up group containers
+removing container kvs_hw4_node_7
+removing container kvs_hw4_node_6
+removing container kvs_hw4_node_5
+removing container kvs_hw4_node_4
+removing container kvs_hw4_node_3
+removing container kvs_hw4_node_2
+removing container kvs_hw4_node_1
+removing container kvs_hw4_node_0
+  cleaning up group networks
+removing network kvs_hw4_net_base
+
+
+✓ PASSED test_complex_resharding_scenario

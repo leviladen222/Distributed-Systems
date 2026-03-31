@@ -1,0 +1,153 @@
+== TEST: [test_concurrent_resharding_and_operations] ==
+
+creating network kvs_hw4_net_base
+created network kvs_hw4_net_base with subnet 172.16.71.0/24
+spawning cluster of 6 nodes
+  starting container kvs_hw4_node_0 (ext_port=9000)
+    attaching container kvs_hw4_node_0 to base network
+    inspecting container kvs_hw4_node_0
+    container kvs_hw4_node_0 spawned, base_net_ip=172.16.71.2
+  starting container kvs_hw4_node_1 (ext_port=9001)
+    attaching container kvs_hw4_node_1 to base network
+    inspecting container kvs_hw4_node_1
+    container kvs_hw4_node_1 spawned, base_net_ip=172.16.71.3
+  starting container kvs_hw4_node_2 (ext_port=9002)
+    attaching container kvs_hw4_node_2 to base network
+    inspecting container kvs_hw4_node_2
+    container kvs_hw4_node_2 spawned, base_net_ip=172.16.71.4
+  starting container kvs_hw4_node_3 (ext_port=9003)
+    attaching container kvs_hw4_node_3 to base network
+    inspecting container kvs_hw4_node_3
+    container kvs_hw4_node_3 spawned, base_net_ip=172.16.71.5
+  starting container kvs_hw4_node_4 (ext_port=9004)
+    attaching container kvs_hw4_node_4 to base network
+    inspecting container kvs_hw4_node_4
+    container kvs_hw4_node_4 spawned, base_net_ip=172.16.71.6
+  starting container kvs_hw4_node_5 (ext_port=9005)
+    attaching container kvs_hw4_node_5 to base network
+    inspecting container kvs_hw4_node_5
+    container kvs_hw4_node_5 spawned, base_net_ip=172.16.71.7
+waiting for nodes to come online...
+  node kvs_hw4_node_0 online
+  node kvs_hw4_node_1 online
+  node kvs_hw4_node_2 online
+  node kvs_hw4_node_3 online
+  node kvs_hw4_node_4 online
+node kvs_hw4_node_5 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+node kvs_hw4_node_5 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  node kvs_hw4_node_5 online
+all nodes online
+
+> TEST: Concurrent Resharding and Operations
+client client1: broadcast view
+client client1 [0] -> kvs_hw4_node_0: view {'ShardA': [{'address': '172.16.71.2:8081', 'id': 0}, {'address': '172.16.71.3:8081', 'id': 1}], 'ShardB': [{'address': '172.16.71.4:8081', 'id': 2}, {'address': '172.16.71.5:8081', 'id': 3}]}
+client client1 [1] -> kvs_hw4_node_1: view {'ShardA': [{'address': '172.16.71.2:8081', 'id': 0}, {'address': '172.16.71.3:8081', 'id': 1}], 'ShardB': [{'address': '172.16.71.4:8081', 'id': 2}, {'address': '172.16.71.5:8081', 'id': 3}]}
+client client1 [2] -> kvs_hw4_node_2: view {'ShardA': [{'address': '172.16.71.2:8081', 'id': 0}, {'address': '172.16.71.3:8081', 'id': 1}], 'ShardB': [{'address': '172.16.71.4:8081', 'id': 2}, {'address': '172.16.71.5:8081', 'id': 3}]}
+client client1 [3] -> kvs_hw4_node_3: view {'ShardA': [{'address': '172.16.71.2:8081', 'id': 0}, {'address': '172.16.71.3:8081', 'id': 1}], 'ShardB': [{'address': '172.16.71.4:8081', 'id': 2}, {'address': '172.16.71.5:8081', 'id': 3}]}
+client client1 [4] -> kvs_hw4_node_0: put 'ck_00' := 'iv_0'
+client client1 [5] -> kvs_hw4_node_0: put 'ck_01' := 'iv_1'
+client client1 [6] -> kvs_hw4_node_0: put 'ck_02' := 'iv_2'
+client client1 [7] -> kvs_hw4_node_0: put 'ck_03' := 'iv_3'
+client client1 [8] -> kvs_hw4_node_0: put 'ck_04' := 'iv_4'
+client client1 [9] -> kvs_hw4_node_0: put 'ck_05' := 'iv_5'
+client client1 [10] -> kvs_hw4_node_0: put 'ck_06' := 'iv_6'
+client client1 [11] -> kvs_hw4_node_0: put 'ck_07' := 'iv_7'
+client client1 [12] -> kvs_hw4_node_0: put 'ck_08' := 'iv_8'
+client client1 [13] -> kvs_hw4_node_0: put 'ck_09' := 'iv_9'
+client client2: broadcast view
+client client2 [0] -> kvs_hw4_node_0: view {'ShardA': [{'address': '172.16.71.2:8081', 'id': 0}, {'address': '172.16.71.3:8081', 'id': 1}], 'ShardB': [{'address': '172.16.71.4:8081', 'id': 2}, {'address': '172.16.71.5:8081', 'id': 3}], 'ShardC': [{'address': '172.16.71.6:8081', 'id': 4}, {'address': '172.16.71.7:8081', 'id': 5}]}
+client client2 [1] -> kvs_hw4_node_1: view {'ShardA': [{'address': '172.16.71.2:8081', 'id': 0}, {'address': '172.16.71.3:8081', 'id': 1}], 'ShardB': [{'address': '172.16.71.4:8081', 'id': 2}, {'address': '172.16.71.5:8081', 'id': 3}], 'ShardC': [{'address': '172.16.71.6:8081', 'id': 4}, {'address': '172.16.71.7:8081', 'id': 5}]}
+client client2 [2] -> kvs_hw4_node_2: view {'ShardA': [{'address': '172.16.71.2:8081', 'id': 0}, {'address': '172.16.71.3:8081', 'id': 1}], 'ShardB': [{'address': '172.16.71.4:8081', 'id': 2}, {'address': '172.16.71.5:8081', 'id': 3}], 'ShardC': [{'address': '172.16.71.6:8081', 'id': 4}, {'address': '172.16.71.7:8081', 'id': 5}]}
+client client2 [3] -> kvs_hw4_node_3: view {'ShardA': [{'address': '172.16.71.2:8081', 'id': 0}, {'address': '172.16.71.3:8081', 'id': 1}], 'ShardB': [{'address': '172.16.71.4:8081', 'id': 2}, {'address': '172.16.71.5:8081', 'id': 3}], 'ShardC': [{'address': '172.16.71.6:8081', 'id': 4}, {'address': '172.16.71.7:8081', 'id': 5}]}
+client client2 [4] -> kvs_hw4_node_4: view {'ShardA': [{'address': '172.16.71.2:8081', 'id': 0}, {'address': '172.16.71.3:8081', 'id': 1}], 'ShardB': [{'address': '172.16.71.4:8081', 'id': 2}, {'address': '172.16.71.5:8081', 'id': 3}], 'ShardC': [{'address': '172.16.71.6:8081', 'id': 4}, {'address': '172.16.71.7:8081', 'id': 5}]}
+client client2 [5] -> kvs_hw4_node_5: view {'ShardA': [{'address': '172.16.71.2:8081', 'id': 0}, {'address': '172.16.71.3:8081', 'id': 1}], 'ShardB': [{'address': '172.16.71.4:8081', 'id': 2}, {'address': '172.16.71.5:8081', 'id': 3}], 'ShardC': [{'address': '172.16.71.6:8081', 'id': 4}, {'address': '172.16.71.7:8081', 'id': 5}]}
+client client2 [6] -> kvs_hw4_node_1: put 'ck_10' := 'dv_10'
+client client2 [7] -> kvs_hw4_node_1: put 'ck_11' := 'dv_11'
+client client2 [8] -> kvs_hw4_node_1: put 'ck_12' := 'dv_12'
+client client2 [9] -> kvs_hw4_node_1: put 'ck_13' := 'dv_13'
+client client2 [10] -> kvs_hw4_node_1: put 'ck_14' := 'dv_14'
+client client2 [11] -> kvs_hw4_node_1: put 'ck_15' := 'dv_15'
+client client2 [12] -> kvs_hw4_node_1: put 'ck_16' := 'dv_16'
+client client2 [13] -> kvs_hw4_node_1: put 'ck_17' := 'dv_17'
+client client2 [14] -> kvs_hw4_node_1: put 'ck_18' := 'dv_18'
+client client2 [15] -> kvs_hw4_node_1: put 'ck_19' := 'dv_19'
+client client2 [16] -> kvs_hw4_node_2: get 'ck_00'
+client client2 [16] -> kvs_hw4_node_2: get 'ck_00' |> 'iv_0'
+client client2 [17] -> kvs_hw4_node_2: get 'ck_01'
+client client2 [17] -> kvs_hw4_node_2: get 'ck_01' |> 'iv_1'
+client client2 [18] -> kvs_hw4_node_2: get 'ck_02'
+client client2 [18] -> kvs_hw4_node_2: get 'ck_02' |> 'iv_2'
+client client2 [19] -> kvs_hw4_node_2: get 'ck_03'
+client client2 [19] -> kvs_hw4_node_2: get 'ck_03' |> 'iv_3'
+client client2 [20] -> kvs_hw4_node_2: get 'ck_04'
+client client2 [20] -> kvs_hw4_node_2: get 'ck_04' |> 'iv_4'
+client client2 [21] -> kvs_hw4_node_2: get 'ck_05'
+client client2 [21] -> kvs_hw4_node_2: get 'ck_05' |> 'iv_5'
+client client2 [22] -> kvs_hw4_node_2: get 'ck_06'
+client client2 [22] -> kvs_hw4_node_2: get 'ck_06' |> 'iv_6'
+client client2 [23] -> kvs_hw4_node_2: get 'ck_07'
+client client2 [23] -> kvs_hw4_node_2: get 'ck_07' |> 'iv_7'
+client client2 [24] -> kvs_hw4_node_2: get 'ck_08'
+client client2 [24] -> kvs_hw4_node_2: get 'ck_08' |> 'iv_8'
+client client2 [25] -> kvs_hw4_node_2: get 'ck_09'
+client client2 [25] -> kvs_hw4_node_2: get 'ck_09' |> 'iv_9'
+puts=10, reads=10
+client client1 [14] -> kvs_hw4_node_0: get 'ck_00'
+client client1 [14] -> kvs_hw4_node_0: get 'ck_00' |> 'iv_0'
+client client1 [15] -> kvs_hw4_node_0: get 'ck_01'
+client client1 [15] -> kvs_hw4_node_0: get 'ck_01' |> 'iv_1'
+client client1 [16] -> kvs_hw4_node_0: get 'ck_02'
+client client1 [16] -> kvs_hw4_node_0: get 'ck_02' |> 'iv_2'
+client client1 [17] -> kvs_hw4_node_0: get 'ck_03'
+client client1 [17] -> kvs_hw4_node_0: get 'ck_03' |> 'iv_3'
+client client1 [18] -> kvs_hw4_node_0: get 'ck_04'
+client client1 [18] -> kvs_hw4_node_0: get 'ck_04' |> 'iv_4'
+client client1 [19] -> kvs_hw4_node_0: get 'ck_05'
+client client1 [19] -> kvs_hw4_node_0: get 'ck_05' |> 'iv_5'
+client client1 [20] -> kvs_hw4_node_0: get 'ck_06'
+client client1 [20] -> kvs_hw4_node_0: get 'ck_06' |> 'iv_6'
+client client1 [21] -> kvs_hw4_node_0: get 'ck_07'
+client client1 [21] -> kvs_hw4_node_0: get 'ck_07' |> 'iv_7'
+client client1 [22] -> kvs_hw4_node_0: get 'ck_08'
+client client1 [22] -> kvs_hw4_node_0: get 'ck_08' |> 'iv_8'
+client client1 [23] -> kvs_hw4_node_0: get 'ck_09'
+client client1 [23] -> kvs_hw4_node_0: get 'ck_09' |> 'iv_9'
+client client1 [24] -> kvs_hw4_node_0: get 'ck_10'
+client client1 [24] -> kvs_hw4_node_0: get 'ck_10' |> 'dv_10'
+client client1 [25] -> kvs_hw4_node_0: get 'ck_11'
+client client1 [25] -> kvs_hw4_node_0: get 'ck_11' |> 'dv_11'
+client client1 [26] -> kvs_hw4_node_0: get 'ck_12'
+client client1 [26] -> kvs_hw4_node_0: get 'ck_12' |> 'dv_12'
+client client1 [27] -> kvs_hw4_node_0: get 'ck_13'
+client client1 [27] -> kvs_hw4_node_0: get 'ck_13' |> 'dv_13'
+client client1 [28] -> kvs_hw4_node_0: get 'ck_14'
+client client1 [28] -> kvs_hw4_node_0: get 'ck_14' |> 'dv_14'
+client client1 [29] -> kvs_hw4_node_0: get 'ck_15'
+client client1 [29] -> kvs_hw4_node_0: get 'ck_15' |> 'dv_15'
+client client1 [30] -> kvs_hw4_node_0: get 'ck_16'
+client client1 [30] -> kvs_hw4_node_0: get 'ck_16' |> 'dv_16'
+client client1 [31] -> kvs_hw4_node_0: get 'ck_17'
+client client1 [31] -> kvs_hw4_node_0: get 'ck_17' |> 'dv_17'
+client client1 [32] -> kvs_hw4_node_0: get 'ck_18'
+client client1 [32] -> kvs_hw4_node_0: get 'ck_18' |> 'dv_18'
+client client1 [33] -> kvs_hw4_node_0: get 'ck_19'
+client client1 [33] -> kvs_hw4_node_0: get 'ck_19' |> 'dv_19'
+dumped logs to ../test_results/2025-06-08_16-17-35/test_concurrent_resharding_and_operations/nodes/kvs_hw4_node_0
+dumped logs to ../test_results/2025-06-08_16-17-35/test_concurrent_resharding_and_operations/nodes/kvs_hw4_node_1
+dumped logs to ../test_results/2025-06-08_16-17-35/test_concurrent_resharding_and_operations/nodes/kvs_hw4_node_2
+dumped logs to ../test_results/2025-06-08_16-17-35/test_concurrent_resharding_and_operations/nodes/kvs_hw4_node_3
+dumped logs to ../test_results/2025-06-08_16-17-35/test_concurrent_resharding_and_operations/nodes/kvs_hw4_node_4
+dumped logs to ../test_results/2025-06-08_16-17-35/test_concurrent_resharding_and_operations/nodes/kvs_hw4_node_5
+cleaning up group hw4
+  cleaning up group containers
+removing container kvs_hw4_node_5
+removing container kvs_hw4_node_4
+removing container kvs_hw4_node_3
+removing container kvs_hw4_node_2
+removing container kvs_hw4_node_1
+removing container kvs_hw4_node_0
+  cleaning up group networks
+removing network kvs_hw4_net_base
+
+
+✓ PASSED test_concurrent_resharding_and_operations

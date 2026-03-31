@@ -1,0 +1,40 @@
+== TEST: [proxy_put] ==
+
+creating network kvs_hw4_net_base
+created network kvs_hw4_net_base with subnet 172.16.210.0/24
+spawning cluster of 2 nodes
+  starting container kvs_hw4_node_0 (ext_port=9000)
+    attaching container kvs_hw4_node_0 to base network
+    inspecting container kvs_hw4_node_0
+    container kvs_hw4_node_0 spawned, base_net_ip=172.16.210.2
+  starting container kvs_hw4_node_1 (ext_port=9001)
+    attaching container kvs_hw4_node_1 to base network
+    inspecting container kvs_hw4_node_1
+    container kvs_hw4_node_1 spawned, base_net_ip=172.16.210.3
+waiting for nodes to come online...
+node kvs_hw4_node_0 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+node kvs_hw4_node_0 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  node kvs_hw4_node_0 online
+node kvs_hw4_node_1 is not online: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  node kvs_hw4_node_1 online
+all nodes online
+client client1: broadcast view
+client client1 [0] -> kvs_hw4_node_0: view {'A': [{'address': '172.16.210.2:8081', 'id': 0}], 'B': [{'address': '172.16.210.3:8081', 'id': 1}]}
+client client1 [1] -> kvs_hw4_node_1: view {'A': [{'address': '172.16.210.2:8081', 'id': 0}], 'B': [{'address': '172.16.210.3:8081', 'id': 1}]}
+client client1 [2] -> kvs_hw4_node_0: put 'test_key' := 'value'
+client client1 [3] -> kvs_hw4_node_0: list
+client client1 [3] -> kvs_hw4_node_0: list |> [1 items]
+client client1 [4] -> kvs_hw4_node_1: put 'test_key' := 'new_value'
+client client1 [5] -> kvs_hw4_node_0: get 'test_key'
+client client1 [5] -> kvs_hw4_node_0: get 'test_key' |> 'new_value'
+dumped logs to ../test_results/2025-06-08_13-01-43/proxy_put/nodes/kvs_hw4_node_0
+dumped logs to ../test_results/2025-06-08_13-01-43/proxy_put/nodes/kvs_hw4_node_1
+cleaning up group hw4
+  cleaning up group containers
+removing container kvs_hw4_node_1
+removing container kvs_hw4_node_0
+  cleaning up group networks
+removing network kvs_hw4_net_base
+
+
+✓ PASSED proxy_put

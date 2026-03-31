@@ -1,0 +1,7 @@
+== TEST SUMMARY ==
+  - basic_kvs_put_get_1: ✓
+  - basic_kvs_put_get_2: ✓
+  - basic_kvs_shrink_1: ✓
+  - basic_kvs_split_1: ✓
+  - kvs_put_delete: ✓
+  - kvs_kill_node_1: ✓
